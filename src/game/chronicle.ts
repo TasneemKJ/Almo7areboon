@@ -36,7 +36,7 @@ export const TALES = Object.freeze([
   { id:'none' as const, get name(){return tr('An unwritten page','صفحة لم تُكتب');}, get description(){return tr('No featured tale. Your collected cards still apply.','لا حكاية مختارة. بطاقاتك في المجموعة تبقى فاعلة.');} },
   { id:'empty-bowl' as const, get name(){return tr('The Empty Bowl','الصحن الفارغ');}, get description(){return tr('Spending your last food shields your company for two seconds.','إذا أنفقت آخر مؤونتك، تحتمي سريّتك ثانيتين.');} },
   { id:'borrowed-bell' as const, get name(){return tr('The Borrowed Bell','الجرس المستعار');}, get description(){return tr('Released rally troops deal a stronger first strike, once each.','الجند الذين تطلقهم بعد التجمّع يضربون أوّل ضربة أقوى، مرّةً لكلّ واحد.');} },
-  { id:'olive-thread' as const, get name(){return tr('The Olive Thread','خيط الزيتون');}, get description(){return tr('While friends hold a landmark, the cart and the gate mend slowly.','ما دام رفاقك ثابتين عند مَعلَم، تُرمَّم العربة والبوّابة على مهل.');} },
+  { id:'olive-thread' as const, get name(){return tr('The Olive Thread','خيط الزيتون');}, get description(){return tr('While friends hold a landmark, the cart and the gate mend slowly.','ما دام رفاقك ثابتين عند موقعٍ في الميدان، تُرمَّم العربة والبوّابة على مهل.');} },
 ]);
 export const DISCOVERIES = Object.freeze([
   { id:'door' as const, bit:1, get name(){return tr('The mark on the door','العلامة على الباب');}, get text(){return tr('Someone has drawn a bell with no tongue. Under it: “A loud thing can still be lonely.”','رسم أحدهم جرساً بلا لسان، وكتب تحته: «قد يعلو الصوت ويبقى صاحبه وحيداً.»');} },

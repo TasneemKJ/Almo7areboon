@@ -5,7 +5,7 @@ import {isArabic,n,plural,tr} from './i18n.ts';
 
 const intentName=(intent:WaveIntent)=>intent==='volley'?tr('Volley','وابل السهام'):intent==='bulwark'?tr('Bulwark','الحصن المتقدّم'):tr('Rush','الاندفاع');
 /** "2 melee, 1 ranged" in the current language, with numbers isolated for Arabic. */
-export function waveCountsText(counts:readonly number[]):string {
+function waveCountsText(counts:readonly number[]):string {
   return counts.flatMap((count,kind)=>count?[`${isArabic()?n(count):count} ${tr(['melee','ranged','heavy'][kind]!,['قتال قريب','رماية','ثقيل'][kind]!)}`]:[]).join(tr(', ','، '));
 }
 

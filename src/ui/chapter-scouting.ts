@@ -2,7 +2,7 @@ import { encounterForAge, type WaveIntent } from '../game/encounters.ts';
 import type { Phase, BattleStats } from '../game/types.ts';
 import { battleStats } from '../game/statistics.ts';
 import { chapterPresentation } from './chapter-presentation.ts';
-import { tr } from './i18n.ts';
+import { plural, tr } from './i18n.ts';
 
 export interface ChapterScouting {
  readonly openingSeconds:number;
@@ -27,7 +27,7 @@ export function chapterScouting(chapter:number):ChapterScouting {
  ]);
  const openingCounts=counts(opening.members);
  return Object.freeze({openingSeconds:opening.time,openingCounts,
-  opening:tr(`First wave: ${countsText(openingCounts)} in ${opening.time}s.`,`الموجة الأولى: ${countsText(openingCounts)} بعد ${opening.time} ثانية.`),
+  opening:tr(`First wave: ${countsText(openingCounts)} in ${opening.time}s.`,`الموجة الأولى: ${countsText(openingCounts)} بعد ${opening.time} ${plural(opening.time,['second','seconds'],['ثانية','ثانيتين','ثوانٍ','ثانية'])}.`),
   threatSeconds:threat.time,threatIntent:threat.intent,
   threat:tr(`${threat.intent==='bulwark'?'Heavy pressure':'Ranged pressure'} at ${threat.time}s: ${countsText(counts(threat.members))}.`,`${threat.intent==='bulwark'?'ضغطٌ ثقيل':'ضغط الرماة'} عند الثانية ${threat.time}: ${countsText(counts(threat.members))}.`),
   counter:threat.intent==='bulwark'?tr('Ranged troops pierce heavy enemies. Keep a front line ahead of them.','الرماة يخترقون الأعداء الثقال. أبقِ خطّاً أمامياً قدّامهم.'):tr('Melee guards resist ranged attacks. Keep your ranged troops behind them.','حرّاس القتال القريب يصمدون أمام الرماية. أبقِ رماتك خلفهم.'),
