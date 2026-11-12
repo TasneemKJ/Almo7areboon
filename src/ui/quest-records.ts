@@ -1,7 +1,7 @@
 import { dailyReward, MAX_DAILY_DAY, QUESTS, questTitle } from '../game/data.ts';
 import { weekId, weeklyStatus } from '../game/weekly.ts';
 import type { Action, Profile } from '../game/types.ts';
-import { tr } from './i18n.ts';
+import { n, tr } from './i18n.ts';
 
 export interface QuestRecord {
  key:string;title:string;kind:'daily'|'weekly'|'milestone';progress:number;target:number;
@@ -24,8 +24,8 @@ export function questRecords(profile:Readonly<Profile>,day:number):QuestRecord[]
  const records:QuestRecord[]=[
   {key:'daily',title:tr('Daily reward','مكافأة اليوم'),kind:'daily',progress:daily.available||dailyAhead||!validDay?0:1,target:1,reward:daily.gems,ready:daily.available,claimed:!daily.available&&!dailyAhead&&validDay,day,blocked:dailyAhead,status:dailyAhead?'Date ahead':undefined,
    explanation:dailyAhead?tr('The saved reward date is ahead of the device date. This reward is unavailable until that date is reached.','تاريخ المكافأة المحفوظ أبعد من تاريخ الجهاز. لن تتاح هذه المكافأة حتى يحين ذلك التاريخ.'):daily.available?tr(`Day ${daily.streak} reward is ready.${daily.graced?' A grace day preserves your streak.':''}`,`مكافأة اليوم ${daily.streak} جاهزة.${daily.graced?' يوم سماح حفظ أيامك المتتالية.':''}`):tr('Already claimed for this day. The next daily reward opens after local midnight.','استلمتَ مكافأة هذا اليوم. تُفتح المكافأة التالية بعد منتصف الليل.')},
-  {key:'weekly',title:tr('Earn 3 new seals','انل 3 أختام جديدة'),kind:'weekly',progress:weekly.progress,target:weekly.target,reward:weekly.gems,ready:weekly.ready,claimed:weekly.claimed,day,blocked:weeklyAhead,status:weeklyAhead?'Date ahead':undefined,
-   explanation:weeklyAhead?tr('The saved reward date is ahead of the device date. This weekly goal is unavailable until that week is reached.','تاريخ المكافأة المحفوظ أبعد من تاريخ الجهاز. لن يتاح هدف هذا الأسبوع حتى يحين ذلك الأسبوع.'):weekly.claimed?tr('Already claimed this week. A new goal opens on Monday.','استلمتَ مكافأة هذا الأسبوع. يُفتح هدف جديد يوم الاثنين.'):weekly.ready?tr('Three new mastery seals earned this week. Your reward is ready.','نلتَ ثلاثة أختام إتقان جديدة هذا الأسبوع. مكافأتك جاهزة.'):tr(`Earn ${weekly.target-weekly.progress} more mastery ${weekly.target-weekly.progress===1?'seal':'seals'} in battle this week. A new goal opens on Monday.`,`انل ${arabicMore(weekly.target-weekly.progress,['ختمَ إتقان واحدًا','ختمَي إتقان','أختام إتقان','ختمَ إتقان','ختم إتقان'])} في المعارك هذا الأسبوع. يُفتح هدف جديد يوم الاثنين.`)},
+  {key:'weekly',title:tr('Earn 3 new seals','اكسب 3 أختام جديدة'),kind:'weekly',progress:weekly.progress,target:weekly.target,reward:weekly.gems,ready:weekly.ready,claimed:weekly.claimed,day,blocked:weeklyAhead,status:weeklyAhead?'Date ahead':undefined,
+   explanation:weeklyAhead?tr('The saved reward date is ahead of the device date. This weekly goal is unavailable until that week is reached.','تاريخ المكافأة المحفوظ أبعد من تاريخ الجهاز. لن يتاح هدف هذا الأسبوع حتى يحين ذلك الأسبوع.'):weekly.claimed?tr('Already claimed this week. A new goal opens on Monday.','استلمتَ مكافأة هذا الأسبوع. يُفتح هدف جديد يوم الاثنين.'):weekly.ready?tr('Three new mastery seals earned this week. Your reward is ready.','نلتَ ثلاثة أختام إتقان جديدة هذا الأسبوع. مكافأتك جاهزة.'):tr(`Earn ${weekly.target-weekly.progress} more mastery ${weekly.target-weekly.progress===1?'seal':'seals'} in battle this week. A new goal opens on Monday.`,`اكسب ${arabicMore(weekly.target-weekly.progress,['ختمَ إتقان واحدًا','ختمَي إتقان','أختام إتقان','ختمَ إتقان','ختم إتقان'])} في المعارك هذا الأسبوع. يُفتح هدف جديد يوم الاثنين.`)},
   ...QUESTS.map(q=>{const progress=Math.min(profile[q.stat],q.target),claimed=profile.claimed.includes(q.id),ready=!claimed&&progress>=q.target,remaining=q.target-progress;
    const activity=q.stat==='kills'?`${number(remaining)} more ${remaining===1?'enemy':'enemies'}`:q.stat==='wins'?`${number(remaining)} more ${remaining===1?'battle':'battles'}`:`${number(remaining)} more ${remaining===1?'warrior':'warriors'}`;
    const arabic=q.stat==='kills'?`اهزم ${arabicMore(remaining,['عدوًّا واحدًا','عدوَّين','أعداء','عدوًّا','عدوّ'])} بعد`:q.stat==='wins'?`انتصر في ${arabicMore(remaining,['معركة واحدة','معركتين','معارك','معركة','معركة'])} بعد`:`أرسل ${arabicMore(remaining,['محاربًا واحدًا','محاربَين','محاربين','محاربًا','محارب'])} بعد`;
@@ -53,10 +53,10 @@ export function questRecordDetailHtml(record:QuestRecord,version:number):string{
  return `<article class="quest-record" aria-labelledby="quest-record-title">
  <p class="quest-record-kind">${record.kind==='milestone'?tr('Company milestone','مَعلَم السريّة'):record.kind==='weekly'?tr('This week','هذا الأسبوع'):tr('Daily reward','مكافأة اليوم')}</p>
  <h3 id="quest-record-title">${escape(record.title)}</h3>
- <p class="quest-record-count">${number(record.progress)} <span>/ ${number(record.target)}${record.kind==='daily'?tr(' claimed',' مستلَمة'):record.kind==='weekly'?tr(' seals',' أختام'):''}</span></p>
+ <p class="quest-record-count">${tr(number(record.progress),n(number(record.progress)))} <span>/ ${tr(number(record.target),n(number(record.target)))}${record.kind==='daily'?tr(' claimed',' مستلَمة'):record.kind==='weekly'?tr(' seals',' أختام'):''}</span></p>
  <div class="quest-record-meter" role="progressbar" aria-label="${escape(tr(`${record.title} progress`,`تقدّم «${record.title}»`))}" aria-valuemin="0" aria-valuemax="${record.target}" aria-valuenow="${record.progress}"><i style="transform:scaleX(${record.progress/record.target})"></i></div>
  <p id="quest-eligibility">${escape(record.explanation)}</p>
- <p class="quest-record-reward">${tr('Reward','المكافأة')} <strong>${tr(`${number(record.reward)} gems`,`${number(record.reward)} جوهرة`)}</strong></p>
+ <p class="quest-record-reward">${tr('Reward','المكافأة')} <strong>${tr(`${number(record.reward)} gems`,`${n(number(record.reward))} جوهرة`)}</strong></p>
  <button class="big-button blue" data-command="quest-claim" data-quest-key="${record.key}" data-quest-day="${record.day}" data-quest-version="${version}" aria-describedby="quest-eligibility" ${record.ready?'':'disabled'}>${tr('Claim','استلم')}</button>
  </article>`;
 }
