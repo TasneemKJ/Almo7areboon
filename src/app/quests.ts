@@ -10,6 +10,7 @@ import { localDay } from '../game/data.ts';
 import { temporarySessionNotice } from '../ui/save-session-screen.ts';
 import { weekId } from '../game/weekly.ts';
 import { textIfChanged, htmlIfChanged } from '../ui/dom-state.ts';
+import { tr } from '../ui/i18n.ts';
 import type { Runtime } from './runtime.ts';
 import type { ShellApi } from './shell.ts';
 
@@ -32,7 +33,7 @@ export function createQuests(deps: QuestsDeps) {
     questSelection: null,
     questCalendarDay: null,
   };
-  function questSaveNotice(){return ports.sessionState.session.status==='temporary'?temporarySessionNotice:ports.sessionState.savedWarning?'Saving is unavailable. Return Home, then open Settings to export a backup before closing.':'';}
+  function questSaveNotice(){return ports.sessionState.session.status==='temporary'?temporarySessionNotice:ports.sessionState.savedWarning?tr('Saving is unavailable. Return Home, then open Settings to export a backup before closing.','الحفظ غير متاح الآن. عُد إلى الرئيسية، ثم افتح الإعدادات وصدّر نسخة احتياطية قبل أن تغلق اللعبة.'):'';}
   function refreshQuestRecord(focus=false){
     if(ports.navState.modal!=='quests'||!ports.guardAction()||ports.navState.modal!=='quests')return;
     const day=localDay(),records=questRecords(ports.sessionState.game.profile,day),selected=selectedQuestRecord(records,questState.questSelection);

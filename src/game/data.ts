@@ -1,5 +1,6 @@
 import { cardBonuses } from './cards.ts';
 import type { Era, Profile, UnitDef, UnitKind } from './types.ts';
+import { tr } from './locale.ts';
 
 // Public reference material does not expose the original game's balance tables.
 // Keep this recreation's tuning here so its pacing can be adjusted independently.
@@ -48,20 +49,28 @@ export function cardBonus(profile: Profile): ReturnType<typeof cardBonuses> {
   return cardBonuses(profile.cards);
 }
 
-export const QUESTS: { id: string; title: string; target: number; reward: number; stat: 'kills' | 'wins' | 'deployed' }[] = [
-  { id: 'first-blood', title: 'Defeat 10 enemies', target: 10, reward: 50, stat: 'kills' },
-  { id: 'commander', title: 'Deploy 25 warriors', target: 25, reward: 50, stat: 'deployed' },
-  { id: 'conqueror', title: 'Win 3 battles', target: 3, reward: 100, stat: 'wins' },
+export const QUESTS: { id: string; title: string; titleAr: string; target: number; reward: number; stat: 'kills' | 'wins' | 'deployed' }[] = [
+  { id: 'first-blood', title: 'Defeat 10 enemies', titleAr: 'اهزم 10 أعداء', target: 10, reward: 50, stat: 'kills' },
+  { id: 'commander', title: 'Deploy 25 warriors', titleAr: 'أرسل 25 محاربًا', target: 25, reward: 50, stat: 'deployed' },
+  { id: 'conqueror', title: 'Win 3 battles', titleAr: 'انتصر في 3 معارك', target: 3, reward: 100, stat: 'wins' },
   // Longer milestone ladders give returning players something to work toward
   // after the first three; rewards stay modest next to a 100-gem single summon.
-  { id: 'veteran', title: 'Defeat 100 enemies', target: 100, reward: 100, stat: 'kills' },
-  { id: 'battalion', title: 'Deploy 150 warriors', target: 150, reward: 100, stat: 'deployed' },
-  { id: 'champion', title: 'Win 10 battles', target: 10, reward: 150, stat: 'wins' },
-  { id: 'legion', title: 'Defeat 500 enemies', target: 500, reward: 200, stat: 'kills' },
-  { id: 'general', title: 'Deploy 750 warriors', target: 750, reward: 200, stat: 'deployed' },
-  { id: 'warlord', title: 'Win 30 battles', target: 30, reward: 300, stat: 'wins' },
-  { id: 'annihilator', title: 'Defeat 2,500 enemies', target: 2500, reward: 400, stat: 'kills' },
+  { id: 'veteran', title: 'Defeat 100 enemies', titleAr: 'اهزم 100 عدوّ', target: 100, reward: 100, stat: 'kills' },
+  { id: 'battalion', title: 'Deploy 150 warriors', titleAr: 'أرسل 150 محاربًا', target: 150, reward: 100, stat: 'deployed' },
+  { id: 'champion', title: 'Win 10 battles', titleAr: 'انتصر في 10 معارك', target: 10, reward: 150, stat: 'wins' },
+  { id: 'legion', title: 'Defeat 500 enemies', titleAr: 'اهزم 500 عدوّ', target: 500, reward: 200, stat: 'kills' },
+  { id: 'general', title: 'Deploy 750 warriors', titleAr: 'أرسل 750 محاربًا', target: 750, reward: 200, stat: 'deployed' },
+  { id: 'warlord', title: 'Win 30 battles', titleAr: 'انتصر في 30 معركة', target: 30, reward: 300, stat: 'wins' },
+  { id: 'annihilator', title: 'Defeat 2,500 enemies', titleAr: 'اهزم 2,500 عدوّ', target: 2500, reward: 400, stat: 'kills' },
 ];
+
+/** A milestone's title in the current language (`title` stays the English text). Call while rendering. */
+export function questTitle(quest: Pick<(typeof QUESTS)[number], 'title' | 'titleAr'>): string { return tr(quest.title, quest.titleAr); }
+
+/** A troop role's shown name (`UnitDef.role` stays the English text). Call while rendering. */
+export function unitRoleLabel(kind: UnitKind): string {
+  return [tr('Melee', 'قتال قريب'), tr('Ranged', 'رماية'), tr('Heavy', 'ثقيل')][kind];
+}
 
 /** Whole local calendar days since 1970-01-01, so a reward resets at the player's midnight. */
 export function localDay(now: Date = new Date()): number {

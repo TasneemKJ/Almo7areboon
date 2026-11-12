@@ -1,18 +1,20 @@
 import { BATTLE_TIME_EPSILON } from './battle-time.ts';
 import { eraEconomyScale } from './data.ts';
+import { tr } from './locale.ts';
 import type { BattleState, ChapterMasteryRecord, MasteryProgress, Profile } from './types.ts';
 
 export interface MasteryAward { record: ChapterMasteryRecord; eligibleMask: number; newMask: number; coins: number; gems: number; }
 export interface ChapterMasteryView { record: ChapterMasteryRecord; thirdTitle: string; thirdRequirement: string; remainingCoins: number; remainingGems: number; }
 export interface ObjectiveProgress { value: number; target: number; comparison: 'at-most' | 'at-least'; unit: 'seconds' | 'roles' | 'skills' | 'enemies' | 'deployments'; }
 export interface AdvanceStatus { allowed: boolean; reason: 'available' | 'running' | 'uncleared' | 'complete' | 'invalid'; target: 'battle' | 'timeline' | 'none'; nextBattle: number | null; }
+// Each chapter's third seal: [title, requirement] in English, then Arabic. Picked by language in `chapterMastery`.
 const definitions = [
-  ['Before the Embers Fade', 'Win within 1:15.'],
-  ['Every Hand', 'Win after deploying all three troop roles.'],
-  ['A Steady Watch', 'Win using at most one skill.'],
-  ['A Moment of Stillness', 'Freeze at least three living enemies together, then win.'],
-  ['Break the Gathering', 'Defeat at least three enemies with one meteor, then win.'],
-  ['A Small Company', 'Win with no more than eighteen deployments.'],
+  ['Before the Embers Fade', 'Win within 1:15.', 'قبل أن يخبو الجمر', 'انتصر خلال 1:15.'],
+  ['Every Hand', 'Win after deploying all three troop roles.', 'كلّ الأيدي', 'انتصر بعد أن ترسل الأنواع الثلاثة من الجنود.'],
+  ['A Steady Watch', 'Win using at most one skill.', 'حراسة ثابتة', 'انتصر بمهارة واحدة على الأكثر.'],
+  ['A Moment of Stillness', 'Freeze at least three living enemies together, then win.', 'لحظة سكون', 'جمّد ثلاثة أعداء أحياء معًا على الأقل، ثم انتصر.'],
+  ['Break the Gathering', 'Defeat at least three enemies with one meteor, then win.', 'فرّق الحشد', 'اهزم ثلاثة أعداء على الأقل بنيزك واحد، ثم انتصر.'],
+  ['A Small Company', 'Win with no more than eighteen deployments.', 'سريّة صغيرة', 'انتصر دون أن ترسل أكثر من ثمانية عشر جنديًّا.'],
 ] as const;
 const validChapter = (chapter: number) => Number.isInteger(chapter) && chapter >= 0 && chapter < 6;
 const validTimeline = (timeline: number) => Number.isInteger(timeline) && timeline >= 1 && timeline <= 1000;
@@ -73,7 +75,7 @@ export function masteryAward(profile: Profile, state: BattleState): MasteryAward
 }
 export function chapterMastery(profile: Profile, chapter: number): ChapterMasteryView {
   const record = recordFor(profile,chapter), remaining = masteryReward(chapter,7 & ~record.earnedMask), definition = definitions[chapter];
-  return {record,thirdTitle:definition?.[0] ?? '',thirdRequirement:definition?.[1] ?? '',remainingCoins:remaining.coins,remainingGems:remaining.gems};
+  return {record,thirdTitle:definition ? tr(definition[0],definition[2]) : '',thirdRequirement:definition ? tr(definition[1],definition[3]) : '',remainingCoins:remaining.coins,remainingGems:remaining.gems};
 }
 export function advanceStatus(profile: Profile, state: Pick<BattleState,'phase'>): AdvanceStatus {
   const blocked = (reason: AdvanceStatus['reason']): AdvanceStatus => ({allowed:false,reason,target:'none',nextBattle:null});
