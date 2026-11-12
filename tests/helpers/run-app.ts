@@ -1,5 +1,6 @@
 import { runInNewContext } from 'node:vm';
 import { createDomPort, type DomEnv } from '../../src/app/dom-port.ts';
+import { isArabic, lang, n, plural, tr } from '../../src/ui/i18n.ts';
 
 /**
  * Runs extracted shell code in a stub context. Each app factory owns a state object (sessionState, navState,
@@ -8,6 +9,8 @@ import { createDomPort, type DomEnv } from '../../src/app/dom-port.ts';
  */
 export function runInApp(code: string, context: Record<string, unknown>): unknown {
   for (const name of ['sessionState', 'navState', 'questState', 'inputState', 'ports']) context[name] ??= context;
+  // Shell code writes its text through the language helpers; extracted code sees them as globals.
+  Object.assign(context, { tr: context.tr ?? tr, n: context.n ?? n, isArabic: context.isArabic ?? isArabic, lang: context.lang ?? lang, plural: context.plural ?? plural });
   // The page port runs over the same stubbed window, document and performance the harness provides.
   context.dom ??= createDomPort(stubEnv(context));
   return runInNewContext(code, context);

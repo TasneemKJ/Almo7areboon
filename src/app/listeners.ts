@@ -29,7 +29,7 @@ import { waveInspectionHtml } from '../ui/wave-inspection.ts';
 import { battleSelectionHtml, evolutionDialogHtml } from '../ui/progression-screen.ts';
 import { modalFocusables, nextFocusIndex, isEditingTarget } from '../ui/accessibility.ts';
 import { saveAtmosphere, normalizeAudioMix, saveAudioMix } from '../ui/audio-preferences.ts';
-import { saveLanguage } from '../ui/i18n.ts';
+import { n, saveLanguage, tr } from '../ui/i18n.ts';
 import { textIfChanged } from '../ui/dom-state.ts';
 import type { Runtime } from './runtime.ts';
 import type { ShellApi } from './shell.ts';
@@ -69,7 +69,7 @@ export function installListeners(deps: ListenersDeps): void {
         ports.navState.evolutionFromResult=false;
         {const deck=$('unit-cards');deck.dataset.evolveReveal=deck.dataset.evolveReveal==='a'?'b':'a';}
         if(returnToResult)ports.showResult();else{ports.closeModal(false);ports.switchTab('battle');}
-        if(!ports.sessionState.savedWarning)ports.toast(`Entering ${chapterPresentation(ports.sessionState.game.profile.age).title}.`);
+        if(!ports.sessionState.savedWarning){const title=chapterPresentation(ports.sessionState.game.profile.age).title;ports.toast(tr(`Entering ${title}.`,`ندخل ${title}.`));}
       }else{
         const html=evolutionDialogHtml(ports.sessionState.game.profile,ports.sessionState.game.state);
         if(html)ports.showModal('evolve',html);else ports.dismissModal();
@@ -105,17 +105,17 @@ export function installListeners(deps: ListenersDeps): void {
     'quests':()=>{ports.showQuests();},
     'save-recovery':()=>{ports.showSaveRecovery();},
     'import':()=>{if(ports.navState.modal==='save-recovery'&&ports.sessionState.session.status==='active')$('import-save')?.click();},
-    'reset':()=>{if(ports.navState.modal!=='settings'||ports.sessionState.session.status!=='active')return;ports.showModal('reset',`<h2 id="dialog-title">Start over?</h2><p>This deletes your progress on this browser: your age, coins, upgrades, unlocked battles, every card and all gems, quests and records.</p><p>Your sound, speed, motion and troop-shape choices stay. Export a save first if you might want this progress back.</p><button class="big-button blue" data-command="export">EXPORT SAVE FIRST</button><button class="big-button danger" data-command="confirm-reset">DELETE PROGRESS AND START OVER</button><button class="big-button secondary" data-command="close">KEEP MY PROGRESS</button>`,'close');},
+    'reset':()=>{if(ports.navState.modal!=='settings'||ports.sessionState.session.status!=='active')return;ports.showModal('reset',`<h2 id="dialog-title">${tr('Start over?','أتبدأ من جديد؟')}</h2><p>${tr('This deletes your progress on this browser: your age, coins, upgrades, unlocked battles, every card and all gems, quests and records.','هذا يمحو تقدّمك في هذا المتصفّح: عصرك ونقودك وتطويراتك والمعارك المفتوحة وكلّ البطاقات والجواهر والمهمّات والسجلّات.')}</p><p>${tr('Your sound, speed, motion and troop-shape choices stay. Export a save first if you might want this progress back.','اختياراتك للصوت والسرعة والحركة وأشكال الجند تبقى. صدّر حفظك أولاً إن كنت قد تريد هذا التقدّم لاحقاً.')}</p><button class="big-button blue" data-command="export">${tr('EXPORT SAVE FIRST','صدّر الحفظ أولاً')}</button><button class="big-button danger" data-command="confirm-reset">${tr('DELETE PROGRESS AND START OVER','امحُ التقدّم وابدأ من جديد')}</button><button class="big-button secondary" data-command="close">${tr('KEEP MY PROGRESS','احتفظ بتقدّمي')}</button>`,'close');},
     'confirm-reset':()=>{
       if(ports.navState.modal!=='reset'||ports.sessionState.session.status!=='active')return;
       const restored=restoreBackupWithSave(ports.sessionState.game,startOverProfile(ports.sessionState.game.profile),profile=>{syncWeekly(profile,weekId(localDay()));return ports.sessionState.session.save(profile).ok;});
-      if(!restored.ok){ports.toast('The new game could not be saved. Your current progress was not deleted.');return;}
-      ports.adoptRestoredGame(restored.game);ports.toast('Started a new game.');
+      if(!restored.ok){ports.toast(tr('The new game could not be saved. Your current progress was not deleted.','تعذّر حفظ اللعبة الجديدة. تقدّمك الحالي لم يُمحَ.'));return;}
+      ports.adoptRestoredGame(restored.game);ports.toast(tr('Started a new game.','بدأت لعبة جديدة.'));
     },
     'confirm-import':()=>{
       if(ports.navState.modal!=='import'||!ports.navState.pendingImport||ports.sessionState.session.status!=='active')return;const restored=restoreBackupWithSave(ports.sessionState.game,ports.navState.pendingImport,profile=>{syncWeekly(profile,weekId(localDay()));return ports.sessionState.session.save(profile).ok;});
-      if(!restored.ok){ports.toast('The save could not be written. Your current game was not replaced.');return;}
-      ports.adoptRestoredGame(restored.game);ports.toast('Save restored.');
+      if(!restored.ok){ports.toast(tr('The save could not be written. Your current game was not replaced.','تعذّرت كتابة الحفظ. لعبتك الحالية لم تُستبدَل.'));return;}
+      ports.adoptRestoredGame(restored.game);ports.toast(tr('Save restored.','استُعيد الحفظ.'));
     },
     'close':()=>{ports.dismissModal();},
   };
@@ -138,7 +138,7 @@ export function installListeners(deps: ListenersDeps): void {
       const accepted=ports.action({type:'summon',count});
       if(!ports.playable()||(ports.navState.modal as string|null)==='session')return true;
       if(accepted)ports.showModal('summon',summonedCardsHtml(before,ports.sessionState.game.profile));
-      else ports.toast('This pack is unavailable. Your gems were not spent.');return true;
+      else ports.toast(tr('This pack is unavailable. Your gems were not spent.','هذه الحزمة غير متاحة. جواهرك لم تُنفَق.'));return true;
     }
     return false;
   }
@@ -282,17 +282,18 @@ export function installListeners(deps: ListenersDeps): void {
       const request=++inputState.importRequest;
       if(ports.sessionState.session.status!=='active'||!ports.guardAction())return;
       const file=input.files?.[0],version=ports.navState.modalVersion;if(!file)return;
-      if(file.size>MAX_SAVE_CHARS){ports.toast('Choose a save file smaller than 100 KB.');input.value='';return;}
+      if(file.size>MAX_SAVE_CHARS){ports.toast(tr('Choose a save file smaller than 100 KB.','اختر ملفّ حفظ أصغر من 100 كيلوبايت.'));input.value='';return;}
       try{
         const decoded=importBackup(await file.text());
         if(request!==inputState.importRequest||lifetime.disposed||version!==ports.navState.modalVersion||ports.navState.modal!=='save-recovery'||ports.sessionState.session.status!=='active'||!ports.guardAction())return;
         if(!decoded.ok){ports.toast(decoded.error);input.value='';return;}
         ports.navState.pendingImport=decoded.profile;
-        ports.showModal('import',`<h2 id="dialog-title">Replace this save?</h2><p>Import timeline ${ports.navState.pendingImport.timeline}, ${chapterPresentation(ports.navState.pendingImport.age).title}, with ${money(ports.navState.pendingImport.coins)} coins.</p><p>Your current progress in this browser will be replaced. Export it first to keep a separate copy.</p><button class="big-button blue" data-command="confirm-import">REPLACE WITH THIS SAVE</button><button class="big-button secondary" data-command="close">CANCEL</button>`,'close');
+        const incoming=ports.navState.pendingImport,incomingTitle=chapterPresentation(ports.navState.pendingImport.age).title;
+        ports.showModal('import',`<h2 id="dialog-title">${tr('Replace this save?','أتستبدل هذا الحفظ؟')}</h2><p>${tr(`Import timeline ${incoming.timeline}, ${incomingTitle}, with ${money(incoming.coins)} coins.`,`استورد الخطّ الزمني ${n(incoming.timeline)}، ${incomingTitle}، ومعه من النقود ${n(money(incoming.coins))}.`)}</p><p>${tr('Your current progress in this browser will be replaced. Export it first to keep a separate copy.','سيُستبدَل تقدّمك الحالي في هذا المتصفّح. صدّره أولاً لتحتفظ بنسخة منفصلة.')}</p><button class="big-button blue" data-command="confirm-import">${tr('REPLACE WITH THIS SAVE','استبدل بهذا الحفظ')}</button><button class="big-button secondary" data-command="close">${tr('CANCEL','إلغاء')}</button>`,'close');
       }catch{
         if(request!==inputState.importRequest||lifetime.disposed||version!==ports.navState.modalVersion||ports.navState.modal!=='save-recovery'||ports.sessionState.session.status!=='active'||!ports.guardAction())return;
         input.value='';
-        ports.toast('The selected file could not be read. Your current game was not changed.');
+        ports.toast(tr('The selected file could not be read. Your current game was not changed.','تعذّرت قراءة الملفّ المختار. لعبتك الحالية لم تتغيّر.'));
       }
     });
   }
@@ -319,7 +320,7 @@ export function installListeners(deps: ListenersDeps): void {
     });
   }
   function listenPage():void {
-    lifetime.listen(root,'visual-fallback',()=>ports.toast('Some artwork could not load. The simplified battlefield is active.'));
+    lifetime.listen(root,'visual-fallback',()=>ports.toast(tr('Some artwork could not load. The simplified battlefield is active.','تعذّر تحميل بعض الرسوم. ساحة المعركة المبسّطة تعمل الآن.')));
     lifetime.listen<StorageEvent>(dom.viewEvents(),'storage',event=>{
       if(event.key===SAVE_KEY||event.key===BACKUP_KEY||event.key===null)ports.sessionState.session.check();
     });
