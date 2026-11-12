@@ -6,7 +6,7 @@ import type { Unit } from '../src/game/types.ts';
 import type { WaveStatus } from '../src/game/encounters.ts';
 import { battleGuidance, defeatAdvice, guidanceMarks, waveAccessibleLabel, waveLabel } from '../src/ui/battle-hud.ts';
 import { skillCue } from '../src/ui/skill-cues.ts';
-import { orderStatus } from '../src/ui/battle-orders.ts';
+import { orderStatus, updateOrderBanner } from '../src/ui/battle-orders.ts';
 import { gateChoiceLabel } from '../src/ui/field-gate-label.ts';
 import { fieldControlsHtml, fieldFoodReadout } from '../src/ui/field-controls.ts';
 import { fieldAnnouncement } from '../src/ui/field-announcement.ts';
@@ -99,6 +99,26 @@ test('wave chips, skill cues, orders and gate labels read in Arabic', t => {
   for (const kind of ['hold', 'advance'] as const) for (const ready of [true, false]) for (const active of [true, false]) assertArabic(gateChoiceLabel(kind, ready, active), 'gate label');
   assertArabic(fieldFoodReadout(99).label, 'food readout');
   assertArabic(fieldControlsHtml(), 'field controls');
+});
+
+test('the order banner names its orders in Arabic', t => {
+  setLang('ar'); t.after(() => setLang('en'));
+  const attrs = (): Record<string, string> => ({});
+  const buttons = ['hold', 'advance'].map(order => { const a = attrs(); return { dataset: { order }, disabled: false, attributes: a, setAttribute(k: string, v: string) { a[k] = v; } }; });
+  const status = { textContent: '' }, fill = { style: { transform: '' } };
+  const root = { dataset: {} as Record<string, string>, querySelector: (selector: string) => selector === '.order-status' ? status : fill, querySelectorAll: () => buttons } as unknown as HTMLElement;
+  const game = running();
+  game.state.orders = { charge: 70, active: null, until: 0 };
+  updateOrderBanner(root, game.state);
+  assertArabic(status.textContent, 'order banner');
+  for (const button of buttons) assertArabic(button.attributes['aria-label'], 'order button');
+});
+
+test('the Arabic spoken cue never carries a ticking count', t => {
+  setLang('ar'); t.after(() => setLang('en'));
+  assert.equal(fieldAnnouncement('عربة الطحين 42% · 30/40 صمود'), 'عربة الطحين');
+  assert.equal(fieldAnnouncement('احرس الساحة · بقي 12 ثانية'), 'احرس الساحة');
+  assert.equal(fieldAnnouncement('إمداد المؤونة يضيف 10 الآن، مرّة في كلّ معركة؛ أو انتظر 4 ث.'), 'إمداد المؤونة يضيف 10 الآن، مرّة في كلّ معركة؛ أو انتظر المؤونة.');
 });
 
 test('the regroup lesson after a defeat reads in Arabic, numbers isolated', t => {

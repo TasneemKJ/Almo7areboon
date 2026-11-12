@@ -34,8 +34,9 @@ function syncEconomy({root,$,game,money,coin,manualPaused}:HudView):void {
   textIfChanged($('food-count'),Math.floor(s.food).toString());$('food-fill').style.width=`${s.food>=99?100:(s.food%1)*100}%`;
   textIfChanged($('production'),tr(`${foodRate(p).toFixed(2)}/sec`,`${foodRate(p).toFixed(2)}/ث`));
   const food=game.upgradeStatus('food'),base=game.upgradeStatus('base'),max=tr('MAX','الأقصى');
-  textIfChanged($('food-level'),`${foodRate(p).toFixed(2)} ${tr('food/sec','مؤونة/ث')}${food.nextValue===null?` · ${max}`:` → ${food.nextValue.toFixed(2)}`}`);
-  textIfChanged($('base-level'),`${compactNumber(s.playerMaxHp)} ${tr('health','صمود')}${base.nextValue===null?` · ${max}`:` → ${compactNumber(base.nextValue)}`}`);
+  const arrow=tr('→','←');
+  textIfChanged($('food-level'),`${foodRate(p).toFixed(2)} ${tr('food/sec','مؤونة/ث')}${food.nextValue===null?` · ${max}`:` ${arrow} ${food.nextValue.toFixed(2)}`}`);
+  textIfChanged($('base-level'),`${compactNumber(s.playerMaxHp)} ${tr('health','صمود')}${base.nextValue===null?` · ${max}`:` ${arrow} ${compactNumber(base.nextValue)}`}`);
   htmlIfChanged($('food-upgrade'),food.cost===null?max:coin(food.cost));htmlIfChanged($('base-upgrade'),base.cost===null?max:coin(base.cost));
   $('food-upgrade').setAttribute('aria-label',food.cost===null?tr('Food production fully upgraded','إنتاج المؤونة مطوَّر بالكامل'):tr(`Upgrade food production for ${food.cost} coins`,`طوّر إنتاج المؤونة مقابل ${food.cost} من النقود`));
   $('base-upgrade').setAttribute('aria-label',base.cost===null?tr('Base health fully upgraded','صمود الحصن مطوَّر بالكامل'):tr(`Upgrade base health for ${base.cost} coins`,`طوّر صمود الحصن مقابل ${base.cost} من النقود`));

@@ -7,7 +7,7 @@ import type { BattleState, DeploymentStatus, Profile } from '../game/types.ts';
 import { chapterMastery } from '../game/mastery.ts';
 import { masteryAdvice } from './mastery-presentation.ts';
 import { chapterScouting } from './chapter-scouting.ts';
-import { isArabic, tr } from './i18n.ts';
+import { isArabic, plural, tr } from './i18n.ts';
 
 export { compactNumber };
 
@@ -112,7 +112,7 @@ const intentName=(intent:string,upper:boolean)=>{
 export function waveLabel(status: WaveStatus,objective?:MissionObjective): string {
   const p=status.preview;
   if(p){
-    const marks=isArabic()?['ق','ر','ث']:['M','R','H'];
+    const marks=isArabic()?['ق','ر','ثق']:['M','R','H'];
     const counts=p.counts.flatMap((count,index)=>count>0?[`${count}${marks[index]}`]:[]).join(' ');
     return tr(`${intentName(p.intent,true)} ${p.number}/${p.total} · ${counts} · ${Math.ceil(p.nextIn)}s`,`${intentName(p.intent,true)} ${p.number}/${p.total} · ${counts} · ${Math.ceil(p.nextIn)} ث`);
   }
@@ -126,5 +126,12 @@ export function waveAccessibleLabel(status: WaveStatus,objective?:MissionObjecti
   if(!p)return status.pendingEnemies>0?tr(`Final wave. ${status.pendingEnemies} ${status.pendingEnemies===1?'enemy':'enemies'} incoming.`,`الموجة الأخيرة. أعداء قادمون: ${status.pendingEnemies}.`):status.cleared?tr(`Waves cleared. ${objectiveOrder(objective)}.`,`انتهت الموجات. ${objectiveOrder(objective)}.`):tr(`${status.enemiesRemaining} enemies remain.`,`بقي من الأعداء: ${status.enemiesRemaining}.`);
   const roles=isArabic()?['قتال قريب','رماية','ثقيل']:['melee','ranged','heavy'];
   const counts=p.counts.flatMap((count,index)=>count>0?[isArabic()?`${roles[index]}: ${count}`:`${count} ${roles[index]}`]:[]).join(tr(', ','، '));
-  return tr(`${intentName(p.intent,false)} wave ${p.number} of ${p.total}. ${counts}. Arrives in ${Math.ceil(p.nextIn)} seconds.`,`موجة ${intentName(p.intent,false)} ${p.number} من ${p.total}. ${counts}. تصل بعد ${Math.ceil(p.nextIn)} ثانية.`);
+  return tr(`${intentName(p.intent,false)} wave ${p.number} of ${p.total}. ${counts}. Arrives in ${Math.ceil(p.nextIn)} seconds.`,`موجة ${intentName(p.intent,false)} ${p.number} من ${p.total}. ${counts}. تصل بعد ${arabicSeconds(Math.ceil(p.nextIn))}.`);
+}
+
+/** "ثانية واحدة", "ثانيتين", "5 ثوانٍ", "12 ثانية". */
+export function arabicSeconds(count:number):string {
+  if(count===1)return 'ثانية واحدة';
+  if(count===2)return 'ثانيتين';
+  return `${count} ${plural(count,['second','seconds'],['ثانية','ثانيتان','ثوانٍ','ثانية'])}`;
 }

@@ -30,7 +30,9 @@ function arabicAnnouncement(message:string):string {
   .replace(/مؤونة أكثر بعد \d+ ث\./,'مؤونة أكثر قريباً.')
   .replace(/جاهز بعد \d+ ث\./,'جاهز حين تصل مؤونة أكثر.')
   .split(' · ').filter((part,index)=>index===0||!/\d/.test(part)).join(' · ')
+  .replace(/\s*\(\d+(?:\.\d+)?\)/g,'')
+  .replace(/\s*\d+(?:\.\d+)?\s*[%٪]/g,'')
   .replace(/\s*\d+(?:\.\d+)?\s*\/\s*\d+/g,'')
-  .replace(/\s*\d+(?:\.\d+)?\s*(?:ث|ثانية|ثوانٍ|ثوان)(?=[\s.،؛]|$)/g,'')
+  .replace(/\s*\d+(?:\.\d+)?\s*(?:ث|ثانية|ثوانٍ|ثوان|ثانيتين|ثانيتان)(?=[\s.،؛]|$)/g,'')
   .trim();
 }
