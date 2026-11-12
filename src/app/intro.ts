@@ -1,4 +1,5 @@
-import { INTRO_BEATS, INTRO_SETTLE_MS, introCues, introHtml, introLength } from '../ui/intro-screen.ts';
+import { INTRO_BEATS, INTRO_SETTLE_MS, introCues, introHtml, introLength, introText } from '../ui/intro-screen.ts';
+import { lang } from '../ui/i18n.ts';
 import { BEAT_FRAMES, beatFrame, cameraSettled, createCamera, plateTransform, retarget, stepCamera, worldTransform, type IntroCamera } from '../ui/intro-camera.ts';
 import { beginIntroScore, endIntroScore, introScoreBeat } from '../view/audio.ts';
 import type { Runtime } from './runtime.ts';
@@ -39,7 +40,8 @@ export function createIntro(deps: IntroDeps) {
   const { ports, dom } = deps;
   const { root, lifetime } = dom;
   const introState: IntroState = { playing: false, beat: 0, replay: false, wasPaused: false, timers: [], layer: null, camera: null, frame: 0, lastTick: 0 };
-  let language:'en'|'ar'='en';
+  /** The game's language by default; the tale's own picker can change it for the rest of the session. */
+  let language:'en'|'ar'=lang();
   const reduced = () => dom.rootElement().dataset.motion === 'reduced';
   const schedule = (ms: number, run: () => void) => { introState.timers.push(dom.setTimer(run, ms)); };
   const shell = () => root.querySelector<HTMLElement>('.game-shell');
@@ -87,7 +89,7 @@ export function createIntro(deps: IntroDeps) {
     stopCamera();
     const layer = dom.createElement('div');
     layer.id = 'intro-layer'; layer.className = 'intro-layer';layer.lang=language;
-    layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-label', language==='ar'?'الحكاية الافتتاحية':'Opening tale');
+    layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-label', introText(language).label);
     layer.innerHTML = introHtml(ports.sessionState.game.profile.enemyAge,language);
     // The tale owns its input: nothing below it hears these events.
     layer.addEventListener('pointerdown', event => event.stopPropagation());
@@ -98,10 +100,11 @@ export function createIntro(deps: IntroDeps) {
     });
     layer.querySelector('select')?.addEventListener('change',event=>{
       language=(event.target as HTMLSelectElement).value==='ar'?'ar':'en';layer.lang=language;
-      layer.setAttribute('aria-label',language==='ar'?'الحكاية الافتتاحية':'Opening tale');
-      const kicker=layer.querySelector<HTMLElement>('.intro-kicker');if(kicker){kicker.textContent=language==='ar'?'حكاية من بلاد الشام':'A LEVANTINE FOLKTALE';kicker.lang=language;}
+      const text=introText(language);
+      layer.setAttribute('aria-label',text.label);
+      const kicker=layer.querySelector<HTMLElement>('.intro-kicker');if(kicker){kicker.textContent=text.kicker;kicker.lang=language;}
       layer.querySelectorAll<HTMLElement>('.intro-line').forEach((line,index)=>{line.textContent=INTRO_BEATS[index][language];line.lang=language;line.dir=language==='ar'?'rtl':'ltr';});
-      const skip=layer.querySelector<HTMLElement>('.intro-skip');if(skip)skip.textContent=language==='ar'?'تخطّ':'Skip';
+      const skip=layer.querySelector<HTMLElement>('.intro-skip');if(skip)skip.textContent=text.skip;
       const live=layer.querySelector<HTMLElement>('#intro-live');if(live){live.textContent=INTRO_BEATS[introState.beat][language];live.lang=language;}
     });
     layer.addEventListener('keydown', event => {

@@ -1,8 +1,14 @@
+import { tr } from './locale.ts';
+
 export type CardRarity = 'common' | 'rare' | 'epic' | 'legendary';
 
 export interface CardDef {
+  /** The save key. Fixed forever: a card's shown name can change, its id cannot. */
   id: string;
+  /** English name; show it through `cardName()`, which picks the player's language. */
   name: string;
+  nameAr: string;
+  /** English description; show it through `cardDescription()`. */
   description: string;
   icon: string;
   color: string;
@@ -14,45 +20,54 @@ export interface CardDef {
 const RARITIES: CardRarity[] = ['common', 'rare', 'epic', 'legendary'];
 const COLORS: Record<CardRarity, string> = { common: '#82b975', rare: '#76a8de', epic: '#b588d6', legendary: '#e6b750' };
 
-function card(name: string, rarity: CardRarity, stat: CardDef['stat'], icon: string, secondary?: CardDef['secondary']): CardDef {
+function card(id: string, name: string, nameAr: string, rarity: CardRarity, stat: CardDef['stat'], icon: string, secondary?: CardDef['secondary']): CardDef {
   const description = `Multiplies unit ${stat}${secondary ? ` and ${secondary === 'base' ? 'base health' : secondary === 'food' ? 'food production' : 'coins earned'}` : ''}.`;
-  return { id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name, description, icon, color: COLORS[rarity], stat, rarity, ...(secondary ? { secondary } : {}) };
+  return { id, name, nameAr, description, icon, color: COLORS[rarity], stat, rarity, ...(secondary ? { secondary } : {}) };
 }
 
-// Reference collection and progression tables:
-// https://we-are-warriors-game.fandom.com/wiki/Cards (consulted 2026-09-28).
-// This collection covers the four supported summon rarities; Ultimate is separate.
+/** The card's name in the player's language. */
+export function cardName(definition: Pick<CardDef, 'name' | 'nameAr'>): string { return tr(definition.name, definition.nameAr); }
+
+/** What the card strengthens, in the player's language. */
+export function cardDescription(definition: Pick<CardDef, 'description' | 'stat' | 'secondary'>): string {
+  const secondary = definition.secondary === 'base' ? ' وصمود الحصن' : definition.secondary === 'food' ? ' وإنتاج المؤونة' : definition.secondary === 'coins' ? ' والنقود المكتسبة' : '';
+  return tr(definition.description, `يرفع ${definition.stat === 'damage' ? 'ضرر' : 'صحّة'} الجنود${secondary}.`);
+}
+
+// An original collection of Levantine village things: hearth, harvest, craft and festival. Each id is the save
+// key the card has always had and stays exactly as it is; only the shown names belong to this collection.
+// It covers the four supported summon rarities.
 export const CARD_DEFS: CardDef[] = [
-  card('Turtle Shell', 'common', 'health', 'shield'),
-  card('Camp Fire', 'common', 'health', 'meteor'),
-  card('Dino Ribs', 'common', 'health', 'food'),
-  card('Bandages', 'common', 'health', 'heart'),
-  card('Canned Food', 'common', 'health', 'food'),
-  card('Furnace', 'common', 'health', 'meteor'),
-  card('Crop Seeds', 'common', 'health', 'evolution'),
-  card('Ancient Emblem', 'common', 'health', 'shield'),
-  card('Combat Dummy', 'common', 'damage', 'battle'),
-  card('Target', 'common', 'damage', 'battle'),
-  card('Grind Stone', 'common', 'damage', 'gear'),
-  card('Battle Horn', 'common', 'damage', 'sound'),
-  card('War Banner', 'common', 'damage', 'flag'),
-  card('Vial of Poison', 'common', 'damage', 'skills'),
-  card('Anvil', 'common', 'damage', 'gear'),
-  card('Weights', 'common', 'damage', 'battle'),
-  card('Red Rose', 'rare', 'damage', 'heart'),
-  card('Gun Powder', 'rare', 'damage', 'meteor'),
-  card('Sabre Cat Skull', 'rare', 'damage', 'battle'),
-  card('Trojan Horse', 'rare', 'damage', 'battle'),
-  card('Fountain of Life', 'rare', 'health', 'heart'),
-  card('Kevlar Thread', 'rare', 'health', 'shield'),
-  card('STEM-C5', 'rare', 'health', 'skills'),
-  card('Pestle and Mortar', 'rare', 'health', 'food'),
-  card('UAV-3.0', 'epic', 'damage', 'battle', 'base'),
-  card('Cave Painting', 'epic', 'damage', 'flag', 'base'),
-  card('Obelisk', 'epic', 'health', 'shield', 'base'),
-  card('Military Radio', 'epic', 'health', 'sound', 'base'),
-  card('T-Rex Head', 'legendary', 'damage', 'food', 'food'),
-  card('Robot Head', 'legendary', 'health', 'gear', 'coins'),
+  card('turtle-shell', 'Olive Wood Shield', 'درع خشب الزيتون', 'common', 'health', 'shield'),
+  card('camp-fire', 'Hearth Embers', 'جمر الموقد', 'common', 'health', 'meteor'),
+  card('dino-ribs', "Shepherd's Bread", 'خبز الراعي', 'common', 'health', 'food'),
+  card('bandages', 'Sage Poultice', 'لزقة الميرمية', 'common', 'health', 'heart'),
+  card('canned-food', 'Jar of Labneh', 'مرطبان اللبنة', 'common', 'health', 'food'),
+  card('furnace', 'Taboon Oven', 'فرن الطابون', 'common', 'health', 'meteor'),
+  card('crop-seeds', 'Wheat Seeds', 'بذور القمح', 'common', 'health', 'evolution'),
+  card('ancient-emblem', "Grandmother's Amulet", 'خرزة الجدّة', 'common', 'health', 'shield'),
+  card('combat-dummy', 'Straw Champion', 'فارس القشّ', 'common', 'damage', 'battle'),
+  card('target', 'Painted Gourd', 'القرعة المرسومة', 'common', 'damage', 'battle'),
+  card('grind-stone', 'Whetstone', 'حجر المِسَنّ', 'common', 'damage', 'gear'),
+  card('battle-horn', "Ram's Horn", 'قرن الكبش', 'common', 'damage', 'sound'),
+  card('war-banner', 'Village Banner', 'راية القرية', 'common', 'damage', 'flag'),
+  card('vial-of-poison', 'Bitter Oleander', 'الدفلى المُرّة', 'common', 'damage', 'skills'),
+  card('anvil', "Smith's Anvil", 'سندان الحدّاد', 'common', 'damage', 'gear'),
+  card('weights', 'Millstone', 'حجر الرحى', 'common', 'damage', 'battle'),
+  card('red-rose', 'Damask Rose', 'الوردة الدمشقية', 'rare', 'damage', 'heart'),
+  card('gun-powder', 'Festival Powder', 'بارود العيد', 'rare', 'damage', 'meteor'),
+  card('sabre-cat-skull', 'Lion of the Hills', 'أسد التلال', 'rare', 'damage', 'battle'),
+  card('trojan-horse', "Storyteller's Cane", 'عصا الحكواتي', 'rare', 'damage', 'battle'),
+  card('fountain-of-life', 'Village Spring', 'نبع القرية', 'rare', 'health', 'heart'),
+  card('kevlar-thread', 'Woven Mail', 'الزرد المنسوج', 'rare', 'health', 'shield'),
+  card('stem-c5', "Herbalist's Satchel", 'جراب العطّار', 'rare', 'health', 'skills'),
+  card('pestle-and-mortar', 'Stone Mortar', 'جرن الحجر', 'rare', 'health', 'food'),
+  card('uav-3-0', 'Watchtower Kite', 'طيّارة البرج الورقية', 'epic', 'damage', 'battle', 'base'),
+  card('cave-painting', 'Carved Lintel', 'العتبة المنقوشة', 'epic', 'damage', 'flag', 'base'),
+  card('obelisk', 'Standing Stone', 'الحجر القائم', 'epic', 'health', 'shield', 'base'),
+  card('military-radio', 'Rooftop Bell', 'جرس السطح', 'epic', 'health', 'sound', 'base'),
+  card('t-rex-head', 'Golden Sickle', 'المنجل الذهبي', 'legendary', 'damage', 'food', 'food'),
+  card('robot-head', "Merchant's Seal", 'ختم التاجر', 'legendary', 'health', 'gear', 'coins'),
 ];
 
 function nonnegativeInteger(value: number): number {
@@ -80,14 +95,13 @@ export function cardBonuses(copies: number[]): { damage: number; health: number;
   const bonuses = { damage: 1, health: 1, base: 1, food: 1, coins: 1 };
   if (!Array.isArray(copies)) return bonuses;
   CARD_DEFS.forEach((definition, index) => {
-    // This is a provisional arithmetic safety bound, not a reference-game level cap.
+    // A provisional arithmetic safety bound on the level.
     const level = Math.min(100, cardProgress(copies[index]).level);
     if (level === 0) return;
     const { initial, growth } = UNIT_BONUSES[definition.rarity];
     bonuses[definition.stat] *= initial * growth ** (level - 1);
     if (definition.secondary === 'base') bonuses.base *= 3 * 1.35 ** (level - 1);
-    // Legendary secondary curves are interpolated from the reference's rounded
-    // table; exact proprietary formulas are not available from that table.
+    // Legendary secondary curves are interpolated per level from rounded tables.
     if (definition.secondary === 'food') bonuses.food *= 1.5 + 0.015 * (level - 1);
     if (definition.secondary === 'coins') bonuses.coins *= 1.5 * 1.0225 ** (level - 1);
   });
@@ -129,7 +143,7 @@ export function availableSummonOdds(draws: number, copies?: readonly number[]): 
 export function drawCard(draws: number, rarityRoll: number, cardRoll: number, copies?: readonly number[]): number {
   const odds = copies ? availableSummonOdds(draws, copies) : summonLevel(draws).odds;
   if (!odds.some(weight => weight > 0)) return -1;
-  // One rounded reference row totals 99.9%; normalize its weights instead of
+  // One rounded odds row totals 99.9%; normalize its weights instead of
   // incorrectly assigning the missing 0.1% to the rarest card category.
   const roll = normalizedRoll(rarityRoll) * odds.reduce((sum, chance) => sum + chance, 0);
   let cumulative = 0;

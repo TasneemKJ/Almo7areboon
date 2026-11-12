@@ -68,7 +68,7 @@ test('the page paints the game colour and a loading or no-script message before 
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/html,body\{[^}]*background:#293541/);
  assert.doesNotMatch(html.match(/html,body\{[^}]*\}/)![0],/color:(?!#293541)|font-family/,'the inline rule must not override the ink colour or font that :root provides');
- assert.match(html,/<div id="app"><p class="boot" role="status">Loading/);
+ assert.match(html,/<div id="app"><p class="boot" role="status"><span lang="ar" dir="rtl">المحاربون<\/span> · <span lang="en">Almo7areboon<\/span>/,'a neutral bilingual loading line: the language is chosen only once the script runs');
  assert.match(html,/<noscript>.*needs JavaScript/);
 });
 
