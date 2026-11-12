@@ -16,7 +16,8 @@
 .film-actions[hidden]{display:none}.film-actions .film-note{font-size:.9rem;margin:0 0 12px}.film-actions button{min-height:44px;width:100%}
 .film-language select:focus-visible,.film-close:focus-visible,#company-film:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 @media(min-width:700px){.film-header{grid-template-columns:minmax(0,1fr) auto auto auto;gap:18px}.film-close{grid-column:4;grid-row:1}.film-language{grid-column:2;grid-row:1}.film-header>.film-note{grid-column:3;grid-row:1;max-width:none}.film-language span{max-width:none}}
-.intro-language{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:2;color:#fff1d0;font-size:13px;display:flex;align-items:center;gap:10px}
+.intro-language{position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:max(16px,env(safe-area-inset-right));z-index:2;color:#fff1d0;font-size:13px;display:flex;align-items:center;gap:10px}
+[dir="rtl"] .intro-language{inset-inline-end:max(16px,env(safe-area-inset-left))}
 .intro-language select{min-height:44px;color:#fff1d0;background:#0f2b33;border:1px solid #b7955f;border-radius:8px;padding:8px;font:inherit}
 .intro-language select:focus-visible{outline:3px solid #fff1d0;outline-offset:3px}
 .intro-line[lang="ar"]{font-family:Tahoma,Arial,sans-serif;line-height:1.65;max-width:24ch}

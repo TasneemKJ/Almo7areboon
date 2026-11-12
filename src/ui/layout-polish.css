@@ -7,8 +7,8 @@
 
 @media (min-width:900px) {
  .game-shell { max-width:560px; }
- .resources { left:16px; }
- .world-tools { right:16px; }
+ .resources { inset-inline-start:16px; }
+ .world-tools { inset-inline-end:16px; }
  .stage { left:18px; right:18px; }
  .deployment,.upgrades { padding-inline:18px; }
  .unit-cards { gap:12px; }

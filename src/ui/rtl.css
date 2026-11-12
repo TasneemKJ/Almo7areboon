@@ -1,0 +1,50 @@
+/* Arabic and right-to-left. The layout itself mirrors through logical properties in each sheet; this layer only adds
+   what has no logical form: Arabic type, a few mirrored glyphs and the two English strings that live in CSS.
+   Every rule is scoped to dir="rtl" or an Arabic document (:root:lang(ar)), so English is untouched, including
+   the Arabic lines English mode shows on purpose. The battlefield is a picture and is never
+   mirrored. Latin fonts lead each stack, so digits and any stray Latin keep the English face; Arabic letters fall
+   through to the first Arabic-capable face. */
+:root:lang(ar) {
+ --ar-ui:'Trebuchet MS','SF Arabic',system-ui,-apple-system,'Geeza Pro','Noto Sans Arabic','Noto Naskh Arabic',Tahoma,sans-serif;
+ --ar-serif:Georgia,'Noto Naskh Arabic','Al Nile','Damascus','Arabic Typesetting','Geeza Pro',serif;
+ --font-display:var(--ar-serif);
+ font-family:var(--ar-ui);
+}
+/* UI places that name their own Latin face. */
+:root:lang(ar) :is(
+ .gate-hit.order-ready .world-target-name,.gate-hit[aria-pressed="true"] .world-target-name,
+ .quest-record-count span,.boot
+) { font-family:var(--ar-ui); }
+/* Storybook serif places: book lettering stays bookish, in a naskh face. */
+:root:lang(ar) :is(
+ .story-rally,.story-open,.story-heading h2,.story-chapters button,.story-chapter-name,.story-route strong,
+ .chronicle-book summary,.chronicle-book h3,.story-house strong,.story-discovery-scene button,
+ .journey-landscape strong,.journey-heading,.journey-open,
+ .camp-heading h1,.camp-focus h2,.camp-skill-reading h3,.company-cinema h2,.village-voice,
+ .quest-record-dialog h2,.quest-record h3,.quest-records .quest-record-count,
+ #app[data-art-style="storybook"] :is(.stage h1,.big-button,.unit-name,.pause-banner,.scene-name),
+ .intro-line,.entry-copy h1
+) { font-family:var(--ar-serif); }
+/* Joined script: tracking pulls the letters of a word apart and capitals do not exist. The ◆◇ rank row is symbols. */
+:root:lang(ar) *,:root:lang(ar) *::before,:root:lang(ar) *::after { letter-spacing:normal!important; text-transform:none!important; }
+:root:lang(ar) .legacy-rank>span { letter-spacing:4px!important; }
+/* Naskh rises and falls further than Latin: give tight headings and dense copy more leading so marks never collide. */
+:root:lang(ar) :is(
+ .stage h1,.entry-copy h1,.camp-heading h1,.story-heading h2,.journey-landscape strong,.result-dialog h2,
+ .result-dialog .compact-result h2,.prestige-dialog h2,.session-dialog h2,.era-copy h3,.story-route strong,
+ .quest-record h3,.quest-records .quest-record-count,.company-cinema h2,.dialog h2,.screen-heading h2
+) { line-height:1.35; }
+:root:lang(ar) :is(
+ .dialog>p,.help-box p,.screen-heading p,.era-copy p,.collection-card p,.collection-details p,.skill-detail p,
+ .summon-panel>p,.evolution-warning p,.result-mastery p,.chapter-scouting p,.chapter-scouting small,.village-voice,
+ .camp-focus>p,.camp-focus-actions>p,.camp-heading>p:not(.eyebrow),.camp-footer>p,.camp-skill-reading,
+ .story-route span,.chronicle-book,.story-house small,.journey-goal strong,.deploy-hint,.toast,.field-cue,
+ #entry-subtitle,.preferences-fields .preference-note,.quest-records .quest-record-note,
+ .quest-records #quest-eligibility,.compact-result-next,.skill-note,.save-note,.chapter-continuation p
+) { line-height:1.75; }
+:root:lang(ar) .intro-line { line-height:1.55; }
+/* The arrow on Continue, Next and chapter rows points the way you read. */
+[dir="rtl"] .icon:has(>path[d^="M5 16h22"]) { transform:scaleX(-1); }
+/* The two strings CSS paints itself. */
+:root:lang(ar) .wave-inspect:not(:disabled)::after { content:'؟'; }
+:root:lang(ar) #battlefield[data-renderer="loading"]::before { content:'نجهّز ساحة المعركة…'; }

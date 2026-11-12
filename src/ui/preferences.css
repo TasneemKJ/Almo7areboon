@@ -6,6 +6,9 @@
 .preference-check input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:var(--blue)}
 .preference-check span{min-width:0;overflow-wrap:anywhere}
 .preference-select{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px}
+/* The bilingual "Language · اللغة" caption is three inline pieces: keep them on one line above the picker. */
+.preference-language{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:.3em}
+.preference-language select{flex-basis:100%}
 .preference-select select{min-height:44px;max-width:100%;width:100%;padding:8px;border:1px solid var(--paper-edge);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
 .preferences-fields input:focus-visible,.preferences-fields select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .preferences-fields .preference-note{margin:0 0 5px;font-size:12px;line-height:1.4}

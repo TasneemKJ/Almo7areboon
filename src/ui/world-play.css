@@ -28,7 +28,7 @@
 .field-cue{position:absolute;top:14%;left:24px;right:24px;margin:0;text-align:center;color:#fff0d0;text-shadow:0 2px 5px #0b251d;font-size:13px;line-height:1.45;pointer-events:none;z-index:4}
 #field-return{display:none}
 #app[data-field-mode="camp"] .field-targets,#app[data-field-mode="camp"] .field-chrome,#app[data-field-mode="camp"] .field-cue{display:none}
-#app[data-field-mode="camp"] #field-return{display:block;position:absolute;top:12px;left:12px;z-index:12;min-height:44px;padding:8px 12px;background:#efe0ba;border:1px solid #786348;border-radius:9px}
+#app[data-field-mode="camp"] #field-return{display:block;position:absolute;top:12px;inset-inline-start:12px;z-index:12;min-height:44px;padding:8px 12px;background:#efe0ba;border:1px solid #786348;border-radius:9px}
 #app[data-field-mode="field"][data-entry="play"] .session-notice{grid-row:2;height:auto;min-height:28px;align-self:end}
 @media(orientation:landscape) and (max-height:540px){#app[data-field-mode="field"] .stage h1{font-size:18px}.field-cue{top:18%}}
 
@@ -40,7 +40,7 @@
 .world:has(#field-context:not([hidden])) .stage{visibility:hidden}
 
 /* Optional colour-independent role cue stays with each real waiting figure. */
-.recruit-hit .troop-mark{top:-8px;left:calc(50% - 4px);width:8px;height:8px;filter:drop-shadow(0 1px 2px #10242f)}
+.recruit-hit .troop-mark{top:-8px;left:calc(50% - 4px);right:auto;width:8px;height:8px;filter:drop-shadow(0 1px 2px #10242f)}
 
 /* Incoming first-deployment teaching follows the real waiting defender too. */
 .recruit-hit.teach.recruit-ready::after{border-width:2px;box-shadow:0 0 16px #ffd27a99}
@@ -48,8 +48,11 @@
 @keyframes field-teach-ring{0%,100%{box-shadow:0 0 6px #ffd27a55}50%{box-shadow:0 0 20px #ffd27acc}}
 
 /* Food readout: the one resource the field's core tap spends, at the top-left edge opposite Pause, clear of the title. */
-.field-food{position:absolute;z-index:8;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:2px;min-height:44px;max-width:56px;box-sizing:border-box;margin:0;padding:0 8px 0 4px;border:1px solid #d8bd7f88;border-radius:12px;background:#16352ee6;color:#fff0c9;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none}
+.field-food{position:absolute;z-index:8;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:2px;min-height:44px;max-width:56px;box-sizing:border-box;margin:0;padding-block:0;padding-inline:4px 8px;border:1px solid #d8bd7f88;border-radius:12px;background:#16352ee6;color:#fff0c9;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;pointer-events:none}
 .field-food[hidden]{display:none}
+/* The food chip and Pause are pinned to screen corners, not to the world, so they swap corners under RTL (safe areas are physical, so the env() side swaps too). */
+[dir="rtl"] .field-food{left:auto;right:max(12px,env(safe-area-inset-right))}
+[dir="rtl"] .field-chrome{right:auto;left:max(12px,env(safe-area-inset-left))}
 .field-food .icon{width:20px;height:20px}
 @media(max-width:360px){#app[data-field-mode="field"] .stage h1{font-size:18px}}
 .field-food.full{border-color:#efce81}
@@ -67,7 +70,8 @@
 }
 .gate-hit[aria-pressed="true"] .world-target-name{background:#5a4726f5;color:#fff6d9}
 @media(max-width:359px){.gate-hit.order-ready .world-target-name{max-width:78px;font-size:12px}}
-/* The gates hug the screen edges: each label grows inward from its own gate's outer edge, never off-screen. */
+/* The gates hug the screen edges: each label grows inward from its own gate's outer edge, never off-screen.
+   Physical on purpose: the gates are painted on the unmirrored battlefield (yours left, the rival's right). */
 .gate-hit[data-field-gate="hold"] .world-target-name{left:0;right:auto;transform:none}
 .gate-hit[data-field-gate="advance"] .world-target-name{left:auto;right:0;transform:none}
 @media(forced-colors:active){
