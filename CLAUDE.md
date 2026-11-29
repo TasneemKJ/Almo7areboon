@@ -20,3 +20,13 @@
 - Keep text in the existing English copy style; controls are native buttons at least 44px.
 - Every fix gets a test in `tests/`; tests that load `main.ts` through a stub list the imports it needs (`tests/main-integration.test.ts`).
 - Verify in a browser at phone width with touch, and view the screenshots.
+
+## Tas Games studio
+This repo is one game in the Tas Games studio (~/Projects/tas-games-studio, its games/ folder). Work from the studio:
+open Claude at ~/Projects/tas-games-studio. Opened here instead, the studio's RULES.md loads only after you approve
+its import the first time (it sits outside this folder).
+- This game's card, own rules and notes: studio/CARD.md (next job under "Open work"), studio/RULES.md if present,
+  studio/ notes, studio/play/ (play and critic logs), studio/game.json (its identity).
+- Task list: TODO.md. Run: `npm run dev`, `npm test`, `npm run build`. Commit only when `npm test` shows 0 failures.
+- When rules disagree: approvals, money, store, builds and schedules follow the studio RULES.md; code, architecture,
+  design, style and this repo's git flow follow this repo's own docs (AGENTS.md, ARCHITECTURE.md, docs/).
