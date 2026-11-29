@@ -3,3 +3,4 @@ dist/
 .DS_Store
 .superpowers/
 artifacts/
+studio/play/*/  # play-session frames (PNG), local only

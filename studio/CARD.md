@@ -1,0 +1,10 @@
+# Almo7areboon (المحاربون, Almo)
+
+Game card for the Tas Games studio (~/Projects/tas-games-studio). Notes next to it in studio/; play logs in studio/play/.
+- What it is: Lane battle game: troops, a wall, dusk raids. Comparables: Stick War Legacy, Age of War, Kingdom Two Crowns, Clash Royale, Bad North.
+- State: 1.7 READY_FOR_SALE · 1.6 READY_FOR_SALE · 1.5 READY_FOR_SALE (App Store Connect API, 2026-11-29; READY_FOR_SALE = live). App ID 6834161789, bundle Tas.Almo7areboon.
+- History: 1.7 is live (2026-11-27: battlefield atmosphere, fort identity, wave telegraphs, combat animations, pacing). 2026-11-29: the bibles written from the code.
+- Open work: Owner review of the troop sprites was pending on 2026-11-24 (blind reviewers flagged the club troop as near-caricature) and is not marked done since.
+- Selling: One-time purchase; dusk raid subscription. Age rating likely not 4+.
+- Raw sources: this repo (PENDING.md, docs/ bibles, code), studio/ notes, studio/play/ logs.
+- Updated: 2026-11-29 (state from ASC; history and open work from the repo git log 2026-11-25 to 2026-11-29)
