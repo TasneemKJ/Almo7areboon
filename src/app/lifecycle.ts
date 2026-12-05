@@ -1,4 +1,4 @@
-import { askForRatingAfter, onStoreChange, wonClimax } from '../ui/app-bridge.ts';
+import { askForRatingAfter, wonClimax } from '../ui/app-bridge.ts';
 import { DUSK_HELD_BREATH_MS } from '../game/dusk-raid.ts';
 import { BLADE_HOLD_MS, BLADE_LAST_MS, fieldBlades } from '../game/smithy.ts';
 import { createSaveSession, type SaveSession } from '../game/save-session.ts';
@@ -88,8 +88,6 @@ export function createLifecycle(deps: LifecycleDeps) {
     audioMix: loadAudioMix(),
     manualPaused: false,
   };
-  // Never after a purchase: any word from the store (a purchase, a restore, a renewal) drops an ask still owed.
-  onStoreChange(()=>{sessionState.ratingDue=false;});
   function playable(){return sessionState.sessionReady&&sessionState.pagePresent&&!lifetime.disposed&&(sessionState.session.status==='active'||sessionState.session.status==='temporary');}
   function guardAction(){return playable()&&sessionState.session.check();}
   function sessionPresentation(status:SaveSessionStatus){
@@ -189,7 +187,11 @@ export function createLifecycle(deps: LifecycleDeps) {
     if(s.phase!==sessionState.lastPhase){if(sessionState.lastPhase==='running'&&(s.phase==='won'||s.phase==='lost'))sessionState.resultDue=now+(s.dusk&&s.phase==='won'?DUSK_HELD_BREATH_MS:dom.rootElement().dataset.motion==='reduced'?350:1300);if(sessionState.lastPhase==='running'&&!s.dusk&&fieldBlades(sessionState.game.profile).length){sessionState.resultDue+=BLADE_HOLD_MS;sessionState.bladeHold=true;}sessionState.lastPhase=s.phase;}
     if(sessionState.bladeHold&&!fieldBlades(sessionState.game.profile).length){sessionState.bladeHold=false;sessionState.resultDue=Math.min(sessionState.resultDue,now+BLADE_LAST_MS);}
     const reviewHoldingResult=dom.automated()&&dom.query('canvas')?.dataset.battlefieldReviewFrameReady===s.phase;
-    if(ports.navState.entryEntered&&playable()&&ports.navState.modal!=='session'&&(s.phase==='won'||s.phase==='lost')&&sessionState.resultShown!==s.phase&&now>=sessionState.resultDue&&!reviewHoldingResult){sessionState.resultShown=s.phase;ports.showResult();if(sessionState.ratingDue&&s.phase==='won'){sessionState.ratingDue=false;askForRatingAfter([{type:'win'}]);}}
+    if(ports.navState.entryEntered&&playable()&&ports.navState.modal!=='session'&&(s.phase==='won'||s.phase==='lost')&&sessionState.resultShown!==s.phase&&now>=sessionState.resultDue&&!reviewHoldingResult){sessionState.resultShown=s.phase;ports.showResult();}
+    // The store's rating ask waits for the result dialog to close (never over an open dialog). «Next» resets the
+    // battle to ready in the same tap, so ready counts too: asking only while still won never fired in play.
+    // a purchase or a second ask in the session is refused by askForRatingAfter.
+    if(sessionState.ratingDue&&(s.phase==='ready'||(s.phase==='won'&&sessionState.resultShown==='won'))&&ports.navState.modal===null){sessionState.ratingDue=false;askForRatingAfter([{type:'win'}]);}
     if(s.phase==='ready'||s.phase==='running'){sessionState.resultShown='';sessionState.bladeHold=false;}
     if(playable()&&sessionState.session.status==='active'&&now-sessionState.lastSave>5000)persist();
   }
@@ -215,8 +217,8 @@ export function createLifecycle(deps: LifecycleDeps) {
     playCombatEvents(batch,sessionState.game.profile.sound&&playable()&&!dom.hidden()&&!sessionState.manualPaused&&!sessionState.game.state.paused&&ports.navState.activeTab==='battle'&&ports.navState.modal===null);
     if(batch.some(event=>event.type==='win')&&guardAction()){const receipt=sessionState.game.profile.pendingVictory,mask=receipt&&receipt.settlement==='mastery-v1'?receipt.newMask:0;sessionState.game.dispatch({type:'weekly-sync',week:weekId(localDay()),earned:(mask&1)+((mask>>1)&1)+((mask>>2)&1)});}
     if(batch.some(event=>event.type==='win'||event.type==='lose'))persist();
-    // The rating ask is owed only by a won climax, a chapter boss won (wonClimax); a defeat cancels it, and so does a
-    // purchase (onStoreChange above). A launch owes nothing: a restored result arrives without a battle batch.
+    // The rating ask is owed only by a won climax, a chapter boss won (wonClimax); a defeat cancels it. A purchase is
+    // checked when the ask is made (askForRatingAfter). A launch owes nothing: a restored result arrives without a battle batch.
     if(batch.some(event=>event.type==='lose'))sessionState.ratingDue=false;else if(batch.some(event=>event.type==='win')&&wonClimax(sessionState.game.profile,sessionState.game.state))sessionState.ratingDue=true;
   }
   return { playable, guardAction, sessionPresentation, acquireSession, rebuildArmy, toast, persist, syncPause, syncVillagePresentation, syncMarks, syncMotion, action, update, exportSave, adoptRestoredGame, suspendSession, events, sessionState: sessionState as Pick<SessionState, 'acquisitionVersion' | 'atmosphereEnabled' | 'audioMix' | 'game' | 'hasPlayed' | 'lastSavedAt' | 'manualPaused' | 'pagePresent' | 'resultShown' | 'resumeOwnership' | 'retriedSession' | 'savedWarning' | 'session' | 'sessionReady' | 'toastTimer' | 'villagePresentation'> };

@@ -108,7 +108,7 @@ test('after a raid turned back: a held breath of 1.5 s, the banner settles, one 
   for (const line of Object.values(DUSK_AFTER_LINE)) assert.doesNotMatch(line, /!|لمس|ولادة|ميلاد|birth/);
   assert.equal(DUSK_AFTER_LINE.ar, 'صمدت القناديل، ورحل المغيرون.');
   const lifecycle = readFileSync(new URL('../src/app/lifecycle.ts', import.meta.url), 'utf8');
-  assert.match(lifecycle, /ports\.showResult\(\);if\(sessionState\.ratingDue&&s\.phase==='won'\)\{sessionState\.ratingDue=false;askForRatingAfter/, 'an ask, when owed, follows the result, after the pause');
+  assert.match(lifecycle, /ports\.showResult\(\);\}\n(?:\s*\/\/[^\n]*\n)+\s*if\(sessionState\.ratingDue&&\(s\.phase==='ready'\|\|\(s\.phase==='won'&&sessionState\.resultShown==='won'\)\)&&ports\.navState\.modal===null\)\{sessionState\.ratingDue=false;askForRatingAfter/, 'an ask, when owed, follows the result once its dialog has closed');
   const { wonClimax } = await import('../src/ui/app-bridge.ts');
   assert.equal(wonClimax({ pendingVictory: null }, { phase: 'won', dusk: { lamps: [] } }), false, 'a raid turned back owes no rating ask (1.3)');
   assert.match(lifecycle, /if\(batch\.some\(event=>event\.type==='lose'\)\)sessionState\.ratingDue=false;else if\(batch\.some\(event=>event\.type==='win'\)&&wonClimax\(sessionState\.game\.profile,sessionState\.game\.state\)\)sessionState\.ratingDue=true/, 'only a won climax just played');

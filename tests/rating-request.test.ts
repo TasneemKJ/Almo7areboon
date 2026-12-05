@@ -41,7 +41,7 @@ test('the ask is owed only by a won climax, a chapter boss won: never a replay, 
   assert.equal(wonClimax(first, { phase: 'lost' }), false, 'never a defeat');
   assert.equal(wonClimax(expedition(2), { phase: 'lost' }), false);
   const lifecycle = readFileSync(new URL('../src/app/lifecycle.ts', import.meta.url), 'utf8');
-  assert.match(lifecycle, /onStoreChange\(\(\)=>\{sessionState\.ratingDue=false;\}\)/, 'a purchase drops an ask still owed');
+  assert.doesNotMatch(lifecycle, /onStoreChange\(\(\)=>\{sessionState\.ratingDue=false;\}\)/, 'a store word alone no longer drops the ask; a purchase is refused where the ask is made (rating-after-purchase)');
   assert.match(lifecycle, /function adoptRestoredGame\(restored:Game\)\{\n\s*sessionState\.game=restored;sessionState\.ratingDue=false;/, 'a restored save owes nothing');
 });
 

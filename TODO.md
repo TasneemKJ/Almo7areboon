@@ -317,3 +317,7 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 - [x] More from Tas: tas-engine's `more-games.js` and catalogue (ffcf5bc, byte for byte, pinned by hash in `tests/more-from-tas.test.ts`), a quiet Preferences row, the sheet (`ui/more-games-screen.ts`), `moreGames` in `Almo7areboonConfig.swift`, the page bridge synced (`openStoreProduct`).
 - [x] Start over sticks in the app: the TasKit vault (flush, copy, restore only when no `almo7areboon` key exists) never brings the old save back (`tests/start-over-vault.test.ts`).
 - [ ] Build the app against tas-engine ffcf5bc and check the store sheet opens for each live game on a phone (owner, Xcode).
+
+## 2026-12-05 Ratings and reviews (studio R1)
+- [x] «قيّم اللعبة» in Settings (writeReview); the ask waits for the result to close, once a session, never after a purchase. Live: first battle won, "next", 1 ask in the camp.
+- [ ] Needs a new build (owner asks, A3); then check the review page and the prompt on a device. NOT ASSESSED here.

@@ -81,6 +81,7 @@ extension TasGameConfig {
         debugJSDefaultsKey: "almoDebugJS", // `simctl launch … -almoDebugJS "…"`
         // More from Tas: every other game in tas-engine's web/more-games/catalog.json (ffcf5bc), live or not yet,
         // never Almo7areboon itself (6834161789). The page shows only the live ones (src/ui/more-games-screen.ts).
-        moreGames: ["6832737533", "6834160063", "6834160769", "6834161557", "6834162759", "6834806309"]
+        moreGames: ["6832737533", "6834160063", "6834160769", "6834161557", "6834162759", "6834806309"],
+        appStoreID: "6834161789" // this game: the Rate the game row opens its review page (TasKit writeReview)
     )
 }

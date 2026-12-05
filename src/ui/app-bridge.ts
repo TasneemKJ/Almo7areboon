@@ -21,7 +21,7 @@ export interface TasBridge {
   openPage(name: 'terms' | 'privacy' | 'support' | 'subscriptions'): boolean;
   share(dataURL: string): boolean;
   post(type: string, data?: unknown): boolean;
-  /** After a won climax only: the app may ask for a rating, at most once per 90 days (TasKit c87e8af). */
+  /** After a won climax only: the app may ask for a rating, at most once per 90 days (TasKit c87e8af); the page asks once per session. */
   requestReview(): boolean;
   /** More from Tas: one of the studio's other games in Apple's in-app store sheet; only IDs in TasGameConfig.moreGames open (TasKit ffcf5bc). */
   openStoreProduct(id: string, campaign: string): boolean;
@@ -38,7 +38,11 @@ export const LAMPLIGHTER_PLANS = [LAMPLIGHTER_MONTHLY, LAMPLIGHTER_YEARLY] as co
 export type LamplighterPlan = typeof LAMPLIGHTER_PLANS[number];
 
 const listeners = new Set<(bridge: TasBridge, unlockedNow: boolean) => void>();
+/** One app session = one page load. The store's rating ask goes at most once in it, and never after a purchase in it. */
+const PAID_PRODUCTS = [FULL_JOURNEY, LAMPLIGHTER_MONTHLY, LAMPLIGHTER_YEARLY] as const;
+let askedThisSession = false, boughtThisSession = false;
 function notify(bridge: TasBridge, before?: Record<string, boolean>): void {
+  if (before && PAID_PRODUCTS.some(key => before[key] !== true && bridge.owned[key] === true)) boughtThisSession = true;
   const unlockedNow = !!before && before[FULL_JOURNEY] !== true && bridge.owned[FULL_JOURNEY] === true;
   for (const listener of listeners) { try { listener(bridge, unlockedNow); } catch { /* one screen's failure never stops another */ } }
 }
@@ -79,7 +83,18 @@ export function lamplighterPlan(bridge: Pick<TasBridge, 'inApp' | 'owned'> = alm
  * per 90 days, TasKit c87e8af). Returns whether it asked.
  */
 export function askForRatingAfter(batch: readonly { type: string }[], bridge: Pick<TasBridge, 'inApp' | 'requestReview'> = almoApp): boolean {
-  return bridge.inApp && batch.some(event => event.type === 'win') && !batch.some(event => event.type === 'lose') && bridge.requestReview() === true;
+  if (!bridge.inApp || askedThisSession || boughtThisSession) return false;
+  if (!batch.some(event => event.type === 'win') || batch.some(event => event.type === 'lose')) return false;
+  const sent = bridge.requestReview() === true;
+  if (sent) askedThisSession = true;
+  return sent;
+}
+/**
+ * Settings' «Rate the game» (the app only): the player's own tap opens this game's App Store review page (TasKit
+ * writeReview). Never requestReview: that is the store's ask, and it has its own gate above.
+ */
+export function rateGame(bridge: Pick<TasBridge, 'inApp' | 'post'> = almoApp): boolean {
+  return bridge.inApp && bridge.post('writeReview');
 }
 /**
  * A won climax, the only moment the rating ask may follow: a chapter boss won. On the chapter's own road that is the

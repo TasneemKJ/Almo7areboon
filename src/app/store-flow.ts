@@ -1,5 +1,5 @@
 import { sharePostcard } from '../ui/victory-postcard.ts';
-import { almoApp, evolutionNeedsFullJourney, FREE_AGES, freeChapterFor, journeyHeld, FULL_JOURNEY, ownsFullJourney, installSaveFlush, LAMPLIGHTER_MONTHLY, LAMPLIGHTER_YEARLY, manageSubscriptions, onStoreChange, type TasBridge } from '../ui/app-bridge.ts';
+import { almoApp, rateGame, evolutionNeedsFullJourney, FREE_AGES, freeChapterFor, journeyHeld, FULL_JOURNEY, ownsFullJourney, installSaveFlush, LAMPLIGHTER_MONTHLY, LAMPLIGHTER_YEARLY, manageSubscriptions, onStoreChange, type TasBridge } from '../ui/app-bridge.ts';
 import { fullJourneyHtml } from '../ui/full-journey-screen.ts';
 import { lamplighterHtml } from '../ui/lamplighter-screen.ts';
 import { chapterPresentation } from '../ui/chapter-presentation.ts';
@@ -11,7 +11,7 @@ import type { ShellApi } from './shell.ts';
 export type StoreOrigin = 'settings' | 'evolve' | 'evolve-result' | 'other';
 export const STORE_MODALS = ['full-journey', 'lamplighter'] as const;
 /** The buttons whose commands the store flow handles (listeners.ts routes them here). */
-export const STORE_COMMANDS = ['full-journey', 'lamplighter', 'buy-full-journey', 'buy-lamplighter-monthly', 'buy-lamplighter-yearly', 'restore-purchases', 'manage-subscriptions', 'open-terms', 'open-privacy', 'open-support', 'share-postcard', 'free-chapters'] as const;
+export const STORE_COMMANDS = ['full-journey', 'lamplighter', 'buy-full-journey', 'buy-lamplighter-monthly', 'buy-lamplighter-yearly', 'restore-purchases', 'manage-subscriptions', 'open-terms', 'open-privacy', 'open-support', 'share-postcard', 'free-chapters', 'rate-game'] as const;
 
 export interface StoreFlowDeps {
   dom: Pick<Runtime, 'lifetime'>;
@@ -94,6 +94,7 @@ export function createStoreFlow(deps: StoreFlowDeps, bridge: TasBridge = almoApp
       case 'open-terms': bridge.openPage('terms'); return true;
       case 'open-privacy': bridge.openPage('privacy'); return true;
       case 'open-support': bridge.openPage('support'); return true;
+      case 'rate-game': rateGame(bridge); return true;
       // Declining a held save: step back to the last free chapter (a choice of battle, as in the battle list; the
       // furthest battle reached stays on record and opens again with Full Journey).
       case 'free-chapters': {
