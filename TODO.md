@@ -321,3 +321,4 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 ## 2026-12-05 Ratings and reviews (studio R1)
 - [x] «قيّم اللعبة» in Settings (writeReview); the ask waits for the result to close, once a session, never after a purchase. Live: first battle won, "next", 1 ask in the camp.
 - [ ] Needs a new build (owner asks, A3); then check the review page and the prompt on a device. NOT ASSESSED here.
+- 2026-12-05: App preview draft (iPhone, Arabic, 20 s, silent track): ios/store/preview/ (record.sh). Upload is the owner's. iPad preview not made.
