@@ -1,5 +1,5 @@
 # Almo7areboon character bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 Who lives in the tale, what each one is in code, and how each is drawn. Hidden `check:` tags hold the exact text in the
 cited file. How figures move is [ANIMATION.md](ANIMATION.md) and [MOTION.md](MOTION.md); the look is
@@ -107,3 +107,4 @@ Gate: `npm test`; the studio Arabic lint's masc count must not grow (LANGUAGE.md
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

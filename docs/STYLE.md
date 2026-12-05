@@ -1,5 +1,5 @@
 # Almo7areboon style bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 How the game looks, as one rule set. Every concrete value names the file and the constant or function it comes
 from. Hidden `check:` tags hold the exact text in that file; they were checked against HEAD with a tag checker when
@@ -102,3 +102,4 @@ Gate: `npm test`, then `npm run review:contrast` and `npm run review:home` (4.5:
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

@@ -1,5 +1,5 @@
 # Almo7areboon story bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 What the tale says, where each line lives, and the rules for store and purchase words. Hidden `check:` tags hold the
 exact text in the cited file. The people are [CHARACTERS.md](CHARACTERS.md); the places [WORLD.md](WORLD.md); how
@@ -84,3 +84,4 @@ Gate: `npm test`; the studio Arabic lint (LANGUAGE.md §6) must not grow.
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

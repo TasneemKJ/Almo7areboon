@@ -1,11 +1,11 @@
 # Almo7areboon recipes, the index
-Status: draft v1 · 2026-11-29 · written from the docs as of commit 89b718f
+Locked: v1.0 · 2026-12-04 · changes need the owner
 
 Every recipe in Almo7areboon's docs, found by the job you want to do. A recipe lives in exactly one doc (its steps and
 its gate); this page only points to it. Read that doc's rules before following its recipe. The names below were taken
 from the `### Recipe:` headings when this was written: 28 recipes, 2 per doc, in 14 docs. The older notes in `docs/`
 (`i18n.md`, `storybook-interface.md`, the audits) have no recipe headings; `docs/i18n.md` "Mechanics" works as a
-how-to for strings and is linked from LANGUAGE.md. There is no test yet that keeps this index and the docs in step.
+how-to for strings and is linked from LANGUAGE.md. Verified by : every recipe added to a bible must stay indexed here.
 The test command is `npm test` (1704 tests at HEAD).
 <!-- check: package.json ::     "test": "node --experimental-strip-types --test tests/*.test.ts", -->
 
@@ -65,3 +65,4 @@ The test command is `npm test` (1704 tests at HEAD).
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the docs at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

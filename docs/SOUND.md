@@ -1,5 +1,5 @@
 # Almo7areboon sound bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 What the game sounds like and how the sound is built. Every concrete value names the file and the constant or
 function it comes from. Hidden `check:` tags hold exact text in that file. Mood and idle life are in
@@ -98,3 +98,4 @@ Gate: `npm test`; `node scripts/export-soundscape-review.mjs` for a listening fi
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

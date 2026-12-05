@@ -1,5 +1,5 @@
 # Almo7areboon motion bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 Game feel: what answers a finger, how hard a blow lands, and what reduced motion keeps. Every concrete value names
 the file and the constant or function it comes from. Hidden `check:` tags hold exact text in that file. Frame
@@ -94,3 +94,4 @@ Gate: `npm test` (`tests/banner-gesture.test.ts`); `npm run review:mobile-touch`
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

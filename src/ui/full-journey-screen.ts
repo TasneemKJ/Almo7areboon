@@ -44,7 +44,7 @@ export function fullJourneyHtml(bridge: Pick<TasBridge, 'status' | 'owns' | 'pri
  <ul class="full-journey-list">${items.map(item => `<li>${item}</li>`).join('')}</ul>
  <p id="full-journey-status" class="save-note" role="status">${fullJourneyStatus(bridge)}</p>
  <div class="full-journey-actions">${owned
-    ? `<button class="big-button green" data-command="close">${tr('Onward', 'إلى الأمام')}</button>`
+    ? `<button class="big-button green" data-command="close">${tr('Continue', 'متابعة')}</button>`
     : `<button class="big-button green" data-command="buy-full-journey" aria-label="${buyAria}" ${busy ? 'disabled' : ''}>${buyLabel}</button>
  <button class="big-button secondary" data-command="restore-purchases" ${busy ? 'disabled' : ''}>${tr('Restore purchases', 'استعادة المشتريات')}</button>
  ${held?.freeChapter ? `<button class="big-button secondary" data-command="free-chapters">${tr('Play the free chapters', 'العب الفصول المجّانية')}</button>` : ''}

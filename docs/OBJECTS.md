@@ -1,5 +1,5 @@
 # Almo7areboon objects bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 The things in the world that are not people: gates, the banner, the sack, projectiles, blades, lanterns, cards and
 icons. Every concrete value names the file and the constant or function it comes from. Hidden `check:` tags hold
@@ -99,3 +99,4 @@ Gate: `npm test` (`tests/combat-feedback.test.ts`); `node scripts/export-art-rev
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

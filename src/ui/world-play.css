@@ -85,7 +85,7 @@
 /* Earlier recruits sit above later ones: a cost label under the next recruit's hit circle still taps its own troop (geometry gate, 375x667). */
 .recruit-hit[data-field-recruit="0"]{z-index:3}.recruit-hit[data-field-recruit="1"]{z-index:2}.recruit-hit[data-field-recruit="2"]{z-index:1}
 /* The first launch's one line of the tale over the live field (intro.ts playIntro), above the first-troop cue; it fades on its own. */
-.field-tale{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:56px;right:56px;margin:0;text-align:center;color:#f6dfa8;font:italic 600 14px/1.4 Georgia,serif;text-shadow:0 2px 8px rgba(10,8,16,.92),0 1px 2px rgba(10,8,16,.95);pointer-events:none;z-index:4;animation:field-tale 4.8s ease-in-out both}
+.field-tale{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:56px;right:56px;margin:0;padding:5px 12px;border-radius:10px;background:rgba(10,16,22,.62);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);text-align:center;color:#f6dfa8;font:italic 600 14px/1.4 Georgia,serif;text-shadow:0 2px 8px rgba(10,8,16,.92),0 1px 2px rgba(10,8,16,.95);pointer-events:none;z-index:4;animation:field-tale 4.8s ease-in-out both}
 .field-tale[hidden]{display:none}
 #app[data-field-mode="camp"] .field-tale{display:none}
 /* The line takes the chapter title's place while it shows, so the two never overlap. */

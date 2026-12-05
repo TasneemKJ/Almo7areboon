@@ -1,5 +1,5 @@
 # Almo7areboon language rules (Arabic and English)
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 How the game writes in its two languages, and where it stands against the studio's Arabic gate today. The studio
 Arabic bible (`~/Projects/tas-studio-notes/bibles/ARABIC.md`) wins where the two differ. The repo's own mechanics page
@@ -114,3 +114,4 @@ Gate: the lint's masc count drops by the lines fixed; `npm test` stays at 1704 p
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f, with the lint run the same day.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

@@ -40,7 +40,7 @@ export function lamplighterHtml(bridge: Store): string {
     tr('He does not fight, and gives no food, coins or strength; the raid earns none either. Without him, the wall lamps are lit once, as a sample.', 'لا يقاتل، ولا يعطي مؤونةً ولا نقوداً ولا قوّة، ولا تكسب الغارة شيئاً منها. ومن دونه تُشعَل قناديل السور مرّةً واحدة للتجربة.'),
   ];
   const actions = live
-    ? `<button class="big-button green" data-command="close">${tr('Onward', 'إلى الأمام')}</button>
+    ? `<button class="big-button green" data-command="close">${tr('Continue', 'متابعة')}</button>
  <button class="big-button secondary" data-command="manage-subscriptions">${tr('Manage subscription', 'إدارة الاشتراك')}</button>`
     : `${plan('buy-lamplighter-yearly', tr('Yearly', 'سنوياً'), yearly, tr('a year', 'في السنة'),
         yearly ? tr(`Subscribe yearly to the Lamplighter for ${yearly} a year`, `اشترك سنوياً بمُشعِل القناديل بسعر ${yearly} في السنة`) : tr('Subscribe yearly to the Lamplighter', 'اشترك سنوياً بمُشعِل القناديل'), 'green')}

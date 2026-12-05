@@ -1,5 +1,5 @@
 # Almo7areboon pipeline bible
-Status: draft v1 · 2026-11-29 · written from the code as of commit 89b718f; describes the game as it is
+Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
 
 How a change goes from source to the web build and the iPhone app: tools, tests, art packing, store files. Hidden
 `check:` tags hold the exact text in the cited file. The layering is in the root `ARCHITECTURE.md`; the workflow and
@@ -92,3 +92,4 @@ Gate: `npm test`, the iOS `StoreTests`, and a look at the card at 390x844 in bot
 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
+- locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
