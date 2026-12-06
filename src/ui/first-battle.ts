@@ -45,13 +45,13 @@ export function firstBattleTale(p:Readonly<Profile>,s:Readonly<BattleState>):str
  const won=s.phase==='won',sent=s.stats.deployed;
  const lines=[won
   ?(sent>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
-   :tr('Only a few Pathkeepers went out, and it was enough. The village is still talking about it.','لم يخرج من حرّاس الدرب إلا قليل، وكفى ذلك. وما زالت القرية تتحدّث عنه.'))
-  :tr('The gate fell this time. The village has a gate again by morning; it has done this before.','سقطت البوّابة هذه المرّة، وستكون للقرية بوّابةٌ أخرى قبل الصباح، فقد اعتادت ذلك.')];
+   :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.'))
+  :tr('The village will have a gate again by morning; it has done this before.','ستقوم للقرية بوّابةٌ أخرى قبل الصباح، فقد فعلت ذلك من قبل.')];
  const lessons:string[]=[];
- if(!won||sent<6)lessons.push(tr('Bread came into the sack all battle long. Each time it glowed, one more Pathkeeper could have gone out.','كانت المؤونة تتجمّع في الكيس طوال المعركة، وكلّما توهّج كان في الوسع أن يخرج حارسٌ آخر.'));
- if(!((s.stats.ordersCast??0)>0))lessons.push(tr('The banner stayed planted all battle. Carried forward when its cloth is lit, it quickens every step.','بقيت الراية مغروسة طوال المعركة، ولو حُملت إلى الأمام حين يضيء قماشها لأسرعت كلّ خطوة.'));
- if(!s.skillsUsed.includes('food'))lessons.push(tr('The supplies by the gate stayed closed. They hold one handful of bread for every battle.','بقيت المؤن عند البوّابة مغلقة، وفيها حفنة خبزٍ لكلّ معركة.'));
- if(!s.skillsUsed.includes('freeze'))lessons.push(tr('The frost stayed in its jar. When the horn sounds and the road crowds, it holds the rivals for a few breaths.','بقي الصقيع في جرّته، وحين يدوّي البوق ويزدحم الطريق يوقف الخصوم بضعة أنفاس.'));
+ if(!won||sent<6)lessons.push(tr('Each time the bread glows in the sack, one more Pathkeeper can go out.','كلّما توهّج الخبز في الكيس، أمكن أن يخرج حارسٌ آخر.'));
+ if(!((s.stats.ordersCast??0)>0))lessons.push(tr('Carried forward when its cloth is lit, the banner quickens every step.','تُسرع الراية كلّ خطوة إذا حُملت إلى الأمام حين يضيء قماشها.'));
+ if(!s.skillsUsed.includes('food'))lessons.push(tr('The supplies by the gate hold one handful of bread for each battle.','عند البوّابة مؤن فيها حفنة خبزٍ لكلّ معركة.'));
+ if(!s.skillsUsed.includes('freeze'))lessons.push(tr('When the horn sounds and the road crowds, the frost holds the rivals for a few breaths.','حين يدوّي البوق ويزدحم الطريق، يوقف الصقيع الخصوم بضعة أنفاس.'));
  lessons.push(tr('When the dust rose on the road, the Pathkeepers who walked together held the longest.','حين ارتفع الغبار على الطريق، كان أطولَ الحرّاس صموداً من ساروا معاً.'));
  return [...lines,...lessons.slice(0,2)];
 }
