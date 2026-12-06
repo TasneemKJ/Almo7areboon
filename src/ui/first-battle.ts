@@ -44,7 +44,7 @@ export function firstBattleTale(p:Readonly<Profile>,s:Readonly<BattleState>):str
  if(!isFirstBattle(p,s)||(s.phase!=='won'&&s.phase!=='lost'))return [];
  const won=s.phase==='won',sent=s.stats.deployed;
  const lines=[won
-  ?(sent>=6?tr('The Pathkeepers went out one after another, and the dust never reached the gate. They held.','خرج حرّاس الدرب واحداً بعد واحد، فلم يبلغ الغبارُ البوّابة. ثبتوا.')
+  ?(sent>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
    :tr('Only a few Pathkeepers went out, and it was enough. The village is still talking about it.','لم يخرج من حرّاس الدرب إلا قليل، وكفى ذلك. وما زالت القرية تتحدّث عنه.'))
   :tr('The gate fell this time. The village has a gate again by morning; it has done this before.','سقطت البوّابة هذه المرّة، وستكون للقرية بوّابةٌ أخرى قبل الصباح، فقد اعتادت ذلك.')];
  const lessons:string[]=[];
