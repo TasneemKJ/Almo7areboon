@@ -38,6 +38,11 @@ export function troopControlLabel(profile:Readonly<Profile>,kind:UnitKind,status
 }
 
 /** Post-purchase guidance uses authoritative deployment status, without buying or spawning. */
+// A refused deploy: only the shortfall, no unlock text (blind critic 2026-12-06: dead taps gave no reason).
+export function troopShortMessage(profile: Readonly<Profile>, kind: UnitKind, status: Readonly<DeploymentStatus>): string {
+  const cost = ERAS[profile.age].units[kind].cost, wait = Math.max(1, Math.ceil(status.waitSeconds));
+  return tr(`Needs ${cost} food; wait ${wait}s.`, `يحتاج ${cost} من المؤونة؛ انتظر ${wait} ث.`);
+}
 export function troopUnlockMessage(profile: Readonly<Profile>, phase: Phase, kind: UnitKind, status: Readonly<DeploymentStatus>): string {
   const cost = ERAS[profile.age].units[kind].cost;
   const wait = Math.ceil(status.waitSeconds), name = unitPresentationName(profile.age, kind);

@@ -14,3 +14,6 @@ test('a refused deploy shakes and flashes the card', () => {
   assert.match(css, /@keyframes cardShort[^]*box-shadow/, 'a ring, not only a small move');
   assert.match(css, /prefers-reduced-motion[^}]*\{[\s\S]*\.unit-card\.short/);
 });
+test('a refused deploy also says why, in a toast that outlasts the shake', () => {
+  assert.match(listeners, /classList\?*\.add\('short'\)[^]{0,260}ports\.toast\(troopShortMessage/, 'the refusal must toast the shortfall (blind critic 2026-12-06 saw no shake, 8 dead taps)');
+});
