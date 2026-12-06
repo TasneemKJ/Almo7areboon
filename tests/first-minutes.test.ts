@@ -9,7 +9,7 @@ const css = readFileSync(new URL('../src/ui/skill-cues.css', import.meta.url), '
 const audio = readFileSync(new URL('../src/view/audio.ts', import.meta.url), 'utf8');
 
 test('the first-battle teaching ring is limited to the first card of a first, undeployed battle', () => {
-  assert.match(main, /classList\.toggle\('teach',kind===0&&!button\.disabled&&\(\(p\.wins===0&&s\.phase==='running'&&!s\.paused&&s\.stats\.deployed===0\)\|\|foodIsPiling\(p,s\)\)\)/);
+  assert.match(main, /classList\.toggle\('teach',kind===0&&!button\.disabled&&status\.allowed&&\(\(p\.wins===0&&s\.phase==='running'&&!s\.paused&&s\.stats\.deployed===0\)\|\|foodIsPiling\(p,s\)\)\)/);
 });
 test('the ring is static unless motion is full', () => {
   assert.match(css, /\.unit-card\.teach\.affordable \{ box-shadow/);

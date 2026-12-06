@@ -64,9 +64,9 @@ function syncTroopButtons({root,game}:HudView):void {
  const p=game.profile,s=game.state;
   root.querySelectorAll<HTMLButtonElement>('[data-unit]').forEach(button=>{
     const kind=Number(button.dataset.unit) as UnitKind,locked=!p.unlocked[kind],status=game.deploymentStatus(kind);
-    button.disabled=locked?p.coins<unlockCost(kind,p):!status.allowed;
-    button.classList.toggle('affordable',!button.disabled);
-    button.classList.toggle('teach',kind===0&&!button.disabled&&((p.wins===0&&s.phase==='running'&&!s.paused&&s.stats.deployed===0)||foodIsPiling(p,s)));
+    button.disabled=locked&&p.coins<unlockCost(kind,p);button.setAttribute('aria-disabled',String(!locked&&!status.allowed));
+    button.classList.toggle('affordable',!button.disabled&&(locked||status.allowed));
+    button.classList.toggle('teach',kind===0&&!button.disabled&&status.allowed&&((p.wins===0&&s.phase==='running'&&!s.paused&&s.stats.deployed===0)||foodIsPiling(p,s)));
     const label=troopControlLabel(p,kind,status);
     button.title=label;if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
     const fill=button.querySelector<HTMLElement>('.unit-fill');if(fill)fill.style.transform=`scaleX(${Math.max(0,Math.min(1,s.food/ERAS[p.age].units[kind].cost))})`;

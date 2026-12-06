@@ -58,3 +58,10 @@
  .world { min-height:clamp(200px,calc(100dvh - 400px),690px); }
 }
 .ready-paths .journey-open { max-width:calc(100% - 24px); }
+
+.unit-card[aria-disabled="true"]:not(.locked) { border-color:#628a9d; }
+.unit-card[aria-disabled="true"]:not(.locked) img { opacity:.8; }
+.unit-card[aria-disabled="true"]:not(.locked) .unit-price { opacity:.8; }
+.unit-card.short { animation:cardShort .55s ease-in-out; }
+@keyframes cardShort { 0% { transform:translateX(0); box-shadow:0 0 0 3px #e8836a; background-color:#6b2c22; } 20% { transform:translateX(-9px); } 40% { transform:translateX(9px); box-shadow:0 0 0 3px #e8836a; } 65% { transform:translateX(-5px); } 100% { transform:translateX(0); box-shadow:0 0 0 0 transparent; } }
+@media (prefers-reduced-motion:reduce) { .unit-card.short { animation:none; } }

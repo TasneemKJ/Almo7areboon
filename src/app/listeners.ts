@@ -200,7 +200,7 @@ export function installListeners(deps: ListenersDeps): void {
     'close':()=>{if(!ports.handleStoreCommand('close'))ports.dismissModal();},
   };
   function routeDataAction(button:HTMLButtonElement,command:string|undefined):boolean {
-    if(button.dataset.unit!==undefined){const kind=Number(button.dataset.unit) as UnitKind;if(!ports.sessionState.game.profile.unlocked[kind]){if(ports.action({type:'unlock',kind})&&ports.playable()&&!ports.sessionState.savedWarning)ports.toast(troopUnlockMessage(ports.sessionState.game.profile,ports.sessionState.game.state.phase,kind,ports.sessionState.game.deploymentStatus(kind)),7000);}else ports.action({type:'spawn',kind});return true;}
+    if(button.dataset.unit!==undefined){const kind=Number(button.dataset.unit) as UnitKind;if(!ports.sessionState.game.profile.unlocked[kind]){if(ports.action({type:'unlock',kind})&&ports.playable()&&!ports.sessionState.savedWarning)ports.toast(troopUnlockMessage(ports.sessionState.game.profile,ports.sessionState.game.state.phase,kind,ports.sessionState.game.deploymentStatus(kind)),7000);}else if(!ports.action({type:'spawn',kind})){button.classList?.remove('short');void button.offsetWidth;button.classList?.add('short');}return true;}
     if(button.dataset.skill){if(ports.action({type:'skill',skill:button.dataset.skill as Skill}))fieldControls.clear();return true;}
     if(command==='quest-claim'){ports.claimQuestRecord(button);return true;}
     // More from Tas: the sheet opens over Preferences; a row opens Apple's store sheet (the App Store page on the web).
