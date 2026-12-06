@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+// Level 1 challenge gate (studio/level1-challenge-2026-12-06.md). The dumb strategy (tap guard whenever food allows)
+// must not win a first try with the enemy's gate-side untouched most of the time, and must lose some first tries;
+// the Advance strategy must still win with the gate untouched in at least half its tries. Sim: scripts/qa-gate/level1-sim.ts.
+// Fails on the current data (the dumb strategy wins 100% with the gate untouched); passes after the wave change in the spec.
+async function sim() {
+  const m = await import('../scripts/qa-gate/level1-sim.ts');
+  assert.ok(m.summarize, 'level 1 simulation export required');
+  return m;
+}
+const SEEDS = 200;
+
+test('level 1: the dumb guard spam does not win a first try with the gate untouched most of the time', async () => {
+  const { summarize } = await sim();
+  const dumb = summarize('guard', SEEDS);
+  assert.ok(dumb.gateUntouchedWinPct < 50, `guard spam wins with the gate untouched in ${dumb.gateUntouchedWinPct}% of tries (must be under 50%)`);
+});
+
+test('level 1: the dumb guard spam loses at least 30% of first tries', async () => {
+  const { summarize } = await sim();
+  const dumb = summarize('guard', SEEDS);
+  const lostPct = 100 - dumb.wonPct - dumb.stalledPct;
+  assert.ok(lostPct >= 30, `guard spam loses ${lostPct}% of first tries (must be at least 30%)`);
+});
+
+test('level 1: Advance still wins with the gate untouched in at least half its tries', async () => {
+  const { summarize } = await sim();
+  const advance = summarize('guard+advance', SEEDS);
+  assert.ok(advance.gateUntouchedWinPct >= 50, `guard+advance wins with the gate untouched in ${advance.gateUntouchedWinPct}% of tries (must be at least 50%)`);
+});
