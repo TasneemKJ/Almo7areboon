@@ -1,0 +1,109 @@
+{
+ "image": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle.png",
+ "size": [
+  1179,
+  2556
+ ],
+ "halo_assessed": true,
+ "palette": null,
+ "off_palette_share": null,
+ "findings": [
+  {
+   "kind": "halo",
+   "box": [
+    840,
+    1440,
+    888,
+    1464
+   ],
+   "what": "49 px of thin pale fringe on a dark edge",
+   "n": 1,
+   "tile": "mr",
+   "severity": "major",
+   "crop": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle-check/001-halo-mr.png"
+  },
+  {
+   "kind": "halo",
+   "box": [
+    216,
+    2376,
+    1056,
+    2472
+   ],
+   "severity": "nit",
+   "what": "a line of 6 pale shapes: probably canvas-drawn text; look once",
+   "n": 2,
+   "tile": "bc",
+   "crop": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle-check/002-halo-bc.png"
+  },
+  {
+   "kind": "repeat",
+   "box": [
+    244,
+    160,
+    574,
+    390
+   ],
+   "copy": [
+    392,
+    160,
+    722,
+    390
+   ],
+   "what": "region repeats exactly 148,0 px away (122 matching blocks)",
+   "n": 3,
+   "tile": "tc",
+   "severity": "minor",
+   "crop": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle-check/003-repeat-tc.png"
+  },
+  {
+   "kind": "repeat",
+   "box": [
+    34,
+    2168,
+    288,
+    2324
+   ],
+   "copy": [
+    298,
+    2168,
+    552,
+    2324
+   ],
+   "what": "region repeats exactly 264,0 px away (88 matching blocks)",
+   "n": 4,
+   "tile": "bl",
+   "severity": "minor",
+   "crop": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle-check/004-repeat-bl.png"
+  },
+  {
+   "kind": "soft",
+   "box": [
+    1,
+    1153,
+    97,
+    1249
+   ],
+   "what": "detail 0.23x the frame typical for its contrast",
+   "n": 5,
+   "tile": "ml",
+   "severity": "minor",
+   "crop": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle-check/005-soft-ml.png"
+  },
+  {
+   "kind": "soft",
+   "box": [
+    1057,
+    1153,
+    1153,
+    1249
+   ],
+   "what": "detail 0.23x the frame typical for its contrast",
+   "n": 6,
+   "tile": "mr",
+   "severity": "minor",
+   "crop": "/Users/tasnimkhaled/Projects/tas-games-studio/games/Almo7areboon/studio/play/2026-12-06-14-14/004-device-almo-battle-check/006-soft-mr.png"
+  }
+ ],
+ "limits": "candidates only: confirm each on its crop; text, contrast, layout, clarity, cringe, consistency and life are the reviewer passes (skill screenshot-review)"
+}
