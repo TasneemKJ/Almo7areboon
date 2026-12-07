@@ -350,3 +350,7 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 
 - 2026-12-07 Result-card lessons (L5, owner's standing /better rule; A2): one blind Sonnet text read (studio/blind-text-read-2026-12-07.md) flagged 6 of 8 card lines (narrating "stayed planted/closed/in its jar", scolding what was not done, praise "it was enough"). Rewritten to the fact only (src/ui/first-battle.ts); gate: tests/win-card-no-retell.test.ts "the lessons state the fact" (failed on old text). Measure: blind-reader flags 6 of 8 before; after NOT re-read yet (no claim). Look on fresh build 21:09: studio/play/evidence/2026-12-07-lessons-trimmed.png (loss card shows 3 trimmed lines). Lead: the card's bold headline («فلم تُرسل أحداً في هذه المحاولة») still tells the player what he left undone; next L5 pass.
   Retro: (1) a 3-run play score cannot see a text change; a blind text read can, so text jobs now use it; (2) cost: one Sonnet agent, ~53k tokens, plus a 90 s loss run; (3) lesson lives in the gate and this row.
+
+## 2026-12-08 No cringe, no over-explaining (owner)
+- Done: outside read; slogans and announced-feeling tails trimmed in both languages (tests/quiet-words.test.ts).
+- Left: the baker line is in the locked story bible; the film narration must match its audio; help/settings filler not cut. Not looked at on screen: NOT ASSESSED, so not done.

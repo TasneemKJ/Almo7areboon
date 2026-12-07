@@ -10,10 +10,10 @@ import {isArabic,n,tr} from './i18n.ts';
  */
 export const HAKAWATI_BLADE_LINE={en:'A broken sword knows more about war than a new one.',ar:'السيف المكسور يعرف عن الحرب أكثر من السيف الجديد.'} as const;
 /** After a battle nobody fell in: nothing lies on the field. */
-export const NO_BLADE_LINE={en:'Nobody fell, so there is nothing to carry home. The smith will be bored tonight.',ar:'لم يسقط أحد، فلا شيء يُحمل إلى الديار. سيشعر الحدّاد بالملل الليلة.'} as const;
+export const NO_BLADE_LINE={en:'Nobody fell, so there is nothing to carry home.',ar:'لم يسقط أحد، فلا شيء يُحمل إلى الديار.'} as const;
 /** The forge waits while the village lamp is lit over another place (game/smithy.ts forgeWaits). */
 export const FORGE_WAITS_LINE={en:'The fire waits. Bread first, then iron.',ar:'النار تنتظر. الخبز أوّلاً، ثم الحديد.'} as const;
-export const WALL_LINE={en:'The swords on this wall no longer fight, but they do not forget.',ar:'السيوف على هذا الجدار لم تعد تقاتل، لكنها لا تنسى.'} as const;
+export const WALL_LINE={en:'The swords on this wall no longer fight.',ar:'السيوف على هذا الجدار لم تعد تقاتل.'} as const;
 
 const number=(value:number)=>Math.floor(value).toLocaleString('en-US');
 /** Attribute text: no markup (n() wraps digits in <bdi>) and no bare quotes. */

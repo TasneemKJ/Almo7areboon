@@ -46,7 +46,7 @@ export function mountCompanyFilm(layer:HTMLElement,sound:boolean,volume:number):
  }
  const playClick=(event:Event)=>{if(video.getAttribute('src')&&!video.error)video.currentTime=0;void start(event);};
  const error=()=>{actions.hidden=false;message('The film could not load. Check your connection and try again, or Close.','تعذّر تحميل الفيلم. تحقّق من الاتصال وحاول مجددًا، أو أغلقه.');play.textContent=ar()?'حاول مجددًا':'Try again';video.removeAttribute('src');};
- const ended=()=>{actions.hidden=false;message('The tale ends here. Your company is waiting.','انتهت الحكاية. سريّتك تنتظرك.');play.textContent=ar()?'شاهد مجددًا':'Watch again';};
+ const ended=()=>{actions.hidden=false;message('The tale ends here.','انتهت الحكاية.');play.textContent=ar()?'شاهد مجددًا':'Watch again';};
  const visibility=()=>{if(document.hidden){video.pause();message('Paused. Press play when you return.','متوقف مؤقتًا. انقر زرّ التشغيل عند العودة.');}};
  play.addEventListener('click',playClick);language.addEventListener('change',reset);video.addEventListener('error',error);video.addEventListener('ended',ended);document.addEventListener('visibilitychange',visibility);
  const observer=new MutationObserver(()=>{if(!video.isConnected)dispose();});observer.observe(layer,{childList:true,subtree:true});
