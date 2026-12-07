@@ -354,3 +354,4 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 ## 2026-12-08 No cringe, no over-explaining (owner)
 - Done: outside read; slogans and announced-feeling tails trimmed in both languages (tests/quiet-words.test.ts).
 - Left: the baker line is in the locked story bible; the film narration must match its audio; help/settings filler not cut. Not looked at on screen: NOT ASSESSED, so not done.
+- Looked (390x844 and 500x900, headless Chrome): title and first battle screen render, no page errors (studio/play/evidence/quiet-words-*-2026-12-08.png). Skills sheet, smithy, chronicle and film screens: NOT ASSESSED.
