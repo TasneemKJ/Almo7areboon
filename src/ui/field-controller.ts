@@ -155,9 +155,7 @@ export function createFieldController(root:HTMLElement){
    if(food.getAttribute('aria-label')!==readout.label)food.setAttribute('aria-label',readout.label);food.classList.toggle('full',readout.full);
    goal.hidden=!running||context.hidden===false;
    if(running){
-    const mom=orders.canCast?tr('Banner ready','الراية جاهزة'):orders.active?tr(orders.active==='advance'?'Advance':'Hold',orders.active==='advance'?'تقدّم':'ثبات'):`${orders.charge}/60`;
-    textIfChanged(goal,fieldGoalSummary(p.coins,s.enemyHp,s.enemyMaxHp,mom));
-    goal.classList.toggle('goal-ready',orders.canCast);
+    textIfChanged(goal,fieldGoalSummary(p.coins,s.enemyHp,s.enemyMaxHp));
    }
   },
  };

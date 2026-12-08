@@ -8,10 +8,10 @@ export function fieldFoodReadout(food:number):{text:string;label:string;full:boo
  return {text:String(amount),label:tr(`Food: ${amount}${full?', storage full':''}. Recruits cost food.`,`المؤونة: ${amount}${full?'، المخزن ممتلئ':''}. التجنيد يكلّف مؤونة.`),full};
 }
 
-export function fieldGoalSummary(coins:number,enemyHp:number,enemyMaxHp:number,momentumLabel:string):string {
+export function fieldGoalSummary(coins:number,enemyHp:number,enemyMaxHp:number):string {
  const hp=Math.max(0,Math.ceil(enemyHp)), max=Math.max(1,Math.ceil(enemyMaxHp));
  const wholeCoins=Math.max(0,Math.floor(coins)), coinText=wholeCoins>=10000?compactNumber(wholeCoins):String(wholeCoins);
- return tr(`Coins ${coinText} · Gate ${hp}/${max} · ${momentumLabel}`,`النقود \u2066${coinText}\u2069 · البوّابة \u2066${hp}/${max}\u2069 · ${momentumLabel}`);
+ return tr(`Coins ${coinText} · Gate ${hp}/${max}`,`النقود \u2066${coinText}\u2069 · البوّابة \u2066${hp}/${max}\u2069`);
 }
 
 /** Native semantic targets lie over the matching painted world objects. */

@@ -90,7 +90,8 @@ test('quietGuidance fires at IDLE_LINE_SECONDS before first deploy, then waits 8
 test('fieldGoalSummary isolates hp/max ratio in Arabic RTL', () => {
   setLang('ar');
   try {
-    const out = fieldGoalSummary(100, 45, 160, '0/60');
+    const out = fieldGoalSummary(100, 45, 160);
+    assert.ok(!out.includes('/60'), 'momentum is counted once, on the bar under the field (seen twice 2026-12-08)');
     assert.ok(out.includes('\u206645/160\u2069'));
   } finally {
     setLang('en');
