@@ -1,7 +1,7 @@
 import {storybookArt} from './storybook-art.ts';
 import {baseTexture,unitTexture} from './visual-assets.ts';
 import {drawBase} from './art';
-import {enemyGateTexture} from './enemy-gate-texture.ts';
+import {enemyGateTexture,enemyTroopTexture} from './enemy-gate-texture.ts';
 import type Phaser from 'phaser';
 import type {Side,Unit} from '../game/types';
 import type {ImageOrFallback} from './battlefield-types.ts';
@@ -9,7 +9,7 @@ import type {ImageOrFallback} from './battlefield-types.ts';
 /** A troop sprite for an era and role: the painted sheet when loaded, else an empty vector canvas. */
 export function createTroopSprite(scene:Phaser.Scene,age:number,kind:Unit['kind'],side:Side):ImageOrFallback {
   const key=unitTexture(age,kind,side);
-  if(scene.textures.exists(key))return scene.add.image(0,0,key,'0').setOrigin(.5,136/144);
+  if(scene.textures.exists(key))return scene.add.image(0,0,storybookArt(age)&&side==='enemy'?enemyTroopTexture(scene,key):key,'0').setOrigin(.5,136/144);
   return scene.add.graphics();
 }
 
