@@ -383,3 +383,10 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 - Devil's advocate: Challenge 3 is a whole-session score. Level 2 already has stakes (no storehouse = 0% wins, studio/level2-trace-2026-12-08.ts). The three 12-08 critic logs (01-17, 01-29, 02-32) are empty, so no fresh score exists: NOT ASSESSED.
 - Next: one scored blind critic run that reaches level 2-3 before touching level 1 again; if level 1 still needs a bite, make the Dino cheaper to stop (an answer the player can learn) rather than adding troops.
 - Retro: slow = re-deriving a variant that was never saved; lesson: a sim variant worth noting is saved as a named option in the sim script, not prose.
+
+## 2026-12-08 11:32 blind run (Sonnet, 77 calls, fresh build, reached battle 3)
+- Scores: Story 6, Challenge 2, Visuals 8, Interface 6, Atmosphere 8, Aliveness 6. Challenge was 3 last round: flat for two rounds, so the next Almo turn is a design pass (economy + battle stakes as one batch with sim gates), not per-finding patches.
+- Root lead: coins 1330 after battle 1 and 4.7k after battle 2 (log line 172), so every upgrade is bought at once and no battle asks for a choice; the level 2 trace's 0% no-spend loss is erased by that cash. Measure coins per battle against upgrade prices in the sim first.
+- Not bugs: the food line «0.80 مؤونة/ث ← 0.94» is a rise read right to left (status-queries.ts:16, nextValue = level+1); "no soldier after the first tap" is the spawn delay; the enemy gate bar staying full for 15 calls matches the 44 s level (sweep above). Logged as exists, misread.
+- Open, Interface: the supply-wagon mode keeps the order buttons dead until «رجوع» (call ~25); own and enemy troops read alike.
+- Retro: tokens = one critic for a fresh score, worth it (three empty logs before); lesson: a stalled Challenge with a flood of coins is an economy problem first.
