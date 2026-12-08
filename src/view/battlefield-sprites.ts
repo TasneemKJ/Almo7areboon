@@ -1,6 +1,7 @@
 import {storybookArt} from './storybook-art.ts';
 import {baseTexture,unitTexture} from './visual-assets.ts';
 import {drawBase} from './art';
+import {enemyGateTexture} from './enemy-gate-texture.ts';
 import type Phaser from 'phaser';
 import type {Side,Unit} from '../game/types';
 import type {ImageOrFallback} from './battlefield-types.ts';
@@ -16,7 +17,8 @@ export function createTroopSprite(scene:Phaser.Scene,age:number,kind:Unit['kind'
 export function createBaseSprite(scene:Phaser.Scene,age:number,side:Side):ImageOrFallback {
   const key=baseTexture(age,side);
   if(scene.textures.exists(key)){
-    const image=scene.add.image(0,0,key).setOrigin(.5,140/160);
+    const shown=storybookArt(age)&&side==='enemy'?enemyGateTexture(scene,key):key;
+    const image=scene.add.image(0,0,shown).setOrigin(.5,140/160);
     const targetW=storybookArt(age)?148:.68*160;
     image.setScale(targetW/image.width).setFlipX(!!storybookArt(age)&&side==='enemy');
     if(storybookArt(age)&&side==='enemy')image.setTint(0xdf9f88);
