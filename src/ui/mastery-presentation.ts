@@ -1,5 +1,5 @@
 import { battleClock as clock } from './battle-clock.ts';
-import { ERAS, unlockCost } from '../game/data.ts';
+import { ERAS, foodUpgradeCost, unlockCost } from '../game/data.ts';
 import { chapterMastery, masteryObjectiveProgress } from '../game/mastery.ts';
 import { battleStats } from '../game/statistics.ts';
 import { n, tr } from './i18n.ts';
@@ -46,6 +46,8 @@ export function masteryAdvice(profile:Profile,state:BattleState):string {
  if(stats.deployed===0)return tr('Deploy warriors once food is ready; this attempt had no successful deployments.','أرسِل المحاربين حين تجهز المؤونة، فلم تُرسل أحداً في هذه المحاولة.');
  if(profile.unlocked.some((available,kind)=>available&&state.food>=units[kind].cost))return tr('Spend the unused food on reinforcements before your gate falls.','أنفِق المؤونة الباقية على المدد قبل أن تسقط بوّابتك.');
  if(stats.gateDamageTaken>0&&stats.deployedByKind[1]>0&&stats.deployedByKind[0]===0&&stats.deployedByKind[2]===0)return tr('Give ranged troops a melee or heavy front line; your gate took damage with only ranged deployments.','اجعل أمام الرماة صفّاً أوّل من القتال القريب أو الثقال، فقد أُصيبت بوّابتك وأنت ترسل الرماة وحدهم.');
+ // A lost battle is decided by food production before skills or new troops (tests/loss-advice-food.test.ts, 2026-12-08).
+ if(state.phase==='lost'&&profile.coins>=foodUpgradeCost(profile))return tr(`Upgrade food production before you retry (${number(foodUpgradeCost(profile))} coins): faster food sends more warriors.`,`ارفع إنتاج المؤونة قبل أن تعيد المحاولة (${number(foodUpgradeCost(profile))} من النقود): مؤونةٌ أسرع تُرسل محاربين أكثر.`);
  const enemies=state.units.filter(unit=>unit.side==='enemy'&&unit.hp>0);
  if(enemies.length>=3&&!state.skillsUsed.includes('freeze'))return tr('Try Freeze when an enemy group gathers; it was unused this attempt.','جرّب التجميد حين يتجمّع الأعداء، فلم تستعمله في هذه المحاولة.');
  if(enemies.length>=3&&!state.skillsUsed.includes('meteor'))return tr('Try Meteor against a gathered enemy group; it was unused this attempt.','جرّب النيزك على جمعٍ من الأعداء، فلم تستعمله في هذه المحاولة.');
