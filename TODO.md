@@ -360,4 +360,4 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 - [ ] Balance: the hunter as a first purchase is a trap (0%), and with the lantern's spending, casting Advance whenever ready also loses (0%). Needs the game-designer.
 - [x] 2026-12-08 hunter-first is not a trap (corrects the note above): following the camp lantern after each fall, level 2 is won on attempt 3 in 200 of 200 seeds (studio/level2-recovery-2026-12-08.ts). No balance change. Whether two falls here lose real players: NOT ASSESSED.
 
-- [x] 2026-12-08 battle top bar no longer repeats the momentum count that the bar under the field shows. Evidence studio/play/evidence/2026-12-08-momentum-once.png. Open: both gates use the same house drawing, so the player's side and the rival's are told apart only by bar colour (seen same screen).
+- [x] 2026-12-08 battle top bar no longer repeats the momentum count that the bar under the field shows. Evidence studio/play/evidence/2026-12-08-momentum-once.png. Correction: the enemy gate is mirrored and meant to be tinted red (docs/OBJECTS.md §2, locked). The tint did not show in the headless screenshot; on a real phone: NOT ASSESSED.
