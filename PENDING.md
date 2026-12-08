@@ -8,3 +8,10 @@
 ## 2026-12-08 Assets well placed and logical (owner: no cut-outs)
 - [x] Checked title and battle at 2x (studio/play/evidence/2026-12-08-scene-{title,play1,play2}.png, studio/scene-shot-2026-12-08.py). Forts sit on the lane with ground shadows. The sprite feet were measured on all three troop strips: the lowest pixel is at frame row 135-135.8 of 144, and the sprite origin is at 136. The one gap seen under a walker is the stride frame with both feet off the ground (lift under 1 world px), so no fix.
 - Retro: measured the sheet before changing code, which saved a wrong fix. Most tokens: tracing the troop paint. Lesson: a gap in one still is a motion question (Q4); check the pose lift before calling it floating.
+
+## 2026-12-08 Battle 1 stake: the charger (goal: non-boring; Challenge flat 3/2/3)
+- [x] da42729. At 16 s one enemy runs past the guards for the gate. Tapping alone costs 25% of the gate. Hold, cast while he is at the line, stops him (the cue line «بلغ صفّك. انقر «اثبُت» الآن لتوقفه.», float text, sounds). Seal moved to 39 s. Gates: tests/first-push.test.ts (fails on the old sim; mutation-checked on the cue guard).
+- Measure (level1-sim, 60 seeds): guard 43.6 s, gate never whole; advance 37.9 s; hold 38.4 s, gate whole 100%. Pace sweep: 59-60/60 wins at 0.5-9 s taps, so no wall for slow players.
+- Look (Q6, webkit 844x390): studio/play/evidence/2026-12-08-charger-nohold-en.png (gate 180→135, THE GATE SHAKES), -hold-ar.png (Hold on the Arabic cue, gate stays 180). Fixed during the look: the charging text was cut at the right edge (now clamped), the cue window widened 150→220 px (about 3 s to read and tap), and battle 1's quiet guide now shows the cue (it hid the HUD line).
+- Open: Challenge gain NOT ASSESSED until 3 blind Sonnet critics on this build vs 3/2/3.
+- Retro: the look found three real issues the 1755 tests missed (cut text, hidden cue, a short window). Most tokens: the look script (entry flow, duplicate data-unit/data-order selectors). Lesson lives in scripts/look-charger.mjs (a reusable battle-1 look: Play opens battle 1 directly; use .unit-card / #order-banner selectors).
