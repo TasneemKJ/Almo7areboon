@@ -6,7 +6,7 @@ import type {Unit,Side} from '../game/types';
 /** Shared shapes and tiny helpers for the battlefield collaborators. */
 export type Layout=ReturnType<typeof arenaLayout>;
 export type ImageOrFallback=Phaser.GameObjects.Image|Phaser.GameObjects.Graphics;
-export type TroopView={body:ImageOrFallback;x:number;renderX?:number;moveUntil?:number;y:number;lane:number;side:Side;dustAt:number};
+export type TroopView={body:ImageOrFallback;x:number;renderX?:number;moveUntil?:number;y:number;lane:number;side:Side;dustAt:number;lean?:number};
 export type Spark={x:number;y:number;vx:number;vy:number;life:number;max:number;size:number;color:number;dust:boolean;lane?:number};
 export type Bolt={from:{x:number;y:number};to:{x:number;y:number};life:number;max:number;arc:number;age:number;kind:Unit['kind'];side:Side;heavy:boolean;damage:number;meteor?:boolean;memory?:BattlefieldMemoryInput;targetBase?:boolean;targetSide?:Side;targetAge?:number};
 export type Ring={x:number;y:number;life:number;max:number;radius:number;color:number};

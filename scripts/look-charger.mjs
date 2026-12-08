@@ -1,5 +1,5 @@
 // Look (Q6) at battle 1's charger on a built page: a frame strip of its run, the cue, and the strike or the Hold.
-// Run: npm run build && node scripts/look-charger.mjs <out-dir> [hold] [ar]   (serves dist on 4523)
+// Run: npm run build && node scripts/look-charger.mjs <out-dir> [nohold|hold|gate|advance] [ar] [portrait]   (serves dist on 4523)
 import {mkdirSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
@@ -25,6 +25,7 @@ try{
   const hint=(await page.evaluate(()=>document.body.innerText).catch(()=>'')).split('\n').filter(l=>/Hold|اثبُت|runs|يندفع|Tap|انقر|صفّ/.test(l)).join(' | ');
   if(mode==='gate'&&!held&&/Tap Hold now|انقر «اثبُت» الآن/.test(hint)){const g=await page.locator('[data-field-gate="hold"]').boundingBox(),e=await page.locator('#field-enemy').boundingBox().catch(()=>null);if(g){await page.mouse.click(g.x+g.width/2,g.y+g.height/2);held=true;await page.waitForTimeout(250);shots.push({at:sec().toFixed(1),gateTap:true,gate:g,enemy:e,pressed:await page.locator('[data-field-gate="hold"]').getAttribute('aria-pressed'),contextOpen:await page.locator('#field-context').isVisible().catch(()=>false)});}}
   if(mode==='hold'&&!held&&/Tap Hold now|انقر «اثبُت» الآن/.test(hint)){held=await page.locator('#order-banner [data-order="hold"]').click({timeout:500}).then(()=>true).catch(()=>false);shots.push({at:sec().toFixed(1),held});}
+  if(mode==='advance'&&!held&&await page.locator('#order-banner [data-order="advance"]:not([disabled])').count()){held=await page.locator('#order-banner [data-order="advance"]').click({timeout:500}).then(()=>true).catch(()=>false);if(held){const at=sec();plan.length=0;plan.push(...[0.2,0.6,1,1.4,1.8,2.4].map(d=>at+d));n=0;shots.push({at:at.toFixed(1),hint:'advance cast'});}}
   if(n<plan.length&&sec()>=plan[n]){const f=`${out}/${view}-${mode}-${lang}-${String(n).padStart(2,'0')}.png`;await page.screenshot({path:f});shots.push({at:sec().toFixed(1),f:f.split('/').pop(),hint});n++;}
   await page.waitForTimeout(60);
  }

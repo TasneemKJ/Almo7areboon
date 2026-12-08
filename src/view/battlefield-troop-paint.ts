@@ -6,6 +6,8 @@ import {TROOP_FRAME} from './unit-illustrations.ts';
 import {troopPose} from './visual-theme.ts';
 import {characterGesture} from './character-gesture.ts';
 import {hitReaction} from './combat-choreography.ts';
+import {orderSurge} from './order-surge.ts';
+import {activeBattleOrder} from '../game/battle-orders.ts';
 import {paintFrost} from './frost-release.ts';
 import {sideRing,sideTint} from './side-identity.ts';
 import {restTone,toneTroop} from './enemy-gate-texture.ts';
@@ -110,12 +112,15 @@ export function updateTroopViews(c:TroopViewContext):void {
   const facingDirection=verdict?.facing==='home'?-direction:direction;
   if(verdict){aftermathCounts[verdict.mode]++;aftermathCounts.roles[unit.kind]++;aftermathCounts.maxForward=Math.max(aftermathCounts.maxForward,verdict.forward);aftermathCounts.maxLift=Math.max(aftermathCounts.maxLift,verdict.lift);aftermathCounts.maxAngle=Math.max(aftermathCounts.maxAngle,Math.abs(verdict.angle));}
   const recoil=verdict?stillReaction:hitReaction(unit.hitFlash,unit.side,unit.kind,host.reduce()||frozen);
-  const frame:TroopFrame={arrival:effects.arrivalFor(unit.id),unit,state:host.game.state,reduce:host.reduce(),x:rx,y,frozen,scale,direction,facingDirection,pose,gesture,verdict,recoil,perspective};
+  const surge=orderSurge(activeBattleOrder(host.game.state,host.game.state.time),unit.side,moving&&!frozen,host.reduce());
+  view.lean=(view.lean??0)+(surge.lean-(view.lean??0))*(1-Math.exp(-stepDt*8));
+  const leaned={...gesture,angle:gesture.angle+view.lean};
+  const frame:TroopFrame={arrival:effects.arrivalFor(unit.id),unit,state:host.game.state,reduce:host.reduce(),x:rx,y,frozen,scale,direction,facingDirection,pose,gesture:leaned,verdict,recoil,perspective};
   paintTroopGround(g,h,frame);
   poseTroop(view.body,frame);
   // Troops win a same-baseline tie against the building and its damage marks.
   view.body.setDepth(y+.5);
-  if(moving&&!host.game.state.paused&&!frozen&&host.clock()-view.dustAt>.28){effects.emit(x,y+2,1,0xdfd4b1,true,.45,unit.lane);view.dustAt=host.clock();}
+  if(moving&&!host.game.state.paused&&!frozen&&host.clock()-view.dustAt>surge.dustEvery){effects.emit(x,y+2,1,0xdfd4b1,true,.45,unit.lane);view.dustAt=host.clock();}
   view.x=x;view.y=y;view.lane=unit.lane;
  }
  if(navigator.webdriver&&aftermath?.phase===host.game.state.phase)host.canvas().dataset.battleAftermath=JSON.stringify({phase:aftermath.phase,elapsed:aftermathElapsed,triumph:aftermathCounts.triumph,withdraw:aftermathCounts.withdraw,roles:aftermathCounts.roles,maxForward:aftermathCounts.maxForward,maxLift:aftermathCounts.maxLift,maxAngle:aftermathCounts.maxAngle,reduced:host.reduce()});
