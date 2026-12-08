@@ -45,10 +45,23 @@ function syncRecruits(recruits:readonly HTMLButtonElement[],plan:ReturnType<type
 }
 
 /** The Hold and Advance gate buttons at their bases. */
+/** Freeze and Meteor act on every enemy, so before a pick the box spans the whole visible group: any enemy tapped
+ * is a hit (blind critics 2026-12-08 tapped one without the ring and got nothing). Kept between the two gate boxes,
+ * so a Hold tap on the gate at the charger moment reaches the gate. */
+function enemyGroupBox(s:Game['state'],target:Game['state']['units'][number],picked:boolean,arena:ReturnType<typeof arenaLayout>,w:number,h:number){
+ const size=48,y=(arena.groundY+target.lane*arena.laneGap)*arena.scale,group=picked?[target]:s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
+ const edge=gateEdges(arena.scale,w),xs=group.map(u=>u.x*.45*arena.scale);
+ let lo=Math.max(edge.holdRight,Math.min(...xs)-size/2),hi=Math.min(edge.advanceLeft,Math.max(...xs)+size/2);
+ if(hi-lo<size){const mid=Math.max(edge.holdRight+size/2,Math.min(edge.advanceLeft-size/2,(lo+hi)/2));lo=mid-size/2;hi=mid+size/2;}
+ return {x:lo,y:Math.max(0,Math.min(h-size,y-size)),width:hi-lo,height:size};
+}
+/** Gate tap boxes span x±size/2 around art x 39 (Hold) and 411 (Advance); other world boxes keep out of them. */
+const gateHitSize=(scale:number)=>Math.max(44,Math.min(88,72*scale));
+const gateEdges=(scale:number,w:number)=>{const size=gateHitSize(scale);return {holdRight:Math.max(0,Math.min(w-size,39*scale-size/2))+size,advanceLeft:Math.max(0,Math.min(w-size,411*scale-size/2))};};
 function syncGates(gates:readonly HTMLButtonElement[],arena:ReturnType<typeof arenaLayout>,w:number,orders:ReturnType<typeof orderStatus>,running:boolean,ages:{player:number;enemy:number}):void {
  for(const node of gates){
   const hold=node.dataset.fieldGate==='hold',x=(hold?39:411)*arena.scale;
-  const size=Math.max(44,Math.min(88,72*arena.scale));
+  const size=gateHitSize(arena.scale);
   // The revealed label rises above the base health bar instead of covering it (see world-play.css).
   const lift=gateLabelLift(arena.scale,!!storybookArt(hold?ages.player:ages.enemy));
   const value=`left:${Math.max(0,Math.min(w-size,x-size/2))}px;top:${Math.max(0,arena.groundY*arena.scale-48*arena.scale)}px;width:${size}px;height:${Math.max(44,Math.min(90,65*arena.scale))}px;--gate-label-lift:${lift}px`;
@@ -127,11 +140,7 @@ export function createFieldController(root:HTMLElement){
    const target=typeof selected==='number'?s.units.find(u=>u.id===selected&&u.side==='enemy'&&u.hp>0):s.units.find(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
    enemy.hidden=!running||!target;
    if(target){
-    // Freeze and Meteor act on every enemy, so before a pick the box spans the whole visible group: any enemy tapped
-    // is a hit (blind critics 2026-12-08 tapped one without the ring and got nothing).
-    const size=48,y=(arena.groundY+target.lane*arena.laneGap)*arena.scale,group=typeof selected==='number'?[target]:s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
-    const xs=group.map(u=>u.x*.45*arena.scale),lo=Math.max(0,Math.min(...xs)-size/2),hi=Math.min(w,Math.max(...xs)+size/2),width=Math.max(size,hi-lo);
-    place(enemy,{x:Math.max(0,Math.min(w-width,lo)),y:Math.max(0,Math.min(h-size,y-size)),width,height:size});enemy.dataset.enemyId=String(target.id);
+    place(enemy,enemyGroupBox(s,target,typeof selected==='number',arena,w,h));enemy.dataset.enemyId=String(target.id);
    }
    if(!running||s.paused||(typeof selected==='number'&&!target)||(selected==='supplies'&&!game.canUseSkill('food'))||(selected==='cover'&&!coverTarget)||(typeof selected==='number'&&!game.canUseSkill('freeze')&&!game.canUseSkill('meteor')))clear();
    const nextKey=selected===null?'':typeof selected==='string'?selected:'enemy';

@@ -23,6 +23,7 @@ try{
  while(sec()<27){
   if(sec()-lastTap>0.8){await page.locator('.unit-card[data-unit="0"]').click({timeout:500}).catch(()=>{});lastTap=sec();}
   const hint=(await page.evaluate(()=>document.body.innerText).catch(()=>'')).split('\n').filter(l=>/Hold|اثبُت|runs|يندفع|Tap|انقر|صفّ/.test(l)).join(' | ');
+  if(mode==='gate'&&!held&&/Tap Hold now|انقر «اثبُت» الآن/.test(hint)){const g=await page.locator('[data-field-gate="hold"]').boundingBox(),e=await page.locator('#field-enemy').boundingBox().catch(()=>null);if(g){await page.mouse.click(g.x+g.width/2,g.y+g.height/2);held=true;await page.waitForTimeout(250);shots.push({at:sec().toFixed(1),gateTap:true,gate:g,enemy:e,pressed:await page.locator('[data-field-gate="hold"]').getAttribute('aria-pressed'),contextOpen:await page.locator('#field-context').isVisible().catch(()=>false)});}}
   if(mode==='hold'&&!held&&/Tap Hold now|انقر «اثبُت» الآن/.test(hint)){held=await page.locator('#order-banner [data-order="hold"]').click({timeout:500}).then(()=>true).catch(()=>false);shots.push({at:sec().toFixed(1),held});}
   if(n<plan.length&&sec()>=plan[n]){const f=`${out}/${view}-${mode}-${lang}-${String(n).padStart(2,'0')}.png`;await page.screenshot({path:f});shots.push({at:sec().toFixed(1),f:f.split('/').pop(),hint});n++;}
   await page.waitForTimeout(60);

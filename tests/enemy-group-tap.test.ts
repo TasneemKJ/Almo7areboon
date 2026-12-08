@@ -23,3 +23,10 @@ test('a lone enemy keeps a box at least 48 px wide',()=>{
  h.game.state.units=[{id:3,side:'enemy',kind:0,hp:10,x:600,lane:1}] as Unit[];h.update();
  assert.ok(box(h.node('field-enemy').getAttribute('style')!).width>=48);
 });
+test('the enemy box never covers either gate box (the Hold tap at the charger moment must reach the gate)',()=>{
+ const h=fieldHarness(new Game(defaultProfile()));
+ h.game.state.units=[{id:1,side:'enemy',kind:0,hp:10,x:60,lane:1},{id:2,side:'enemy',kind:0,hp:10,x:920,lane:1}] as Unit[];
+ h.update();
+ const e=box(h.node('field-enemy').getAttribute('style')!);
+ for(const g of h.gates){const b=box(g.getAttribute('style')!);assert.ok(e.left>=b.left+b.width||e.left+e.width<=b.left,`enemy [${e.left}, ${e.left+e.width}] overlaps gate ${g.dataset.fieldGate} [${b.left}, ${b.left+b.width}]`);}
+});
