@@ -137,7 +137,7 @@
 html[lang="en"] #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card .unit-name{font-size:11px;letter-spacing:-.3px}
 @media (max-width:359px){html[lang="en"] #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card .unit-name{font-size:9.5px}}
 /* While the banner's Hold/Advance plates show, the camp's own sign steps back: they share a row on a phone
-   (iOS QA: the Hold plate covered "Gather"). Clash Royale likewise quiets other labels mid-drag. */
+   (iOS QA: the Hold plate covered "Gather"). A mobile card-battle game likewise quiets other labels mid-drag. */
 body:has(.field-banner.hinting,.field-banner.dragging) #field-standard .world-target-name{opacity:.12;transition:opacity .15s}
 /* A field tap without momentum (listeners.ts fieldBanner): the banner strains toward the tapped side and its plate says what is missing. */
 .field-banner.wanting[data-intent="advance"]{--lean:6deg}.field-banner.wanting[data-intent="hold"]{--lean:-4deg}

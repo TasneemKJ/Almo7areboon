@@ -22,7 +22,7 @@ line, Gather). Define: who (a casual phone player, one thumb), what (lead the co
 11. *Atmosphere:* the carried banner throws a pool of gold/teal light on the ground. **Chosen.**
 12. *Landscape:* the board becomes a narrow upright plank, one token per row. **Chosen.**
 13. *Input:* deploy by tapping the road (sticky last troop). Deferred: changes the owner's 2026-11-13 "tap the troop below" rule.
-14. *Input:* drag a token onto the field (Clash Royale). Rejected: no placement choice in a lane game, so pure friction.
+14. *Input:* drag a token onto the field (a mobile card-battle game). Rejected: no placement choice in a lane game, so pure friction.
 15. *Audio:* a cloth-flap cue when the banner becomes ready. Deferred: readiness is deliberately silent (UX-CONTRACT).
 16. *Game loop:* banner position as a continuous front line. Rejected: a balance change.
 17. *Visuals:* repaint the supply basket in storybook gouache. Deferred to TODO (art pass).
@@ -32,8 +32,8 @@ line, Gather). Define: who (a casual phone player, one thumb), what (lead the co
 
 ## Comparables (studied, not copied)
 
-See DESIGN.md "1.3: lead the company in the field". Clash Royale (a short card edge, art + cost), Kingdom Rush (a flag
-you place in the world is the order), Monument Valley (the touched thing moves, and the movement explains it).
+See DESIGN.md "1.3: lead the company in the field". A mobile card-battle game (a short card edge, art + cost), a lane-defence tower game (a flag
+you place in the world is the order), an impossible-geometry puzzle game (the touched thing moves, and the movement explains it).
 
 ## Measurement
 

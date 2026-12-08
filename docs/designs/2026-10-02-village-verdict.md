@@ -4,7 +4,7 @@ The existing survivor tableau makes each company acknowledge victory or defeat, 
 
 Official references checked on 2026-10-02:
 
-- https://kingdomthegame.com/kingdom-two-crowns/ — defended settlements and recruited subjects are part of the visible game fantasy.
+- the official site — defended settlements and recruited subjects are part of the visible game fantasy.
 - https://www.supergiantgames.com/blog/hades-updates/ — restrained crowd and supportive-shade reactions show how spectators can answer combat without another menu.
 
 These references guide the principle only. The treatment remains original ink-and-pigment art built from Almo7areboon's measured apertures and existing light pool.

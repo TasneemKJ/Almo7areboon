@@ -210,8 +210,8 @@ Owner override (2026-11-13): the iPhone app (ios/, TasKit) sells two things; the
 
 ## 1.1: counsel after defeat, a lit place in Camp, a postcard home (2026-11-13)
 
-Studied, not copied: Kingdom Rush (a defeat sends you back to the upgrade tree, so a loss reads as "spend, then
-return"), Kingdom Two Crowns (no tutorial text; the world shows where coins go), Bad North (a short, quiet meta between
+Studied, not copied: a lane-defence tower game (a defeat sends you back to the upgrade tree, so a loss reads as "spend, then
+return"), a pixel-art side-view kingdom builder (no tutorial text; the world shows where coins go), a small-squad island defence game (a short, quiet meta between
 fights), Rush Royale (lane pacing: losses come from income falling behind wave tempo, not from tap speed). What we took
 is the timing of each lesson; how it looks and speaks comes from this game.
 
@@ -255,7 +255,7 @@ evidence is the rules sim above (counsel-following slow tapper 0/40 -> 40/40). B
 card: Continue opens Full Journey, Close returns to the same Continue (TODO).
 
 **Paywall.** Unchanged in this pass: Full Journey still first appears after a real win at the end of chapter 2. With the
-wall gone, a cold player now reaches it as a reward moment (Kingdom Rush's model: the offer follows a win, never a
+wall gone, a cold player now reaches it as a reward moment (that game's model: the offer follows a win, never a
 loss) instead of after a string of defeats.
 
 ## 1.1: names that belong to this tale (2026-11-13)
@@ -295,7 +295,7 @@ once, then the coins. Owners, the free first move and the web see the coin cost 
 No narration, ever shipped or planned: the ElevenLabs free plan grants no commercial licence, so the opening tale and both films stay captioned with the procedural score. The store presents the game as a folk-tale lane battle across eras (subtitles «حكاية معارك من زمن الحكايات» / "Battles from a storybook age"), answers guns or other weapons honestly as infrequent/mild, and names no card the game lacks. No rule, number or save changes.
 
 ## Backlog from random stimulus (2026-11-14)
-- **The Hakawati's Night (ليلة الحكواتي):** each battle is told live in a café; the player is the storyteller. The audience reacts in fusha with gentle humour («لا! ليس الفارس!»); their cheers give a short morale boost. Limited storytelling turns per chapter (each unit sent is a decision). A dabke formation: units walking the lane linked shoulder to shoulder fight better; breaking the line costs. Gives identity beyond the Age of War lane formula. Comparables: Age of War (lanes), Darkest Dungeon (narrator), Slay the Spire (every choice counts).
+- **The Hakawati's Night (ليلة الحكواتي):** each battle is told live in a café; the player is the storyteller. The audience reacts in fusha with gentle humour («لا! ليس الفارس!»); their cheers give a short morale boost. Limited storytelling turns per chapter (each unit sent is a decision). A dabke formation: units walking the lane linked shoulder to shoulder fight better; breaking the line costs. Gives identity beyond the tap-to-spawn army strategy game lane formula. Comparables: a tap-to-spawn army strategy game (lanes), Darkest Dungeon (narrator), Slay the Spire (every choice counts).
 
 ## 1.3: lead the company in the field, not from a panel (2026-11-14)
 
@@ -304,16 +304,16 @@ battle was a control panel: a momentum bar, Advance (+20% strike) and Hold (−2
 food line and a Gather button. The core verb, leading the company, now happens in the painted field.
 
 **Studied, not copied.**
-- *Clash Royale* keeps a short hand of cards along the bottom edge: portrait plus cost, nothing else, so the eye stays on
+- *a mobile card-battle game* keeps a short hand of cards along the bottom edge: portrait plus cost, nothing else, so the eye stays on
   the arena. We keep our three troop cards for the same reason (deploying is genre-standard and fast) but slim them into
   painted tokens on the field's own wooden board edge: a medallion portrait, the name, the cost, a brass rim when
   affordable and a thin brass line filling with food. No role captions, no meter row, no second strip.
-- *Kingdom Rush* lets you rally troops by touching a flag on the map: the order is a place in the world. Ours is the
+- *a lane-defence tower game* lets you rally troops by touching a flag on the map: the order is a place in the world. Ours is the
   company banner (the game's own painted standard, `interface/standard.webp`, cut from the shipped icon atlas at full
   resolution), planted in the field in front of the waiting company. Drag it forward, toward the rival gate, to Advance;
   drag it back toward your gate to Hold. It stays where it was carried while the order runs, leaning into the push or
   planted upright, and throws a small pool of gold (Advance) or lamp-teal (Hold) light on the ground.
-- *Monument Valley* teaches by direct manipulation: the thing you touch moves, and its movement says what it does. The
+- *an impossible-geometry puzzle game* teaches by direct manipulation: the thing you touch moves, and its movement says what it does. The
   banner follows the finger a bounded 72px, a plate beside it names what releasing will do ("Advance · +20% strike",
   "Hold · −25% damage", or "needs 60 momentum"), and the neutral zone (under 36px, or a mostly vertical drag) plants it
   back with nothing spent. A tap shows both plates once.
@@ -347,40 +347,40 @@ are drawn; the old invisible gate and recruit hit areas stay off.
 
 ## Backlog from random stimulus (2026-11-14, round 2)
 ## Backlog from random stimulus (2026-11-14) — add to Almo7areboon DESIGN.md after the compliance agent finishes
-- **The Hakawati's Night (ليلة الحكواتي):** each battle is told live in a café; the player is the storyteller. The audience reacts in fusha with gentle humour («لا! ليس الفارس!»); their cheers give a short morale boost. Limited storytelling turns per chapter (each unit sent is a decision). A dabke formation: units walking the lane linked shoulder to shoulder fight better; breaking the line costs. Gives identity beyond the Age of War lane formula. Comparables: Age of War (lanes), Darkest Dungeon (narrator), Slay the Spire (every choice counts).
+- **The Hakawati's Night (ليلة الحكواتي):** each battle is told live in a café; the player is the storyteller. The audience reacts in fusha with gentle humour («لا! ليس الفارس!»); their cheers give a short morale boost. Limited storytelling turns per chapter (each unit sent is a decision). A dabke formation: units walking the lane linked shoulder to shoulder fight better; breaking the line costs. Gives identity beyond the tap-to-spawn army strategy game lane formula. Comparables: a tap-to-spawn army strategy game (lanes), Darkest Dungeon (narrator), Slay the Spire (every choice counts).
 
 ## Random stimulus #9 (2026-11-14): «الخصم يتعلّم»
-Comparables: Age of War (fixed AI), Kingdom Rush (scripted waves), Clash Royale (human opponents adapt). Ours: a folk rival chief who copies you, alone and offline.
+Comparables: a tap-to-spawn army strategy game (fixed AI), a lane-defence tower game (scripted waves), a mobile card-battle game (human opponents adapt). Ours: a folk rival chief who copies you, alone and offline.
 - If the player sends the same card 3 times in a row, the enemy chief adopts it the next wave, shown in the world: his banner gets the same emblem, and a line appears once: «أعجبته فكرتك. سينفّذها أسوأ منك، لكن بعددٍ أكبر.» This stops one-card spam, rewards variety, and adds a mid-chapter difficulty step without bigger numbers.
 - Second idea: veterans keep their names. A unit that survives 3 battles gets a folk name, and if it falls, its name is stitched onto your banner. This adds real loss, and subscribers get extra stitch colours. (Cosmetic, worth keeping.)
 Next: add it after the 1.3 "play not menus" agent lands. Make it one rule in the enemy wave picker, tested with a 3-in-a-row spam replay.
 - **Valley fog (ضباب الوادي), random stimulus #16:** some battles open in morning fog drawn as layered storybook washes. You see only as far as your own banner; the rival's cards arrive as shapes and sounds before they have faces. A cheap scout card (a boy with a lantern) walks ahead and thins the fog in a circle for a while. The fog lifts with the sun mid-battle, so the first minute is a guess and the rest is a fight. Punishes spamming one card blind, rewards reading sounds (horses, drums). Dry line from the hakawati: «في الضباب، كلّ شجرة جيش، وكلّ جيش شجرة».
 - **The drummer (الطبّال), #16b:** your drummer stands behind the banner and sets the troops' pace. Enemy archers aim for him; if he is hit the beat falters and your line slows until you tap the drum yourself in the world, on the beat, to rally. Protect him or carry the beat by hand.
-- Comparables: Clash Royale (lanes, cards), Kingdom Two Crowns (dread of what the dark brings), Darkest Dungeon (the light radius). Ours: fog and sound as a storybook mood, and a beat you keep with your own finger.
+- Comparables: a mobile card-battle game (lanes, cards), a pixel-art side-view kingdom builder (dread of what the dark brings), Darkest Dungeon (the light radius). Ours: fog and sound as a storybook mood, and a beat you keep with your own finger.
 
 ## Backlog from random stimulus (2026-11-14, round 3)
 ## #22 (random-stimulus) «المحاربون القدامى»
 A unit that survives three battles earns a name and a small painted mark (a bandaged arm, a notched shield) and walks out a little stronger. Lost, it is gone: its card returns plain, and the hakawati gives it one line at the campfire («كان يكره المطر، ومات في يوم مشمس. لم يُرضه شيء قط»). Wounded veterans rest a night by the fire; the lamplighter (subscription) tends them so they are ready by dawn. Spending veterans recklessly hurts; protecting them is the skill.
-Comparables: XCOM (named soldiers you grieve), Darkest Dungeon (scars), Clash Royale (card levels). Ours: stakes told by a storyteller, not a stat sheet.
+Comparables: XCOM (named soldiers you grieve), Darkest Dungeon (scars), a mobile card-battle game (card levels). Ours: stakes told by a storyteller, not a stat sheet.
 
 ## #22b «الجسر الخشبي»
 Some valleys have a wooden bridge across the middle lane. A torch card burns it, cutting that lane for both armies for the rest of the battle: a tempo trade drawn as orange storybook flames.
 - **The lost child (الطفل التائه), random stimulus #28:** once in a while, mid-battle, a village child wanders onto the field between the two armies, chasing a goat. Both lines slow and lower their weapons while the child is in the lane (a storybook hush; the drums stop). Drag the child back to your camp (a careful drag; the goat follows or doesn't) and the next village you reach greets you: one card is cheaper for that chapter, and the hakawati tells it at the fire. Ignore it and the rival may escort the child instead and win that village's favour. Never harmed, never a target: a pause that tests whether you keep your head. Line: «توقّفت الحرب دقيقة من أجل عنزة. كانت أفضل دقيقة في اليوم».
 - **Seasons on the field (فصول الوادي), #28b:** winter snow slows riders; summer noon drains momentum unless your camp has water; autumn leaves hide traps.
-- Comparables: Kingdom Two Crowns (villagers to protect), Clash Royale (lane tempo), Frostpunk (a moral pause inside pressure). Ours: mercy as a tactic, told by a storyteller.
+- Comparables: a pixel-art side-view kingdom builder (villagers to protect), a mobile card-battle game (lane tempo), a freezing city-management survival game (a moral pause inside pressure). Ours: mercy as a tactic, told by a storyteller.
 - **The banner raid (خطف الراية), random stimulus #34:** the rival's banner stands behind his camp. Any one of your fast cards can be sent on a raid instead of into the line: drag the card along the far edge of the field (a dotted storybook path) rather than onto the lane. The raider is alone and fragile; if he reaches the banner and carries it back to your camp, the battle ends at once in your favour with a "banner taken" page in the hakawati's book. If he falls, that card is out for the rest of the battle. A comeback that rewards timing (raid while his line is busy), never a guaranteed win. Hakawati: «لم يكن أسرع الرجال، لكنّه كان الوحيد الذي لم ينتبه أحد إليه».
 - **The echoing canyon (الوادي المردِّد), #34b:** in narrow canyons every drum and horn echoes twice; the rival's arrivals sound early and late, so reading sound (from the fog idea) becomes reading the true sound.
-- Comparables: Clash Royale (lane tempo), Kingdom Rush (hero raids), Battlefield-style flag capture (objective over attrition). Ours: one brave runner told as a legend.
+- Comparables: a mobile card-battle game (lane tempo), a lane-defence tower game (hero raids), Battlefield-style flag capture (objective over attrition). Ours: one brave runner told as a legend.
 - **The eve feast (عشاء ليلة المعركة), random stimulus #40:** the night before a chapter's big battle, the camp gathers round three fires (one per troop kind). Drag loaves from the food basket to the fires: a fed fire's troops start the battle with a little momentum and sing (a short dabke at dawn); an unfed fire is quiet and its troops start tired. But every loaf eaten tonight is one fewer troop you can deploy tomorrow. The hakawati, chewing, makes one vague prophecy about tomorrow that is half true. Line: «الجيش يمشي على بطنه، والحكواتي يمشي خلف الجيش، على بطنه أيضًا».
 - **The doubtful soldier (الجنديّ المتردّد), #40b:** when morale is low, one troop may stop mid-lane and turn back to camp; ringing the camp bell (tap) at the right moment brings him back with a shamefaced wave.
-- Comparables: Darkest Dungeon (camping before a fight), Kingdom Two Crowns (feeding your people), Clash Royale (elixir trade-offs). Ours: tomorrow's army is decided tonight, by bread.
+- Comparables: Darkest Dungeon (camping before a fight), a pixel-art side-view kingdom builder (feeding your people), a mobile card-battle game (elixir trade-offs). Ours: tomorrow's army is decided tonight, by bread.
 
 ## #46 (random-stimulus) «طبول الخصم» — stimuli: an echo in the valley · a shepherd's reed pipe · "an enemy you cannot see"
-- **The rival's drums (best).** A drummer stands on the far hill, behind the enemy gate, and before each wave he beats out its make-up. Slow, heavy beats mean riders. Quick, light beats mean throwers. A long silence means something worse. The player who listens, or watches the drumsticks and the sign on his banner (for players with the sound off), deploys the counter before the wave arrives, instead of tapping the first card blindly. It turns the battle from a race of spending food into reading and answering, which breaks the "spam the first card" problem directly. Later, a quiet chapter: the drummer is killed, and the battle is fought blind. Text: «سكتت الطبول. هذا أسوأ من قرعها.» / "The drums went quiet. That is worse than the beating." Comparables: Into the Breach (the enemy telegraphs its move), Clash Royale (counter-play), Crypt of the NecroDancer (reading rhythm). Take the craft, not the content.
+- **The rival's drums (best).** A drummer stands on the far hill, behind the enemy gate, and before each wave he beats out its make-up. Slow, heavy beats mean riders. Quick, light beats mean throwers. A long silence means something worse. The player who listens, or watches the drumsticks and the sign on his banner (for players with the sound off), deploys the counter before the wave arrives, instead of tapping the first card blindly. It turns the battle from a race of spending food into reading and answering, which breaks the "spam the first card" problem directly. Later, a quiet chapter: the drummer is killed, and the battle is fought blind. Text: «سكتت الطبول. هذا أسوأ من قرعها.» / "The drums went quiet. That is worse than the beating." Comparables: Into the Breach (the enemy telegraphs its move), a mobile card-battle game (counter-play), Crypt of the NecroDancer (reading rhythm). Take the craft, not the content.
 - **The reed pipe of retreat.** A shepherd on the hill plays a short tune when the player's company is about to break. It is a warning in the world, not a red bar.
 
 ## #51 (random-stimulus) «غارة الغسق» — stimuli: a sundial · a broken lute string · "win without killing"
-Comparables: Kingdom Two Crowns (night pressure, light as safety), Stick War Legacy (lane battles), Age of War. Ours stays ours: light is information, not power.
+Comparables: a pixel-art side-view kingdom builder (night pressure, light as safety), a stick-figure war strategy game (lane battles), a tap-to-spawn army strategy game. Ours stays ours: light is information, not power.
 - **Idea:** the Lamplighter (subscription) lights the wall's lamps, which opens one extra battle each day at dusk. Only ground under lamplight shows enemies; the rest is shadow and footsteps. The player places three lamps before the fight, and where they go is the strategy. No stronger units and no pay-to-win: the subscription adds a different, harder fight every day, plus its own dusk banner on the village wall.
 - Free players see the unlit lamps on the wall and one lit dusk battle as a free sample (once).
 - Line on the first dusk: «القناديل لا تقاتل، لكنها تفضح من يتسلّل.»
@@ -402,7 +402,7 @@ Fixes Almo's lowest dimension: pay-to-progress. Coins need a sink that a free pl
   - Once a week a mule caravan rests at the village gate with three offers for coins: a rare temper for one blade, a banner colour, a song for the eve feast (#40).
   - It is gone next week, so it is a weekly reason to come back. It never sells troops or food for money.
   - The Lamplighter sub sees the caravan a day early, which is cosmetic timing and not power.
-- **Comparables:** Darkest Dungeon (heirlooms from expeditions), Slay the Spire (relics as sidegrades), Kingdom Rush (the upgrade smithy). Ours: every weapon is a memory of a named battle, told by the hakawati.
+- **Comparables:** Darkest Dungeon (heirlooms from expeditions), Slay the Spire (relics as sidegrades), a lane-defence tower game (the upgrade smithy). Ours: every weapon is a memory of a named battle, told by the hakawati.
 
 ## Shipped 2026-11-14 (audit #1 fixes)
 - **Battle 2 wall.** The Regroup card's one primary (`data-primary`) returns to the camp scene, where the lit place carries its act on a lamp-lit plate (bread first, five levels, then the gate, then the Thrower). Lit in the free chapters, and later only while a defeat streak is live. A defeat with coins to move camp makes Move camp the primary. Battle 2 eases for a lone company (waves a tenth later).
@@ -455,7 +455,7 @@ Fixes Almo's lowest dimension: pay-to-progress. Coins need a sink that a free pl
   - The player now plays against a habit, their own. Mixing troops and lanes is rewarded, and the "first-card tapper" the free-path sim found stops winning on the director's help.
   - Difficulty becomes readable: the page is the warning, so a loss is never a surprise.
   - The Lamplighter subscription lights the page a battle earlier (one more turn to change), never the rival's whole plan.
-  - Comparables, learned from but not copied: Slay the Spire (visible enemy intent), Into the Breach (the warning before the move), Clash Royale (counters). Almo's rival is a person with a notebook in a folktale, not a deck or an AI read-out.
+  - Comparables, learned from but not copied: Slay the Spire (visible enemy intent), Into the Breach (the warning before the move), a mobile card-battle game (counters). Almo's rival is a person with a notebook in a folktale, not a deck or an AI read-out.
 - **Second idea (backlog): the shadow-puppet night.** After a chapter's win, the camp holds a shadow-puppet show (خيال الظل): the battle you just won retold in silhouettes drawn in code, with your company's actual troops and the smith's named weapons, and the rival's notebook burnt in the last scene. It is a keepsake for the chronicle, and it gives the Full Journey's later chapters a reward you watch, not just a number.
 - Sim note: in the free-path sim, the first-card bot should lose its first try in chapters 3–6 more often with the learning rival. The in-turn bot should be unchanged (±1 battle), and no player should need the pacing director's rally to win after a counter is shown.
 
@@ -465,12 +465,12 @@ Fixes Almo's lowest dimension: pay-to-progress. Coins need a sink that a free pl
   - It pairs with #66: the rival's notebook page says pikes are waiting for the Pathkeepers, so you water the archers instead. One readable decision, made against a visible threat (pillar 1).
   - The camp remembers (pillar 2): a troop left thirsty twice in a row says so at the fire in one dry line, and drinks first by itself next time unless you take the rope.
   - No purchase or subscription adds a bucket or fills the well.
-  - Comparables, learned from but not copied: The Banner Saga (caravan supply), FTL (triage of a scarce resource), Kingdom Two Crowns (resources you see in the world, not on a HUD). Almo's version is one rope and one well in a folktale.
+  - Comparables, learned from but not copied: The Banner Saga (caravan supply), FTL (triage of a scarce resource), a pixel-art side-view kingdom builder (resources you see in the world, not on a HUD). Almo's version is one rope and one well in a folktale.
 - **Second idea (backlog): the teapot on the hill.** In a boss battle a teapot steams on a stone at the field's corner; when the steam stops, the rival's horn calls his reserve. It is a clock you read from the world, with no timer bar, and it rewards a decisive plan over waiting.
 - Sim note: in the free-path sim, the bot that waters the troops the rival's page names should beat the bot that waters at random by at least one battle per chapter. If the two bots tie, the choice is cosmetic: cut it.
 
 ## #79 (random-stimulus, 2026-11-15) «سطرٌ واحد»: stimuli: a coffeehouse storyteller (الحكواتي) · a ripple spreading on a pond · "the first minute may hold one sentence"
-This targets Almo's lowest dimension on the scorecard: text density in the first 30 seconds (the strip at 06:5x shows the guide line changing about every 6 s). Comparables: Kingdom Two Crowns (taught with no words), Journey (the world shows the way), the first battle of Clash Royale (one hand, one arrow). Ours stays ours: the storyteller speaks once, and the battle teaches the rest; his words come after, in the chronicle.
+This targets Almo's lowest dimension on the scorecard: text density in the first 30 seconds (the strip at 06:5x shows the guide line changing about every 6 s). Comparables: a pixel-art side-view kingdom builder (taught with no words), Journey (the world shows the way), the first battle of a mobile card-battle game (one hand, one arrow). Ours stays ours: the storyteller speaks once, and the battle teaches the rest; his words come after, in the chronicle.
 - **Idea (best): one sentence, then the world teaches.**
   - The first battle opens with the storyteller's single line and nothing else: «كان يا ما كان، في وادٍ بعيد، قريةٌ لا تملك إلا بابها.»
   - From then on the battle teaches without words:
@@ -489,8 +489,8 @@ The first battle (chapter 1, first timeline, never won) opens with «كان يا
 ## #86 (random-stimulus, 2026-11-15) «طقس الوادي»: stimuli: a weathervane on the gate tower · morning fog over the river · "the battlefield remembers"
 Comparables, learned from but not copied:
 - Into the Breach: every threat readable before you act.
-- Bad North: wordless tactics on a small map.
-- Kingdom Two Crowns: weather felt, never explained.
+- A small-squad island defence game: wordless tactics on a small map.
+- A pixel-art side-view kingdom builder: weather felt, never explained.
 
 Ours stays ours: the valley has one weather per battle, read from the world alone, in the folktale's quiet. #79 taught with the world; this keeps teaching.
 - **Idea (best): the valley's weather.** Each battle from chapter 2 on has one condition, shown only in the scene. Reading it is the battle's decision (pillar 1).
@@ -534,8 +534,8 @@ Ours stays ours: a folktale company, where a name is earned at the fire and spok
 - **Challenge, measured:** the bot sim (the D6 method) must show that Advance-always loses its banner in at least 30% of hard battles, and that the reader who advances when the lane is clear wins faster than both Advance-always and Hold-always.
 - **Gentle dark humour:** «الراية لا تقاتل، لكنها تعرف تماماً من تركها وحدها».
 - **Comparables (learn, not copy):**
-  - Kingdom Two Crowns loses the run with the crown;
-  - Clash Royale guards its king tower;
+  - A pixel-art side-view kingdom builder loses the run with the crown;
+  - A mobile card-battle game guards its king tower;
   - Total War's standards break morale.
   - None makes the order control itself the stake, nor stitches its history onto the cloth.
 - **D9:** free for everyone. The Lamplighter gets no protection for the banner and no extra patch.
@@ -549,9 +549,9 @@ Ours stays ours: a folktale company, where a name is earned at the fire and spok
 - **The camp remembers (pillar 2):** the one carried back appears in camp with a bandage on his arm, and the chronicle tells his name and who carried him, «حمله يوسف من عند البوّابة الثانية». Whoever carries three of his comrades earns a mark of his own.
 - **A folktale voice (pillar 3):** «في هذا الوادي لا يُترَك أحدٌ في الساحة، ولو تأخّر العشاء».
 - **Comparables (learn, not copy):**
-  - Kingdom Two Crowns loses whoever falls;
-  - Bad North brings units back between islands;
-  - Clash Royale has no memory for a unit.
+  - A pixel-art side-view kingdom builder loses whoever falls;
+  - A small-squad island defence game brings units back between islands;
+  - A mobile card-battle game has no memory for a unit.
   - None makes saving a comrade a decision in the middle of the fight with a known price, nor keeps a name for the one who was saved.
 - **D9:** free for everyone. The Lamplighter gives no protection and no free lift.
 - **Age rating (D10):** no blood and no visible wound beyond a cloth bandage, so it stays 9+ Infrequent/Mild.
@@ -573,7 +573,7 @@ copied byte for byte into `src/vendor/` and bundled, never fetched (`ui/more-gam
 **Kernel:** on the olive-terrace maps, the village press has one millstone. Two of your fighters can leave the line to push it off the upper terrace: it rolls down the slope the map draws, scatters what it meets, and where it stops it stays, a round stone wall that reshapes the field for the rest of the battle.
 - **Play:** drag from the press to choose the push (the stone follows the terrace contours, not your finger, so you read the slope); the two pushers are out of the fight for 6 s.
 - **Challenge, a real trade-off:** the stone is spent for the chapter (the press grinds less, so the next battle starts with less provision); and a stone stopped in the wrong place walls in your own line. The bot sim must show the stone wins close battles when placed well and loses them when rolled early.
-- **Comparables (learn, not copy):** Clash Royale's Log is an instant spell that clears a lane and vanishes; Kingdom Rush has hero spells; Plants vs. Zombies has fixed lanes. Ours costs people and a future, follows real terrain, and leaves a wall you built by accident or by plan.
+- **Comparables (learn, not copy):** That game's Log is an instant spell that clears a lane and vanishes; a lane-defence tower game has hero spells; a lawn-defence tower game has fixed lanes. Ours costs people and a future, follows real terrain, and leaves a wall you built by accident or by plan.
 - **Subscription rule (owner, 2026-11-15):** nothing to do with the Lamplighter; it never promises new content.
 - **Art:** the stone drawn as a worn basalt disc with its square axle hole; its path leaves crushed grass and olive leaves; the press stands empty after.
 - **Second idea (backlog):** tug-of-war as the momentum bar's shape: a rope drawn between the two companies that both sides pull, never a number.

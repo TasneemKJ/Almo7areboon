@@ -1,6 +1,6 @@
 # «المحاربون» · Comparables (learn the principle, never copy)
 
-These are already studied in DESIGN.md, docs/COMPETITIVE.md and tas-studio-notes/COMPARABLES-almo7areboon.md: Clash Royale, Kingdom Rush, Kingdom Two Crowns, Darkest Dungeon, Slay the Spire, Rush Royale, Plants vs. Zombies, Into the Breach, Bad North, XCOM, Age of War and Frostpunk. This file covers five others.
+These are already studied in DESIGN.md, docs/COMPETITIVE.md and tas-studio-notes/COMPARABLES-almo7areboon.md: a mobile card-battle game, a lane-defence tower game, a pixel-art side-view kingdom builder, Darkest Dungeon, Slay the Spire, Rush Royale, a lawn-defence tower game, Into the Breach, a small-squad island defence game, XCOM, a tap-to-spawn army strategy game and a freezing city-management survival game. This file covers five others.
 
 ## 2026-11-16: five popular defence and lane games
 
@@ -11,7 +11,7 @@ These are already studied in DESIGN.md, docs/COMPETITIVE.md and tas-studio-notes
 - **Players:** OpenCritic about 8.6, called "streamlined, intuitive, and thrilling". Complaints: thin content, difficulty spikes that kill choice, and troop management that feels unpolished.
 - **Earns:** premium on PC and Switch. A user review gives about $13 (unverified).
 
-### Bloons TD 6 (Ninja Kiwi, 2018)
+### A tower-defence bloon-popping game (Ninja Kiwi, 2018)
 - **Loop:** place and upgrade towers along a track, with deep upgrade paths and heroes.
 - **Art:** bright cartoon, readable at a glance.
 - **Story and onboarding:** none needed. The first map is the tutorial.
@@ -25,7 +25,7 @@ These are already studied in DESIGN.md, docs/COMPETITIVE.md and tas-studio-notes
 - **Players:** they love that it's free with no forced ads, with optional ad rewards. They complain about gacha drop rates, energy waits and Cat Food prices (about $99 for the biggest pack, per a user report).
 - **Earns:** free-to-play gacha, Cat Food currency and optional ads.
 
-### Stick War: Legacy (Max Games Studios, 2015)
+### A stick-figure war strategy game (Max Games Studios, 2015)
 - **Loop:** mine gold, train units, push the line, and take direct control of any single unit.
 - **Art:** stick figures with huge readability and almost no detail.
 - **Story and onboarding:** a campaign of nations.
@@ -50,11 +50,11 @@ Sources:
 - [Siliconera: Thronefall](https://www.siliconera.com/review-thronefall-is-a-beautifully-simplistic-rts-game/)
 - [OpenCritic: Thronefall](https://opencritic.com/game/15319/thronefall)
 - [StartMenu: Thronefall](https://www.startmenu.co.uk/home/review-thronefall)
-- [App Store: Bloons TD 6](https://apps.apple.com/US/app/id1118115766)
-- [Tildes: Bloons TD 6 review](https://tildes.net/~games/2ak/just_for_funsies_just_let_me_play_a_review_of_bloons_td_6_android_ios)
+- [App Store: a tower-defence bloon-popping game](https://apps.apple.com/US/app/id1118115766)
+- Tildes: a tower-defence bloon-popping game review
 - [App Store: The Battle Cats](https://apps.apple.com/gb/app/the-battle-cats/id850057092)
 - [Siliconera: Battle Cats Unite](https://www.siliconera.com/review-the-battle-cats-unite-entertains-when-you-have-energy/)
-- [App Store: Stick War Legacy](https://apps.apple.com/us/app/-/id1001780528)
+- [App Store: a stick-figure war strategy game](https://apps.apple.com/us/app/-/id1001780528)
 
 ## 2026-11-16 (round 2): five lane, wave and night-raid games
 
@@ -87,7 +87,7 @@ Sources:
 **Earns:** free with heavy in-app purchases on mobile; $19.99 on console.
 
 ### Iron Marines Invasion (Ironhide, 2023)
-**Loop:** squad strategy with heroes, from the makers of Kingdom Rush.
+**Loop:** squad strategy with heroes, from the makers of a lane-defence tower game.
 **Art:** Ironhide's polished cartoon style.
 **Story and onboarding:** light sci-fi missions.
 **Players:** Steam "Mixed", 236 positive and 103 negative; OpenCritic 73. I did not verify why players were let down.
