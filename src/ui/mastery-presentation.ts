@@ -35,6 +35,12 @@ export function masteryAttemptText(profile:Profile,state:BattleState,repeatRequi
 }
 
 /** One supported next-attempt fact, in the specified evidence priority. */
+// The first battle's seal is the order lesson (FIRST_BATTLE_SEAL_SECONDS, 2026-12-08): a late first win with no order
+// names the order on the result screen. Empty otherwise.
+export function orderLessonHint(profile:Profile,state:BattleState):string {
+ if(profile.enemyAge!==0||state.phase!=='won'||(battleStats(state.stats).ordersCast??0)>0||chapterMastery(profile,0).record.earnedMask&4)return '';
+ return tr('Call Advance when momentum is full: troops hit harder and march faster.','نادِ «تقدّم» حين يكتمل الزخم: يضرب الجند أقوى ويسيرون أسرع.');
+}
 export function masteryAdvice(profile:Profile,state:BattleState):string {
  const stats=battleStats(state.stats),units=ERAS[profile.age].units;
  if(stats.deployed===0)return tr('Deploy warriors once food is ready; this attempt had no successful deployments.','أرسِل المحاربين حين تجهز المؤونة، فلم تُرسل أحداً في هذه المحاولة.');

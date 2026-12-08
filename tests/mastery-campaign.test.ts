@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile, loadProfile, saveProfile, decodeSave } from '../src/game/save.ts';
 import { ERAS } from '../src/game/data.ts';
+import { masteryReward } from '../src/game/mastery.ts';
 
 // Lawful purchased roster fixtures are allowed; all combat outcomes use actions/ticks.
 function prepared(chapter=0) { const p=defaultProfile(); p.age=5; p.enemyAge=chapter; p.furthestBattle=5; p.foodLevel=12; p.unlocked=[true,true,true]; return new Game(p); }
@@ -50,7 +51,7 @@ for(const chapter of [0,5]) for(const reload of [false,true]) test(`real cleared
 test('evolution preserves selected opponent, frontier and won receipt; replay never pays old bits',()=>{
  const p=defaultProfile();p.coins=ERAS[0].evolveCost;p.foodLevel=12;p.unlocked=[true,true,true];p.enemyAge=0;p.furthestBattle=4;const g=new Game(p);fight(g);assert.equal(g.state.phase,'won');
  const receipt=structuredClone(g.profile.pendingVictory),ledger=structuredClone(g.profile.mastery);assert.equal(g.dispatch({type:'evolve'}),true);assert.equal(g.state.phase,'won');assert.equal(g.profile.enemyAge,0);assert.equal(g.profile.furthestBattle,4);assert.deepEqual(g.profile.pendingVictory,receipt);assert.deepEqual(g.profile.mastery,ledger);
- const reloaded=new Game(g.profile);assert.deepEqual(reloaded.profile.pendingVictory,receipt);assert.equal(reloaded.dispatch({type:'retry'}),true);fight(reloaded);assert.equal(reloaded.profile.pendingVictory?.settlement,'mastery-v1');if(reloaded.profile.pendingVictory?.settlement==='mastery-v1')assert.equal(reloaded.profile.pendingVictory.masteryCoins,0);
+ const reloaded=new Game(g.profile);assert.deepEqual(reloaded.profile.pendingVictory,receipt);assert.equal(reloaded.dispatch({type:'retry'}),true);fight(reloaded);assert.equal(reloaded.profile.pendingVictory?.settlement,'mastery-v1');if(reloaded.profile.pendingVictory?.settlement==='mastery-v1'){const was=ledger.chapters[0].earnedMask,now=reloaded.profile.mastery.chapters[0].earnedMask;assert.equal(now&was,was);assert.equal(reloaded.profile.pendingVictory.masteryCoins,masteryReward(0,now&~was).coins,'a replay pays only the bits the first win missed');}
 });
 test('legacy Continue-first survives evolution and reload, with final cap return exception',()=>{
  for(const chapter of [0,5]) {
@@ -99,7 +100,8 @@ test('fresh mixed timeline remains viable with common-only paid draws and honest
  assert.ok(trace.totalSeconds<=720,'competent path exceeds the approximate upper pacing target');
  assert.ok(trace.evolutionPurchases.length>=4);assert.ok(trace.evolutionPurchases.every(p=>Number(p.wins)<=1&&Number(p.losses)<=2));
  const evolves=trace.transitions.filter(t=>t.kind==='evolve');assert.ok(evolves.every(t=>t.enemyBefore===t.enemyAfter&&t.frontierBefore===t.frontierAfter));
- const first=trace.attempts[0];assert.equal(first.earned,560);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,300);
+ const first=trace.attempts[0];// 2026-12-08: battle 1's seal is 40 s, reached with an Advance order, not by guard taps alone (scripts/qa-gate/level1-sim.ts).
+ assert.equal(first.earned,460);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
  // Optional calendar reward is claimed explicitly once; no future-day farming.
  const daily=simulateMastery('mixed',true);assert.equal(daily.completed,true);assert.equal(daily.dailyGems,30);assert.equal(daily.actions.filter(a=>a.action.type==='daily').length,1);
 });

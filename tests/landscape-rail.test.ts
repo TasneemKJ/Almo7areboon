@@ -28,9 +28,9 @@ test('result screen states the seal requirement once, then the attempt', async (
   const { Game } = await import('../src/game/simulation.ts');
   const g = new Game(); g.state.phase = 'lost'; g.state.time = 81;
   const html = resultsHtml(g.profile, g.state);
-  const requirement = 'Win within 1:15.';
+  const requirement = 'Win within 0:40.';
   assert.equal(html.split(requirement).length - 1, 1, 'requirement appears once');
-  assert.match(html, /Attempt: 1:21 · target at most 1:15\./);
+  assert.match(html, /Attempt: 1:21 · target at most 0:40\./);
 });
 test('share metadata points at a real 1200x630 preview image', () => {
   const html = readFileSync('index.html', 'utf8');

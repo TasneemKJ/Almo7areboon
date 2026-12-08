@@ -49,15 +49,15 @@ for (const dt of [1 / 60, 0.1, 0.25]) {
 test('the timed seal tolerates roundoff, but not a genuinely late victory', () => {
   const state = new Game().state;
   state.phase = 'won';
-  for (const time of [75 - 5e-12, 75, 75 + 5e-12]) {
+  for (const time of [40 - 5e-12, 40, 40 + 5e-12]) {
     state.time = time;
     assert.ok(masteryEligibleMask(0, state) & 4, `inclusive boundary at ${time}`);
   }
-  for (const time of [75.0001, 75 + 1 / 60, 76]) {
+  for (const time of [40.0001, 40 + 1 / 60, 41]) {
     state.time = time;
     assert.equal(masteryEligibleMask(0, state) & 4, 0, `late boundary at ${time}`);
-    assert.match(masteryAttemptText(defaultProfile(), state), /Attempt: 1:16/, `late clock at ${time} must not display the eligible 1:15 boundary`);
-    assert.match(resultsHtml(defaultProfile(), state), /<dt>Battle time<\/dt><dd>1:16<\/dd>/);
+    assert.match(masteryAttemptText(defaultProfile(), state), /Attempt: 0:41/, `late clock at ${time} must not display the eligible 0:40 boundary`);
+    assert.match(resultsHtml(defaultProfile(), state), /<dt>Battle time<\/dt><dd>0:41<\/dd>/);
   }
   state.stats.skillsCast = 1 + 5e-12;
   assert.equal(masteryEligibleMask(2, state) & 4, 0, 'count objectives are not time measurements');

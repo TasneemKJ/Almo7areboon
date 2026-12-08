@@ -28,7 +28,7 @@ test('mastery marks have three named shape states, exact remaining rewards and t
  const {masteryMarksHtml}=await presentation();const p=defaultProfile();p.mastery.chapters[0].earnedMask=3;
  const html=masteryMarksHtml(p,0);assert.equal((html.match(/role="img"/g)??[]).length,3);
  assert.match(html,/Clear: earned/);assert.match(html,/Gate Unbroken: earned/);assert.match(html,/Before the Embers Fade: not earned/);
- assert.match(html,/✓/);assert.match(html,/◇/);assert.match(html,/100 coins · 15 gems remaining/);assert.match(html,/Win within 1:15/);
+ assert.match(html,/✓/);assert.match(html,/◇/);assert.match(html,/100 coins · 15 gems remaining/);assert.match(html,/Win within 0:40/);
 });
 test('settled receipt shows actual credits inside total earnings and never advertises a second claim',()=>{
  const g=victory();const receipt=g.profile.pendingVictory!;assert.equal(receipt.settlement,'mastery-v1');if(receipt.settlement!=='mastery-v1')return;
@@ -75,13 +75,13 @@ test('retry advice chooses supported evidence in priority order and actual third
  g.state.stats.deployedByKind=[1,2,0];g.state.units=[{id:1,side:'enemy',hp:1},{id:2,side:'enemy',hp:1},{id:3,side:'enemy',hp:1}] as typeof g.state.units;
  assert.match(masteryAdvice(g.profile,g.state),/Freeze/);g.state.skillsUsed=['freeze'];assert.match(masteryAdvice(g.profile,g.state),/Meteor/);
  g.state.units=[];g.profile.coins=unlockCost(1,g.profile);assert.match(masteryAdvice(g.profile,g.state),/Unlock.*ranged/);
- g.profile.coins=0;g.profile.mastery.chapters[0].earnedMask=3;g.state.time=81;assert.match(masteryAdvice(g.profile,g.state),/1:21/);assert.match(masteryAttemptText(g.profile,g.state),/1:21.*1:15/);
+ g.profile.coins=0;g.profile.mastery.chapters[0].earnedMask=3;g.state.time=81;assert.match(masteryAdvice(g.profile,g.state),/1:21/);assert.match(masteryAttemptText(g.profile,g.state),/1:21.*0:40/);
  g.profile.enemyAge=1;g.state.stats.deployedByKind=[1,0,2];assert.match(masteryAttemptText(g.profile,g.state),/2 of 3 roles/);
  g.profile.enemyAge=3;g.state.stats.maxFreezeTargets=2;assert.match(masteryAttemptText(g.profile,g.state),/2.*3 enemies/);
 });
 test('objective guidance retains urgent threat and paused priority in the existing hint slot',()=>{
  const g=new Game();g.dispatch({type:'start'});g.dispatch({type:'spawn',kind:0});g.state.food=20;g.profile.wins=5;
- assert.match(battleGuidance(g.profile,g.state),/Win within 1:15/);
+ assert.match(battleGuidance(g.profile,g.state),/Win within 0:40/);
  const preview={number:1,total:3,intent:'volley' as const,counts:[1,2,0] as const,nextIn:2};assert.match(battleGuidance(g.profile,g.state,preview),/Ranged enemies/);
  g.state.paused=true;assert.match(battleGuidance(g.profile,g.state,preview),/paused/);
 });
@@ -104,7 +104,7 @@ test('real capped victory labels only credited mastery and keeps paid seals with
 test('all third-objective presentation measures use sanitized actual counters and their comparison',async()=>{
  const {masteryAttemptText}=await presentation();const g=new Game();g.state.phase='lost';g.state.time=81;
  g.state.stats.deployedByKind=[1,0,2];g.state.stats.skillsCast=2;g.state.stats.maxFreezeTargets=2;g.state.stats.meteorKills=2;g.state.stats.deployed=19;
- for(const [chapter,expected]of [[0,/1:21.*at most 1:15/],[1,/2 of 3 roles/],[2,/2 skills used.*at most 1/],[3,/2 frozen together.*3 enemies/],[4,/2 meteor defeats.*3 enemies/],[5,/19 deployments.*at most 18/]]as const){g.profile.enemyAge=chapter;assert.match(masteryAttemptText(g.profile,g.state),expected);}
+ for(const [chapter,expected]of [[0,/1:21.*at most 0:40/],[1,/2 of 3 roles/],[2,/2 skills used.*at most 1/],[3,/2 frozen together.*3 enemies/],[4,/2 meteor defeats.*3 enemies/],[5,/19 deployments.*at most 18/]]as const){g.profile.enemyAge=chapter;assert.match(masteryAttemptText(g.profile,g.state),expected);}
 });
 test('a real first loss at the final timeline cap never claims that the campaign is complete',()=>{
  const p=defaultProfile();p.age=5;p.enemyAge=5;p.furthestBattle=5;p.timeline=1000;p.mastery.timeline=1000;

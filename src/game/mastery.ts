@@ -1,15 +1,31 @@
 import { BATTLE_TIME_EPSILON } from './battle-time.ts';
 import { eraEconomyScale } from './data.ts';
 import { tr } from './locale.ts';
+import { routeDefinition } from './chronicle.ts';
 import type { BattleState, ChapterMasteryRecord, MasteryProgress, Profile } from './types.ts';
 
 export interface MasteryAward { record: ChapterMasteryRecord; eligibleMask: number; newMask: number; coins: number; gems: number; }
 export interface ChapterMasteryView { record: ChapterMasteryRecord; thirdTitle: string; thirdRequirement: string; remainingCoins: number; remainingGems: number; }
 export interface ObjectiveProgress { value: number; target: number; comparison: 'at-most' | 'at-least'; unit: 'seconds' | 'roles' | 'skills' | 'enemies' | 'deployments'; }
 export interface AdvanceStatus { allowed: boolean; reason: 'available' | 'running' | 'uncleared' | 'complete' | 'invalid'; target: 'battle' | 'timeline' | 'none'; nextBattle: number | null; }
+// The first battle's timed seal (2026-12-08). At 75 s every way of tapping guards earned it, so the first battle never
+// asked for anything. In the siege (the first battle's default) guard taps alone win in 42-49 s and guards with one Advance order in 36-41 s (40 seeds,
+// scripts/qa-gate/level1-sim.ts); the fastest guard tapping wins at 41-42 s (browser look 2026-12-08: 0:41), with
+// Advance 37-38.4 s at any tap pace. So 40 s makes the seal the first battle's lesson: issue an order. The other chronicle
+// objectives keep 75 s: the courtyard watch lasts 75 s and earns the seal on time.
+export const FIRST_BATTLE_SEAL_SECONDS = 40, CHRONICLE_SEAL_SECONDS = 75;
+type Objective = string | null;
+const sealSeconds = (objective: Objective) => objective && objective !== 'siege' ? CHRONICLE_SEAL_SECONDS : FIRST_BATTLE_SEAL_SECONDS;
+/** The chronicle objective the next battle will have (as chronicle-combat.ts picks it), or null for a plain battle. */
+function plannedObjective(p: Profile): Objective {
+  const c = p.chronicle;
+  if (c && !c.enabled) return null;
+  return routeDefinition(c && c.chapter === p.enemyAge ? c.route : 'road').objective;
+}
 /** The third seal of each chapter, picked in the current language when read. */
-const definitions = (): readonly (readonly [string, string])[] => [
-  [tr('Before the Embers Fade', 'قبل أن يخبو الجمر'), tr('Win within 1:15.', 'انتصر خلال 1:15.')],
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+const definitions = (firstSeal = FIRST_BATTLE_SEAL_SECONDS): readonly (readonly [string, string])[] => [
+  [tr('Before the Embers Fade', 'قبل أن يخبو الجمر'), tr(`Win within ${clock(firstSeal)}.`, `انتصر خلال ${clock(firstSeal)}.`)],
   [tr('Every Hand', 'كلّ الأيدي'), tr('Win after deploying all three troop roles.', 'انتصر بعد أن ترسل الأنواع الثلاثة من الجنود.')],
   [tr('A Steady Watch', 'حراسةٌ ثابتة'), tr('Win using at most one skill.', 'انتصر بمهارةٍ واحدة على الأكثر.')],
   [tr('A Moment of Stillness', 'لحظة سكون'), tr('Freeze at least three living enemies together, then win.', 'جمّد ثلاثة أعداء أحياء معاً على الأقلّ، ثم انتصر.')],
@@ -43,7 +59,7 @@ function recordFor(profile: Profile, chapter: number): ChapterMasteryRecord {
 }
 export function masteryObjectiveProgress(chapter: number, state: BattleState): ObjectiveProgress {
   switch (chapter) {
-    case 0: return {value:state.time,target:75,comparison:'at-most',unit:'seconds'};
+    case 0: return {value:state.time,target:sealSeconds(state.chronicle?.enabled?state.chronicle.objective:null),comparison:'at-most',unit:'seconds'};
     case 1: return {value:state.stats.deployedByKind.filter(count=>count>=1).length,target:3,comparison:'at-least',unit:'roles'};
     case 2: return {value:state.stats.skillsCast,target:1,comparison:'at-most',unit:'skills'};
     case 3: return {value:state.stats.maxFreezeTargets,target:3,comparison:'at-least',unit:'enemies'};
@@ -74,7 +90,7 @@ export function masteryAward(profile: Profile, state: BattleState): MasteryAward
   return {record,eligibleMask,newMask,coins:Math.min(reward.coins,Math.max(0,1e9-profile.coins)),gems:Math.min(reward.gems,Math.max(0,1e7-profile.gems))};
 }
 export function chapterMastery(profile: Profile, chapter: number): ChapterMasteryView {
-  const record = recordFor(profile,chapter), remaining = masteryReward(chapter,7 & ~record.earnedMask), definition = definitions()[chapter];
+  const record = recordFor(profile,chapter), remaining = masteryReward(chapter,7 & ~record.earnedMask), definition = definitions(sealSeconds(plannedObjective(profile)))[chapter];
   return {record,thirdTitle:definition?.[0] ?? '',thirdRequirement:definition?.[1] ?? '',remainingCoins:remaining.coins,remainingGems:remaining.gems};
 }
 export function advanceStatus(profile: Profile, state: Pick<BattleState,'phase'>): AdvanceStatus {

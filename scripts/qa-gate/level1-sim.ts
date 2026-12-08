@@ -11,7 +11,7 @@
 import { pathToFileURL } from 'node:url';
 import { Game } from '../../src/game/simulation.ts';
 import { ORDER_COST } from '../../src/game/battle-orders.ts';
-import { ERAS, unlockCost } from '../../src/game/data.ts';
+import { unlockCost } from '../../src/game/data.ts';
 import type { UnitKind } from '../../src/game/types.ts';
 
 export type Strategy = 'guard' | 'guard+advance' | 'guard+hold' | 'archer';
@@ -26,7 +26,6 @@ function seeded(s: number) { let seed = s >>> 0 || 1; return () => { seed = (see
 export function playLevel1(strategy: Strategy, seed: number): Result {
   const rnd = seeded(seed); Math.random = seeded(1000 + seed);
   const game = new Game();
-  const cost = (kind: UnitKind) => ERAS[game.profile.age].units[kind].cost;
   const wantsArcher = strategy === 'archer';
   let lost = 0;
   let unlockedAt: number | null = null, nextTap = 0.5 + rnd() * 0.5, ordersCast = 0;

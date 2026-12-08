@@ -7,12 +7,12 @@ import { defaultProfile, decodeSave } from '../src/game/save.ts';
 const won = () => { const state = new Game().state; state.phase = 'won'; return state; };
 test('six independent winning objectives have inclusive boundaries and actual gate damage', () => {
   for (let chapter = 0; chapter < 6; chapter++) {
-    const s = won(); s.time = 75; s.stats.deployedByKind = [1,1,1]; s.stats.skillsCast = 1; s.stats.maxFreezeTargets = 3; s.stats.meteorKills = 3; s.stats.deployed = 18;
+    const s = won(); s.time = 40; s.stats.deployedByKind = [1,1,1]; s.stats.skillsCast = 1; s.stats.maxFreezeTargets = 3; s.stats.meteorKills = 3; s.stats.deployed = 18;
     assert.equal(masteryEligibleMask(chapter,s),7);
     s.stats.gateDamageTaken = .01; assert.equal(masteryEligibleMask(chapter,s),5);
     s.phase = 'lost'; assert.equal(masteryEligibleMask(chapter,s),0); s.phase = 'running'; assert.equal(masteryEligibleMask(chapter,s),0);
     s.phase = 'won'; s.stats.gateDamageTaken = 0;
-    if (chapter === 0) s.time = 75.001;
+    if (chapter === 0) s.time = 40.001;
     if (chapter === 1) s.stats.deployedByKind[2] = 0;
     if (chapter === 2) s.stats.skillsCast = 2;
     if (chapter === 3) s.stats.maxFreezeTargets = 2;
