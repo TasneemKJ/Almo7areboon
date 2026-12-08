@@ -11,7 +11,7 @@ import {troopControlLabel} from './army-screen.ts';
 import {orderStatus} from './battle-orders.ts';
 import {skillCue} from './skill-cues.ts';
 import {textIfChanged} from './dom-state.ts';
-import {fieldFoodReadout,fieldGoalSummary} from './field-controls.ts';
+import {fieldFoodReadout,fieldGoalSummary,fieldGateState} from './field-controls.ts';
 import {gateChoiceLabel,gateLabelLift} from './field-gate-label.ts';
 import {storybookArt} from '../view/storybook-art.ts';
 import {secondsShort} from './battle-hud.ts';
@@ -167,7 +167,8 @@ export function createFieldController(root:HTMLElement){
    if(food.getAttribute('aria-label')!==readout.label)food.setAttribute('aria-label',readout.label);food.classList.toggle('full',readout.full);
    goal.hidden=!running||context.hidden===false;
    if(running){
-    textIfChanged(goal,fieldGoalSummary(p.coins,s.enemyHp,s.enemyMaxHp));
+    textIfChanged(goal,fieldGoalSummary(p.coins,s.playerHp,s.playerMaxHp,s.enemyHp,s.enemyMaxHp));
+    const gateState=fieldGateState(s.playerHp,s.playerMaxHp);if(goal.dataset.gate!==gateState)goal.dataset.gate = fieldGateState(s.playerHp,s.playerMaxHp);
    }
   },
  };

@@ -8,10 +8,19 @@ export function fieldFoodReadout(food:number):{text:string;label:string;full:boo
  return {text:String(amount),label:tr(`Food: ${amount}${full?', storage full':''}. Recruits cost food.`,`المؤونة: ${amount}${full?'، المخزن ممتلئ':''}. التجنيد يكلّف مؤونة.`),full};
 }
 
-export function fieldGoalSummary(coins:number,enemyHp:number,enemyMaxHp:number):string {
- const hp=Math.max(0,Math.ceil(enemyHp)), max=Math.max(1,Math.ceil(enemyMaxHp));
+/** The top pill: coins, then YOUR gate, then the enemy's, each named (2026-12-08: an unnamed "Gate" read as the player's own). */
+export function fieldGoalSummary(coins:number,playerHp:number,playerMaxHp:number,enemyHp:number,enemyMaxHp:number):string {
+ const ratio=(hp:number,max:number)=>`${Math.max(0,Math.ceil(hp))}/${Math.max(1,Math.ceil(max))}`;
+ const own=ratio(playerHp,playerMaxHp),foe=ratio(enemyHp,enemyMaxHp);
  const wholeCoins=Math.max(0,Math.floor(coins)), coinText=wholeCoins>=10000?compactNumber(wholeCoins):String(wholeCoins);
- return tr(`Coins ${coinText} · Gate ${hp}/${max}`,`النقود \u2066${coinText}\u2069 · البوّابة \u2066${hp}/${max}\u2069`);
+ return tr(`Coins ${coinText} · Your gate ${own} · Enemy ${foe}`,`النقود \u2066${coinText}\u2069 · بوّابتك \u2066${own}\u2069 · العدوّ \u2066${foe}\u2069`);
+}
+
+/** How the pill reads your gate: warm from half, red at the 30% line where the guide calls danger. */
+export function fieldGateState(hp:number,max:number):'whole'|'low'|'danger'{
+ if(!(max>0))return 'whole';
+ const r=Math.max(0,hp)/max;
+ return r<=.3?'danger':r<=.5?'low':'whole';
 }
 
 /** Native semantic targets lie over the matching painted world objects. */
