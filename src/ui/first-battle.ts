@@ -1,3 +1,4 @@
+import {chargerHoldDue} from '../game/first-push.ts';
 import type {Game} from '../game/simulation.ts';
 import type {BattleState,Profile} from '../game/types.ts';
 import {tr} from './i18n.ts';
@@ -20,9 +21,12 @@ export function isFirstBattle(p:Readonly<Profile>,s:Readonly<BattleState>):boole
  return p.enemyAge===0&&p.timeline===1&&!s.dusk&&(s.phase==='won'?p.wins===1:p.wins===0);
 }
 
-/** The guide in the first battle: silent, except one short line after 8 s with nothing sent and a soldier affordable. */
+/** The guide in the first battle: silent, except one short line after 8 s with nothing sent and a soldier affordable,
+ * and one when the charger reaches the line while Hold can stop him. */
 export function quietGuidance(game:Game,idleSeconds:number):string {
  const s=game.state,threshold=s.stats.deployed>0?8:IDLE_LINE_SECONDS;
+ // The one other line: the charger (game/first-push.ts) at the line while Hold can stop him.
+ if(s.phase==='running'&&!s.paused&&chargerHoldDue(s))return tr('He is at your line. Tap Hold now to stop him.','بلغ صفّك. انقر «اثبُت» الآن لتوقفه.');
  if(s.phase!=='running'||s.paused||!(idleSeconds>=threshold)||!game.deploymentStatus(0).allowed)return '';
  return tr('Tap a troop card below to send a soldier.','اختر بطاقة مقاتل في الأسفل لترسل جندياً.');
 }

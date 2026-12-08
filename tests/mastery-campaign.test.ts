@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
+import { chargerHoldDue } from '../src/game/first-push.ts';
 import { defaultProfile, loadProfile, saveProfile, decodeSave } from '../src/game/save.ts';
 import { ERAS } from '../src/game/data.ts';
 import { masteryReward } from '../src/game/mastery.ts';
@@ -23,6 +24,7 @@ function fight(g:Game, deploy=true, chunk=1, pacing:1|2=1) {
     }
     // Mirror the port's wall-frame delta * speed input. Each action boundary
     // still receives exactly six simulation ticks at either pacing.
+    if(chargerHoldDue(g.state))g.dispatch({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
     for(let i=0;i<6;i+=chunk*pacing) g.step(chunk/60*g.profile.speed);
   }
   assert.notEqual(g.state.phase,'running'); return g;

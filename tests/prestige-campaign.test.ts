@@ -2,6 +2,7 @@ import {chronicleStartingFood} from '../src/game/chronicle-combat.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
+import { chargerHoldDue } from '../src/game/first-push.ts';
 import { defaultProfile,loadProfile } from '../src/game/save.ts';
 import { currentSealCount,legacyEffects,prestigePreview } from '../src/game/prestige.ts';
 import type { LegacyChoice } from '../src/game/types.ts';
@@ -18,6 +19,7 @@ function fight(g:Game,deploy=true) {
       const reserve=(g.profile.enemyAge===3||g.profile.enemyAge===4)?!g.state.skillsUsed.includes('freeze'):g.profile.enemyAge===5?false:g.state.time<10;
       if(!reserve&&g.dispatch({type:'spawn',kind:([0,1,2] as const)[cycle%3]}))cycle++;
     }
+    if(chargerHoldDue(g.state))g.dispatch({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
     for(let i=0;i<6;i++)g.step(1/60);
   }
   assert.notEqual(g.state.phase,'running','real combat must reach terminal outcome');return g;
@@ -82,7 +84,8 @@ for(const rank of [1,2,3] as const)test(`Stillness rank ${rank} suppresses real 
 });
 for(const rank of [1,2,3] as const)test(`Stillness rank ${rank} suppresses a real gate attacker then resumes actual damage at expiry`,()=>{
  const p=defaultProfile();p.age=5;p.legacy={rank,selected:'stillness'};const g=new Game(p);g.dispatch({type:'start'});
- for(let i=0;i<18000&&g.state.stats.gateDamageTaken===0&&g.state.phase==='running';i++)g.step(1/60);
+ // wait for an enemy at the gate (battle 1's charger strikes once and falls, first-push.ts: not an attacker)
+ for(let i=0;i<18000&&!(g.state.stats.gateDamageTaken>0&&g.state.units.some(u=>u.side==='enemy'&&u.attacking))&&g.state.phase==='running';i++)g.step(1/60);
  assert.equal(g.state.phase,'running');assert.ok(g.state.units.some(u=>u.side==='enemy'&&u.attacking));assert.ok(g.state.stats.gateDamageTaken>0);
  assert.equal(g.dispatch({type:'skill',skill:'freeze'}),true);const damage=g.state.stats.gateDamageTaken;
  for(let i=0;i<(7+rank)*60-1;i++){g.step(1/60);assert.equal(g.state.stats.gateDamageTaken,damage);assert.ok(g.state.units.filter(u=>u.side==='enemy').every(u=>!u.attacking));}

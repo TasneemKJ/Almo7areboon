@@ -1,0 +1,50 @@
+// 2026-12-08 (IDEAL, Challenge flat at 3/2/3): battle 1 had no stake; repeating one guard tap won it untouched.
+// A charger now runs past the guards and strikes the gate once; only a timed Hold stops it at the line.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Game } from '../src/game/simulation.ts';
+import { defaultProfile } from '../src/game/save.ts';
+import { chargerHoldDue, CHARGER } from '../src/game/first-push.ts';
+
+function battle(hold: boolean, enemyAge = 0) {
+  const p = defaultProfile(); p.enemyAge = enemyAge; if (enemyAge) { p.age = 5; p.unlocked = [true, true, true]; p.furthestBattle = 5; }
+  const g = new Game(p); assert.equal(g.dispatch({ type: 'start' }), true);
+  let seen = false, held = false, struck = 0;
+  for (let i = 0; i < 60 * 70 && g.state.phase === 'running'; i++) {
+    if (i % 45 === 0) g.dispatch({ type: 'spawn', kind: 0 });
+    if (hold && chargerHoldDue(g.state)) held = g.dispatch({ type: 'order', order: 'hold' }) || held;
+    seen ||= g.state.units.some(u => u.charger);
+    g.step(1 / 60);
+    for (const e of g.drainEvents()) if (e.type === 'charger' && e.outcome === 'struck') struck += e.amount ?? 0;
+  }
+  return { g, seen, held, struck };
+}
+
+test('battle 1 sends one charger that guards alone cannot stop: it takes a quarter of the gate, never the last blow', () => {
+  const { g, seen, struck } = battle(false);
+  assert.ok(seen, 'a charger takes the field');
+  assert.equal(struck, Math.round(g.state.playerMaxHp * CHARGER.share));
+  assert.equal(g.state.phase, 'won');
+});
+
+test('a Hold cast on the cue stops the charger at the line and keeps the gate whole', () => {
+  const { g, held, struck } = battle(true);
+  assert.ok(held, 'the cue fires while an order can be cast');
+  assert.equal(struck, 0);
+  assert.equal(g.state.stats.gateDamageTaken, 0);
+  assert.equal(g.state.phase, 'won');
+});
+
+test('no other battle has a charger', () => {
+  assert.equal(battle(false, 1).seen, false);
+});
+
+test('the Hold cue never fires once the charger is past the line (a Hold then meets no one and wastes the charge)', () => {
+  const p = defaultProfile(); const g = new Game(p); g.dispatch({ type: 'start' });
+  g.dispatch({ type: 'spawn', kind: 0 });
+  while (!g.state.units.some(u => u.charger) && g.state.time < 30) g.step(1 / 60);
+  const charger = g.state.units.find(u => u.charger)!, guard = g.state.units.find(u => u.side === 'player' && u.hp > 0)!;
+  g.state.orders!.charge = 100;
+  charger.x = guard.x + 100; assert.equal(chargerHoldDue(g.state), true, 'ahead of the line: due');
+  charger.x = guard.x - 60; assert.equal(chargerHoldDue(g.state), false, 'past the line: not due');
+});

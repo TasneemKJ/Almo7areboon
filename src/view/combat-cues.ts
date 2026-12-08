@@ -27,6 +27,8 @@ export function selectCombatCues(events:readonly GameEvent[]):readonly CombatCue
    if((event.amount??0)<=0)continue;
   }
   switch(event.type){
+   case 'charger':id=event.outcome==='struck'?'base-player':event.outcome==='stopped'?'order-hold':'story-bell';
+    priority=event.outcome==='struck'?5:6;critical=true;break;
    case 'order':if(event.order!=='hold'&&event.order!=='advance')continue;
     id=event.order==='hold'?'order-hold':'order-advance';priority=4;break;
    case 'skill':if(event.skill!=='freeze'&&event.skill!=='meteor'&&event.skill!=='food')continue;

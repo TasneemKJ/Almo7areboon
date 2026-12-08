@@ -13,7 +13,8 @@ export interface AdvanceStatus { allowed: boolean; reason: 'available' | 'runnin
 // scripts/qa-gate/level1-sim.ts); the fastest guard tapping wins at 41-42 s (browser look 2026-12-08: 0:41), with
 // Advance 37-38.4 s at any tap pace. So 40 s makes the seal the first battle's lesson: issue an order. The other chronicle
 // objectives keep 75 s: the courtyard watch lasts 75 s and earns the seal on time.
-export const FIRST_BATTLE_SEAL_SECONDS = 40, CHRONICLE_SEAL_SECONDS = 75;
+// 2026-12-08: the charger (first-push.ts) moved guard-only wins to 39-47 s (median 41.9) and Advance to 36.7-45 (37.3): 39 s.
+export const FIRST_BATTLE_SEAL_SECONDS = 39, CHRONICLE_SEAL_SECONDS = 75;
 type Objective = string | null;
 const sealSeconds = (objective: Objective) => objective && objective !== 'siege' ? CHRONICLE_SEAL_SECONDS : FIRST_BATTLE_SEAL_SECONDS;
 /** The chronicle objective the next battle will have (as chronicle-combat.ts picks it), or null for a plain battle. */

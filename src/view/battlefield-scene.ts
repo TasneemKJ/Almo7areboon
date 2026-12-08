@@ -216,6 +216,13 @@ class Battlefield extends Phaser.Scene {
     this.effects.emit(106,this.layout.groundY-18,10,e.order==='advance'?0xf6dca8:0xa9dfdc,false,.45);
     this.effects.floatText(106,this.layout.groundY-58,e.order==='advance'?tr('ADVANCE','تقدّموا'):tr('HOLD THE LINE','اثبُتوا'),e.order==='advance'?'#f0ce87':'#a9dfdc',false);return;
    }
+   if(e.type==='charger'){
+    // Battle 1's charger (game/first-push.ts): its run, the Hold that stops it, the blow on the gate.
+    if(e.outcome==='charging'){this.effects.floatText(xAt(Math.min(e.x??500,690)),y-58,tr('HE RUNS FOR YOUR GATE','يندفع نحو بوّابتك'),'#f0b98a',false);this.effects.ring(x,y-10,0xf0b98a,22);return;}
+    if(e.outcome==='stopped'){this.effects.floatText(x,y-50,tr('STOPPED AT THE LINE','توقّف عند الصفّ'),'#a9dfdc',false);this.effects.ring(x,y-10,0xa9dfdc,26);this.effects.emit(x,y-12,12,0xa9dfdc,true,.5,e.lane??1);return;}
+    this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,true,'player',game.profile.age);
+    this.effects.floatText(x+40,this.layout.groundY-70,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
+   }
    if(e.type==='win'||e.type==='lose')this.aftermath={phase:e.type==='win'?'won':'lost',at:this.clock};
    if(e.storyCue){
     const words:Partial<Record<NonNullable<GameEvent['storyCue']>,string>>={'bell-warning':tr('THE BELL WAKES','الجرس يستيقظ'),'bell-stilled':tr('STILLED','سكت الجرس'),shatter:tr('SHATTER','تحطّم'),captain:game.profile.chronicle?.captain==='gatekeeper'?tr('STAND TOGETHER','كتفاً إلى كتف'):tr('BORROWED DAWN','فجرٌ مستعار'),rally:tr('TOGETHER','معاً'),rescued:tr('COME HOME','عُد إلى البيت')};

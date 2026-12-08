@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { Game } from '../src/game/simulation.ts';
+import { chargerHoldDue } from '../src/game/first-push.ts';
 import { defaultProfile } from '../src/game/save.ts';
 import { CARD_DEFS, QUESTS, foodUpgradeCost, unlockCost } from '../src/game/data.ts';
 import { cardBonuses } from '../src/game/cards.ts';
@@ -40,6 +41,7 @@ export function playPrestigeAttempt(game:Game,policy:PrestigePolicy,act:(a:Actio
   const roles:readonly UnitKind[]=policy==='objectives'?[0,1,2]:policy==='immediate'||policy==='clear-only'||policy==='minimal'&&chapter===1?[0]:[2,1,0,1];
   const available=roles.filter(kind=>game.profile.unlocked[kind]);
   if(policy!=='hold-gate'&&!reserve&&available.length&&act({type:'spawn',kind:available[cycle%available.length]}))cycle++;
+  if(chargerHoldDue(game.state))act({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
   game.step(1/60);game.drainEvents();
  }
  return {outcome:game.state.phase,seconds:game.state.time,freeze};

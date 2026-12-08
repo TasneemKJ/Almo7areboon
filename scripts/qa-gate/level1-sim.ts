@@ -3,7 +3,7 @@
 //   guard          the dumb strategy: tap the first troop (guard = melee, kind 0) whenever food allows, one tap every
 //                  0.5-1.0 s (a human cadence), no orders, no unlocks.
 //   guard+advance  the same taps, plus Advance whenever the charge reaches the order cost.
-//   guard+hold     the same taps, plus Hold whenever the gate is under attack and the charge allows.
+//   guard+hold     the same taps, plus Hold as the charger (first-push.ts) nears the line, when the charge allows.
 //   archer         guard taps until 150 coins allow the Thrower (ranged, kind 1) unlock, then taps the Thrower whenever
 //                  food allows. The unlock is bought while paused (the UI's prepare state), so no time passes.
 // Reports the outcome, time to win (or to the end), own units lost and gate damage taken.
@@ -11,6 +11,7 @@
 import { pathToFileURL } from 'node:url';
 import { Game } from '../../src/game/simulation.ts';
 import { ORDER_COST } from '../../src/game/battle-orders.ts';
+import { chargerHoldDue } from '../../src/game/first-push.ts';
 import { unlockCost } from '../../src/game/data.ts';
 import type { UnitKind } from '../../src/game/types.ts';
 
@@ -40,7 +41,8 @@ export function playLevel1(strategy: Strategy, seed: number): Result {
     if (strategy === 'guard+advance' && s.orders && s.orders.charge >= ORDER_COST && !s.orders.active) {
       if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
-    if (strategy === 'guard+hold' && s.playerHp < s.playerMaxHp && s.orders && s.orders.charge >= ORDER_COST && !s.orders.active) {
+    // Hold timed for the charger: the game's own cue (first-push.ts chargerHoldDue), the moment the battle hint names.
+    if (strategy === 'guard+hold' && chargerHoldDue(s)) {
       if (game.dispatch({ type: 'order', order: 'hold' })) ordersCast++;
     }
     if (s.time >= nextTap) {

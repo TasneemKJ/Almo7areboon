@@ -1,4 +1,5 @@
 import { createBattleOrders, earnMomentum, issueBattleOrder, activeBattleOrder, ORDER_EFFECTS } from './battle-orders.ts';
+import { chargerBattle, releaseCharger, actCharger, type ChargerHost } from './first-push.ts';
 import { normalizeChronicle, chronicleEncounter, recordChronicleWin, type ChronicleAction } from './chronicle.ts';
 import { planChronicleAction } from './chronicle-actions.ts';
 import { createChronicleBattle, chronicleStartingFood, chronicleGateFactor, chronicleSpawn, toggleRally, chronicleDamage, chronicleBaseDamage, chronicleAfterHit, chronicleSkill, captainSkill, chronicleTick, chronicleOutcome, type ChronicleHost } from './chronicle-combat.ts';
@@ -254,6 +255,7 @@ export class Game implements GamePort {
     return missing > 0 ? status('food', missing, missing / foodRate(this.profile)) : status('available');
   }
 
+  private chargerHost(): ChargerHost { return { spawnCharger: () => this.spawn('enemy', 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => this.events.push(e) }; }
   private spawn(side: Side, kind: UnitKind): boolean {
     if (this.state.units.filter(unit => unit.side === side && unit.hp > 0).length >= 60) return false;
     const spot = spawnSpot(this.state.units, side, side === 'player' ? this.playerLane : this.enemyLane);
@@ -324,7 +326,7 @@ export class Game implements GamePort {
     const deferChronicleWin=this.state.chronicle?.enabled===true&&chronicleOutcome(this.profile,this.state)==='won';
     if (this.checkEnd(deferChronicleWin)) return;
     while (this.state.wave < this.encounter.waves.length && this.state.time + 1e-9 >= this.encounter.waves[this.state.wave].time) this.state.wave++;
-    this.releaseScheduledSpawns();
+    this.releaseScheduledSpawns(); if (chargerBattle(this.profile)) releaseCharger(this.state, this.chargerHost());
 
     // Front bodies move first so the spacing check sees their new positions.
     const actors = [...this.state.units].sort((a, b) => a.side === b.side ? ((a.side === 'player' ? b.x - a.x : a.x - b.x) || a.id - b.id) : (a.side === 'player' ? -1 : 1));
@@ -348,9 +350,10 @@ export class Game implements GamePort {
     unit.hitFlash = Math.max(0, unit.hitFlash - dt);
     unit.attacking = false;
     if (unit.side === 'enemy' && this.state.time < this.state.freezeUntil) return false;
+    if (unit.charger) { actCharger(this.state, unit, dt, this.chargerHost()); return true; }
     unit.attackTimer = Math.max(0, unit.attackTimer - dt);
     const def = troopDef(this.profile, unit); // a weapon on its kind's hook tempers a player troop (smithy.ts)
-    const targets = this.state.units.filter(other => other.side !== unit.side && other.hp > 0);
+    const targets = this.state.units.filter(other => other.side !== unit.side && other.hp > 0 && !other.charger);
     const distance = (other: Unit) => Math.hypot(other.x - unit.x, (other.lane - unit.lane) * 10);
     const target = targets.sort((a, b) => (distance(a) - distance(b)) || a.id - b.id)[0];
     const baseX = unit.side === 'player' ? 910 : 90;
@@ -390,7 +393,7 @@ export class Game implements GamePort {
   }
 
   private hurt(unit: Unit, damage: number): number {
-    if (unit.hp <= 0) return 0;
+    if (unit.hp <= 0 || unit.charger) return 0; // the charger runs through blows (first-push.ts)
     if (unit.side === 'player' && activeBattleOrder(this.state,this.state.time) === 'hold') damage *= ORDER_EFFECTS.hold.received;
     const actual = Math.min(unit.hp, damage);
     if (unit.side === 'enemy') this.state.stats.damageDealt += actual;

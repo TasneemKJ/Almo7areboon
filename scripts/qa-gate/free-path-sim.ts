@@ -21,6 +21,7 @@
 // `finished` counts players who reached the end of the free road).
 // Run: node --experimental-strip-types scripts/qa-gate/free-path-sim.ts [seeds=12] [CAMP=counsel] [battles=150] [SMITH=keep] [TAP=first|mix] [STORE=web|app]
 import { Game } from '../../src/game/simulation.ts';
+import { chargerHoldDue } from '../../src/game/first-push.ts';
 import { campCounsel, counselAction, litCounsel } from '../../src/game/counsel.ts';
 import { ERAS } from '../../src/game/data.ts';
 import { rallyLevel } from '../../src/game/encounters.ts';
@@ -44,6 +45,7 @@ function fight(game: Game, rnd: () => number): boolean {
       else for (const kind of [0, 1, 2] as UnitKind[]) if (game.profile.unlocked[kind] && game.dispatch({ type: 'spawn', kind })) break;
       next += 1.15 * (0.95 + rnd() * 0.8);
     }
+    if (chargerHoldDue(game.state)) game.dispatch({ type: 'order', order: 'hold' });   // the battle's own Hold cue (first-push.ts)
     game.step(0.1); game.drainEvents();
   }
   if (game.state.phase === 'running') game.dispatch({ type: 'retreat' });

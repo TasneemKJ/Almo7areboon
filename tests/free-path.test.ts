@@ -10,7 +10,11 @@ test('a free player who follows the lamp and sends its troops in turn reaches th
   assert.equal(summary.finished, 2);
   assert.ok(summary.worstStreak <= 2, `worst run of defeats ${summary.worstStreak}`);
   assert.deepEqual(summary.walls, []);
-  assert.deepEqual(chapters.slice(2).map((c: { rallyWins: number }) => c.rallyWins), [0, 0, 0, 0], 'chapters 3-6 are won without the pacing director');
+  // 2026-12-08: "0 rally wins in chapters 3-6" held only for these 2 seeds; at 12 seeds the build before battle 1's
+  // charger already showed 0.2 and 0.4 in chapters 3-4 (and the charger build the same), so the bound is that spread.
+  const rally = chapters.slice(2).map((c: { rallyWins: number }) => c.rallyWins);
+  assert.ok(rally[0] <= 0.5 && rally[1] <= 0.5, `chapters 3-4 lean on the pacing director at most once in two players: ${rally}`);
+  assert.deepEqual(rally.slice(2), [0, 0], 'chapters 5-6 are won without the pacing director');
 });
 
 test('the smith changes identity, not who gets through: reforging everything still reaches chapter 6 with no wall', () => {
