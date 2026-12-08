@@ -67,7 +67,7 @@ function syncGates(gates:readonly HTMLButtonElement[],arena:ReturnType<typeof ar
   const value=`left:${Math.max(0,Math.min(w-size,x-size/2))}px;top:${Math.max(0,arena.groundY*arena.scale-48*arena.scale)}px;width:${size}px;height:${Math.max(44,Math.min(90,65*arena.scale))}px;--gate-label-lift:${lift}px`;
   if(node.getAttribute('style')!==value)node.setAttribute('style',value);
   node.hidden=!running;node.setAttribute('aria-disabled',String(!orders.canCast));node.setAttribute('aria-pressed',String(orders.active===node.dataset.fieldGate));
-  node.setAttribute('aria-label',`${hold?tr('Hold: protect troops and your gate','اثبُت: احمِ جندك وبوّابتك'):tr('Advance: stronger strikes and faster movement','تقدّم: ضربات أقوى وحركة أسرع')}. ${tr('Costs 60 momentum, lasts 10 seconds.','يكلّف 60 من الزخم ويدوم 10 ثوانٍ.')} ${orders.label}`);
+  node.setAttribute('aria-label',`${hold?tr('Hold: troops stand and guard your gate','اثبُت: يقف الجند ويحمون بوّابتك'):tr('Advance: stronger strikes and faster movement','تقدّم: ضربات أقوى وحركة أسرع')}. ${tr('Costs 60 momentum, lasts 10 seconds.','يكلّف 60 من الزخم ويدوم 10 ثوانٍ.')} ${orders.label}`);
   node.classList.toggle('order-ready',orders.canCast);
   const label=node.querySelector<HTMLElement>('.world-target-name');
   if(label)textIfChanged(label,gateChoiceLabel(hold?'hold':'advance',orders.canCast,orders.active===node.dataset.fieldGate));

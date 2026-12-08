@@ -11,7 +11,7 @@
 // Run: node --experimental-strip-types scripts/qa-gate/level1-sim.ts [seeds=200]
 import { pathToFileURL } from 'node:url';
 import { Game } from '../../src/game/simulation.ts';
-import { ORDER_COST } from '../../src/game/battle-orders.ts';
+import { canIssueOrder } from '../../src/game/battle-orders.ts';
 import { chargerHoldDue } from '../../src/game/first-push.ts';
 import { unlockCost } from '../../src/game/data.ts';
 import type { UnitKind } from '../../src/game/types.ts';
@@ -39,14 +39,14 @@ export function playLevel1(strategy: Strategy, seed: number): Result {
       if (game.dispatch({ type: 'unlock', kind: 1 })) unlockedAt = +s.time.toFixed(1);
       s.paused = false;
     }
-    if (strategy === 'guard+advance' && s.orders && s.orders.charge >= ORDER_COST && !s.orders.active) {
+    if (strategy === 'guard+advance' && canIssueOrder(s, 'advance')) {
       if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
     // Hold timed for the charger: the game's own cue (first-push.ts chargerHoldDue), the moment the battle hint names.
     if ((strategy === 'guard+hold' || strategy === 'hold+advance') && chargerHoldDue(s)) {
       if (game.dispatch({ type: 'order', order: 'hold' })) ordersCast++;
     }
-    if (strategy === 'hold+advance' && s.stats.ordersCast && s.orders && s.orders.charge >= ORDER_COST && !s.orders.active) {
+    if (strategy === 'hold+advance' && s.stats.ordersCast && canIssueOrder(s, 'advance')) {
       if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
     if (s.time >= nextTap) {
@@ -62,7 +62,7 @@ export function playLevel1(strategy: Strategy, seed: number): Result {
   return { outcome, seconds: +s.time.toFixed(1), unitsLost: lost, gateDamage: Math.round(s.stats.gateDamageTaken), kills: s.stats.kills, ordersCast, unlockedAt };
 }
 
-export interface Summary { strategy: Strategy; seeds: number; wonPct: number; gateUntouchedWinPct: number; zeroUnitLossWinPct: number; lostPct: number; stalledPct: number; meanWinSeconds: number | null; meanUnitsLostWhenWon: number | null; meanGateDamage: number; meanOrders: number }
+export interface Summary { strategy: Strategy; seeds: number; wonPct: number; gateUntouchedWinPct: number; zeroUnitLossWinPct: number; lostPct: number; stalledPct: number; meanWinSeconds: number | null; meanUnitsLostWhenWon: number | null; meanGateDamage: number; sealAndGateWinPct: number; meanOrders: number }
 /** "Clean" = the gate took no damage (the stake the critic saw untouched); own unit losses are reported beside it. */
 export function summarize(strategy: Strategy, seeds: number): Summary {
   const runs = Array.from({ length: seeds }, (_, i) => playLevel1(strategy, i + 1));
@@ -76,6 +76,7 @@ export function summarize(strategy: Strategy, seeds: number): Summary {
     wonPct: pct(won.length), gateUntouchedWinPct: pct(gateClean.length), zeroUnitLossWinPct: pct(noLoss.length),
     lostPct: pct(runs.filter(r => r.outcome === 'lost').length), stalledPct: pct(runs.filter(r => r.outcome === 'stalled').length),
     meanWinSeconds: avg(won.map(r => r.seconds)), meanUnitsLostWhenWon: avg(won.map(r => r.unitsLost)),
+    sealAndGateWinPct: pct(gateClean.filter(r => r.seconds <= 39).length), // both chapter-0 seals in one run
     meanGateDamage: avg(runs.map(r => r.gateDamage)) ?? 0, meanOrders: avg(runs.map(r => r.ordersCast)) ?? 0,
   };
 }
