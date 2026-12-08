@@ -370,3 +370,16 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 - Blocked: the 33 s line breaks 9 tests: the tutorial teaching windows (skill tutorial, native fixture), "boss within two minutes", and "free player reaches chapter 6 with no wall". The level grows to about 105 s, so the 75 s time star needs a new target. Reverted.
 - Next: game-designer pass: re-time the tutorial windows to the new first minute, set the time star to about 105 s, re-run the free-path sim, then 3 blind critics before and after.
 - Retro: slow = assuming wave 52 s mattered before reading the win time; tokens = 7 sims of 200 seeds; lesson lives here (check when the level ends before moving waves).
+
+## 2026-12-08 11:5x level 1 sweep (scripts/qa-gate/level1-sim.ts, 200 seeds each, nothing shipped)
+| Variant (level 1 waves) | guard: won / gate untouched / s | guard+advance: won / untouched / s |
+|---|---|---|
+| today | 100 / 100 / 44 | 100 / 100 / 38 |
+| + 2 Dinos at 33 (0.8 apart), 38 rush kept | 1.5 / 0.5 / 147 | 64.5 / 41 / 136 |
+| 2 Dinos at 33 in place of 38 rush, 0.8 / 4 / 7 apart | 4-6.5 / 0 / 144-146 | 94-95 / 56-74 / 97-130 |
+| 1 Dino at 30, 38 rush kept | 100 / 82 / 116 | 100 / 100 / 94 |
+| 3 Throwers at 31, or 4 Cavemen at 31 | 100 / 100 / 52-105 | 100 / 100 / 41-92 |
+- Reading: only a Dino reaches the gate, and a Dino stalls the lane, so every variant with a bite makes the first battle 2-3x longer (grind, not choice). The earlier note "2 Dinos at 33 s, 100% wins" did not reproduce; its exact waves were not saved.
+- Devil's advocate: Challenge 3 is a whole-session score. Level 2 already has stakes (no storehouse = 0% wins, studio/level2-trace-2026-12-08.ts). The three 12-08 critic logs (01-17, 01-29, 02-32) are empty, so no fresh score exists: NOT ASSESSED.
+- Next: one scored blind critic run that reaches level 2-3 before touching level 1 again; if level 1 still needs a bite, make the Dino cheaper to stop (an answer the player can learn) rather than adding troops.
+- Retro: slow = re-deriving a variant that was never saved; lesson: a sim variant worth noting is saved as a named option in the sim script, not prose.
