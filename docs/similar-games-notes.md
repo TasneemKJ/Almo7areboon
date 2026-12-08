@@ -4,8 +4,8 @@ Research checked 2026-09-30 (Asia/Amman). Mechanics below come from publisher de
 
 | Reference | Observed mechanic | Application |
 | --- | --- | --- |
-| [We Are Warriors](https://play.google.com/store/apps/details?hl=en&id=com.vjsjlqvlmp.wearewarriors) | Food produces troops; new eras introduce different armies. | Evolution needs a visible payoff and useful choices soon afterward. The following economy pass preserves chapter access and measures time to the next purchase. |
-| [The Battle Cats](https://play.google.com/store/apps/details?hl=en&id=jp.co.ponos.battlecatsen) | Tap deployment, squad selection, a defensive cannon, and stage rewards leading to character evolution. | Keep controls simple; make troop specialties, emergency skill timing, and quirky character identity carry the depth. |
+| An era-advancing troop-spawning game | Food produces troops; new eras introduce different armies. | Evolution needs a visible payoff and useful choices soon afterward. The following economy pass preserves chapter access and measures time to the next purchase. |
+| A long-running tap-to-deploy lane battler | Tap deployment, squad selection, a defensive cannon, and stage rewards leading to character evolution. | Keep controls simple; make troop specialties, emergency skill timing, and quirky character identity carry the depth. |
 | A tap-to-spawn army strategy game | Successive ages change units and defenses while the player races the enemy's advancement. | Build anticipation with distinct encounters and an explicit final threat. Additional turrets are outside this iteration. |
 | A small-squad island defence game press kit and official publisher listing | Automatic soldiers respond to high-level commands; its later update added enemy previews, checkpoints, and more controlled campaign gold. | Prioritize readable threats, deliberate composition, predictable reward opportunities, and preserved progress when experimenting. |
 | A pixel-art side-view kingdom builder | Minimalist strategy combines inhabitants, construction, defense, exploration, and distinct themed settings. | Tie atmosphere to what players protect: inhabited windows, anchored lamps, and a village that reacts to pressure and recovery. |
@@ -21,6 +21,6 @@ These references do not justify adding daily gates, currencies, sprawling collec
 
 ## Self-teaching and personality follow-up
 
-Rechecked official sources on 2026-09-30: [PONOS Battle Cats](https://www.ponos.jp/en/games/thebattlecats/), [Kingdom: New Lands](https://kingdomthegame.com/kingdom-new-lands-2/), and [Supergiant Hades FAQ](https://www.supergiantgames.com/blog/hades-faq/). PONOS emphasizes tap deployment and a simple base-destruction loop. Kingdom describes discovery and understanding how pieces form a strategy. Supergiant describes varied runs, permanent progression and story/character discovery.
+Rechecked official sources on 2026-09-30: the publisher pages of the lane battler, the pixel-art kingdom builder and a story-driven roguelike. The lane battler's publisher emphasizes tap deployment and a simple base-destruction loop. The kingdom builder describes discovery and understanding how pieces form a strategy. The roguelike's studio describes varied runs, permanent progression and story/character discovery.
 
 Design inference: teach start → food → deployment immediately, make deeper help optional and repeatable, and expose actual target/timing feedback on existing controls. Let result dialogue give the villages a recognizable voice. Future village response variety should follow real events and permanent progress, without inventing rewards or turning tutorial dismissal into a progression gate. These are design hypotheses; neither descriptions nor implementation demonstrate retention uplift.

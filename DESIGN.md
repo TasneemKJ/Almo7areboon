@@ -212,7 +212,7 @@ Owner override (2026-11-13): the iPhone app (ios/, TasKit) sells two things; the
 
 Studied, not copied: a lane-defence tower game (a defeat sends you back to the upgrade tree, so a loss reads as "spend, then
 return"), a pixel-art side-view kingdom builder (no tutorial text; the world shows where coins go), a small-squad island defence game (a short, quiet meta between
-fights), Rush Royale (lane pacing: losses come from income falling behind wave tempo, not from tap speed). What we took
+fights), a merge tower-defence game (lane pacing: losses come from income falling behind wave tempo, not from tap speed). What we took
 is the timing of each lesson; how it looks and speaks comes from this game.
 
 **Why chapter 2 was a wall (measured, `scripts/qa-gate/chapter2-sim.ts`, 40 seeded players per row).** A cold player
@@ -356,12 +356,12 @@ Comparables: a tap-to-spawn army strategy game (fixed AI), a lane-defence tower 
 Next: add it after the 1.3 "play not menus" agent lands. Make it one rule in the enemy wave picker, tested with a 3-in-a-row spam replay.
 - **Valley fog (ضباب الوادي), random stimulus #16:** some battles open in morning fog drawn as layered storybook washes. You see only as far as your own banner; the rival's cards arrive as shapes and sounds before they have faces. A cheap scout card (a boy with a lantern) walks ahead and thins the fog in a circle for a while. The fog lifts with the sun mid-battle, so the first minute is a guess and the rest is a fight. Punishes spamming one card blind, rewards reading sounds (horses, drums). Dry line from the hakawati: «في الضباب، كلّ شجرة جيش، وكلّ جيش شجرة».
 - **The drummer (الطبّال), #16b:** your drummer stands behind the banner and sets the troops' pace. Enemy archers aim for him; if he is hit the beat falters and your line slows until you tap the drum yourself in the world, on the beat, to rally. Protect him or carry the beat by hand.
-- Comparables: a mobile card-battle game (lanes, cards), a pixel-art side-view kingdom builder (dread of what the dark brings), Darkest Dungeon (the light radius). Ours: fog and sound as a storybook mood, and a beat you keep with your own finger.
+- Comparables: a mobile card-battle game (lanes, cards), a pixel-art side-view kingdom builder (dread of what the dark brings), a dark dungeon-crawl (the light radius). Ours: fog and sound as a storybook mood, and a beat you keep with your own finger.
 
 ## Backlog from random stimulus (2026-11-14, round 3)
 ## #22 (random-stimulus) «المحاربون القدامى»
 A unit that survives three battles earns a name and a small painted mark (a bandaged arm, a notched shield) and walks out a little stronger. Lost, it is gone: its card returns plain, and the hakawati gives it one line at the campfire («كان يكره المطر، ومات في يوم مشمس. لم يُرضه شيء قط»). Wounded veterans rest a night by the fire; the lamplighter (subscription) tends them so they are ready by dawn. Spending veterans recklessly hurts; protecting them is the skill.
-Comparables: XCOM (named soldiers you grieve), Darkest Dungeon (scars), a mobile card-battle game (card levels). Ours: stakes told by a storyteller, not a stat sheet.
+Comparables: a squad-tactics game (named soldiers you grieve), a dark dungeon-crawl (scars), a mobile card-battle game (card levels). Ours: stakes told by a storyteller, not a stat sheet.
 
 ## #22b «الجسر الخشبي»
 Some valleys have a wooden bridge across the middle lane. A torch card burns it, cutting that lane for both armies for the rest of the battle: a tempo trade drawn as orange storybook flames.
@@ -370,10 +370,10 @@ Some valleys have a wooden bridge across the middle lane. A torch card burns it,
 - Comparables: a pixel-art side-view kingdom builder (villagers to protect), a mobile card-battle game (lane tempo), a freezing city-management survival game (a moral pause inside pressure). Ours: mercy as a tactic, told by a storyteller.
 - **The banner raid (خطف الراية), random stimulus #34:** the rival's banner stands behind his camp. Any one of your fast cards can be sent on a raid instead of into the line: drag the card along the far edge of the field (a dotted storybook path) rather than onto the lane. The raider is alone and fragile; if he reaches the banner and carries it back to your camp, the battle ends at once in your favour with a "banner taken" page in the hakawati's book. If he falls, that card is out for the rest of the battle. A comeback that rewards timing (raid while his line is busy), never a guaranteed win. Hakawati: «لم يكن أسرع الرجال، لكنّه كان الوحيد الذي لم ينتبه أحد إليه».
 - **The echoing canyon (الوادي المردِّد), #34b:** in narrow canyons every drum and horn echoes twice; the rival's arrivals sound early and late, so reading sound (from the fog idea) becomes reading the true sound.
-- Comparables: a mobile card-battle game (lane tempo), a lane-defence tower game (hero raids), Battlefield-style flag capture (objective over attrition). Ours: one brave runner told as a legend.
+- Comparables: a mobile card-battle game (lane tempo), a lane-defence tower game (hero raids), a flag-capture shooter's objective play (objective over attrition). Ours: one brave runner told as a legend.
 - **The eve feast (عشاء ليلة المعركة), random stimulus #40:** the night before a chapter's big battle, the camp gathers round three fires (one per troop kind). Drag loaves from the food basket to the fires: a fed fire's troops start the battle with a little momentum and sing (a short dabke at dawn); an unfed fire is quiet and its troops start tired. But every loaf eaten tonight is one fewer troop you can deploy tomorrow. The hakawati, chewing, makes one vague prophecy about tomorrow that is half true. Line: «الجيش يمشي على بطنه، والحكواتي يمشي خلف الجيش، على بطنه أيضًا».
 - **The doubtful soldier (الجنديّ المتردّد), #40b:** when morale is low, one troop may stop mid-lane and turn back to camp; ringing the camp bell (tap) at the right moment brings him back with a shamefaced wave.
-- Comparables: Darkest Dungeon (camping before a fight), a pixel-art side-view kingdom builder (feeding your people), a mobile card-battle game (elixir trade-offs). Ours: tomorrow's army is decided tonight, by bread.
+- Comparables: a dark dungeon-crawl (camping before a fight), a pixel-art side-view kingdom builder (feeding your people), a mobile card-battle game (elixir trade-offs). Ours: tomorrow's army is decided tonight, by bread.
 
 ## #46 (random-stimulus) «طبول الخصم» — stimuli: an echo in the valley · a shepherd's reed pipe · "an enemy you cannot see"
 - **The rival's drums (best).** A drummer stands on the far hill, behind the enemy gate, and before each wave he beats out its make-up. Slow, heavy beats mean riders. Quick, light beats mean throwers. A long silence means something worse. The player who listens, or watches the drumsticks and the sign on his banner (for players with the sound off), deploys the counter before the wave arrives, instead of tapping the first card blindly. It turns the battle from a race of spending food into reading and answering, which breaks the "spam the first card" problem directly. Later, a quiet chapter: the drummer is killed, and the battle is fought blind. Text: «سكتت الطبول. هذا أسوأ من قرعها.» / "The drums went quiet. That is worse than the beating." Comparables: Into the Breach (the enemy telegraphs its move), a mobile card-battle game (counter-play), Crypt of the NecroDancer (reading rhythm). Take the craft, not the content.
@@ -402,7 +402,7 @@ Fixes Almo's lowest dimension: pay-to-progress. Coins need a sink that a free pl
   - Once a week a mule caravan rests at the village gate with three offers for coins: a rare temper for one blade, a banner colour, a song for the eve feast (#40).
   - It is gone next week, so it is a weekly reason to come back. It never sells troops or food for money.
   - The Lamplighter sub sees the caravan a day early, which is cosmetic timing and not power.
-- **Comparables:** Darkest Dungeon (heirlooms from expeditions), Slay the Spire (relics as sidegrades), a lane-defence tower game (the upgrade smithy). Ours: every weapon is a memory of a named battle, told by the hakawati.
+- **Comparables:** a dark dungeon-crawl (heirlooms from expeditions), a deck-building roguelike (relics as sidegrades), a lane-defence tower game (the upgrade smithy). Ours: every weapon is a memory of a named battle, told by the hakawati.
 
 ## Shipped 2026-11-14 (audit #1 fixes)
 - **Battle 2 wall.** The Regroup card's one primary (`data-primary`) returns to the camp scene, where the lit place carries its act on a lamp-lit plate (bread first, five levels, then the gate, then the Thrower). Lit in the free chapters, and later only while a defeat streak is live. A defeat with coins to move camp makes Move camp the primary. Battle 2 eases for a lone company (waves a tenth later).
@@ -455,7 +455,7 @@ Fixes Almo's lowest dimension: pay-to-progress. Coins need a sink that a free pl
   - The player now plays against a habit, their own. Mixing troops and lanes is rewarded, and the "first-card tapper" the free-path sim found stops winning on the director's help.
   - Difficulty becomes readable: the page is the warning, so a loss is never a surprise.
   - The Lamplighter subscription lights the page a battle earlier (one more turn to change), never the rival's whole plan.
-  - Comparables, learned from but not copied: Slay the Spire (visible enemy intent), Into the Breach (the warning before the move), a mobile card-battle game (counters). Almo's rival is a person with a notebook in a folktale, not a deck or an AI read-out.
+  - Comparables, learned from but not copied: a deck-building roguelike (visible enemy intent), a turn-based tactics game with telegraphed moves (the warning before the move), a mobile card-battle game (counters). Almo's rival is a person with a notebook in a folktale, not a deck or an AI read-out.
 - **Second idea (backlog): the shadow-puppet night.** After a chapter's win, the camp holds a shadow-puppet show (خيال الظل): the battle you just won retold in silhouettes drawn in code, with your company's actual troops and the smith's named weapons, and the rival's notebook burnt in the last scene. It is a keepsake for the chronicle, and it gives the Full Journey's later chapters a reward you watch, not just a number.
 - Sim note: in the free-path sim, the first-card bot should lose its first try in chapters 3–6 more often with the learning rival. The in-turn bot should be unchanged (±1 battle), and no player should need the pacing director's rally to win after a counter is shown.
 
@@ -465,12 +465,12 @@ Fixes Almo's lowest dimension: pay-to-progress. Coins need a sink that a free pl
   - It pairs with #66: the rival's notebook page says pikes are waiting for the Pathkeepers, so you water the archers instead. One readable decision, made against a visible threat (pillar 1).
   - The camp remembers (pillar 2): a troop left thirsty twice in a row says so at the fire in one dry line, and drinks first by itself next time unless you take the rope.
   - No purchase or subscription adds a bucket or fills the well.
-  - Comparables, learned from but not copied: The Banner Saga (caravan supply), FTL (triage of a scarce resource), a pixel-art side-view kingdom builder (resources you see in the world, not on a HUD). Almo's version is one rope and one well in a folktale.
+  - Comparables, learned from but not copied: a caravan-journey tactics saga (caravan supply), a spaceship-crew roguelike (triage of a scarce resource), a pixel-art side-view kingdom builder (resources you see in the world, not on a HUD). Almo's version is one rope and one well in a folktale.
 - **Second idea (backlog): the teapot on the hill.** In a boss battle a teapot steams on a stone at the field's corner; when the steam stops, the rival's horn calls his reserve. It is a clock you read from the world, with no timer bar, and it rewards a decisive plan over waiting.
 - Sim note: in the free-path sim, the bot that waters the troops the rival's page names should beat the bot that waters at random by at least one battle per chapter. If the two bots tie, the choice is cosmetic: cut it.
 
 ## #79 (random-stimulus, 2026-11-15) «سطرٌ واحد»: stimuli: a coffeehouse storyteller (الحكواتي) · a ripple spreading on a pond · "the first minute may hold one sentence"
-This targets Almo's lowest dimension on the scorecard: text density in the first 30 seconds (the strip at 06:5x shows the guide line changing about every 6 s). Comparables: a pixel-art side-view kingdom builder (taught with no words), Journey (the world shows the way), the first battle of a mobile card-battle game (one hand, one arrow). Ours stays ours: the storyteller speaks once, and the battle teaches the rest; his words come after, in the chronicle.
+This targets Almo's lowest dimension on the scorecard: text density in the first 30 seconds (the strip at 06:5x shows the guide line changing about every 6 s). Comparables: a pixel-art side-view kingdom builder (taught with no words), a wordless desert-pilgrimage game (the world shows the way), the first battle of a mobile card-battle game (one hand, one arrow). Ours stays ours: the storyteller speaks once, and the battle teaches the rest; his words come after, in the chronicle.
 - **Idea (best): one sentence, then the world teaches.**
   - The first battle opens with the storyteller's single line and nothing else: «كان يا ما كان، في وادٍ بعيد، قريةٌ لا تملك إلا بابها.»
   - From then on the battle teaches without words:
@@ -488,7 +488,7 @@ The first battle (chapter 1, first timeline, never won) opens with «كان يا
 
 ## #86 (random-stimulus, 2026-11-15) «طقس الوادي»: stimuli: a weathervane on the gate tower · morning fog over the river · "the battlefield remembers"
 Comparables, learned from but not copied:
-- Into the Breach: every threat readable before you act.
+- A turn-based tactics game with telegraphed enemy moves: every threat readable before you act.
 - A small-squad island defence game: wordless tactics on a small map.
 - A pixel-art side-view kingdom builder: weather felt, never explained.
 
@@ -508,9 +508,9 @@ Ours stays ours: the valley has one weather per battle, read from the world alon
 
 ## #92 (random-stimulus, 2026-11-15) «لكلّ جنديّ اسم»: stimuli: a grandmother's lullaby · a name carved on a shield · "every soldier has a name"
 Comparables, learned from but not copied:
-- XCOM: soldiers you grow attached to.
-- The Banner Saga: losses the story remembers.
-- Darkest Dungeon: veterans with quirks.
+- A squad-tactics game: soldiers you grow attached to.
+- A caravan-journey tactics saga: losses the story remembers.
+- A dark dungeon-crawl: veterans with quirks.
 
 Ours stays ours: a folktale company, where a name is earned at the fire and spoken once in the chronicle. No numbers.
 - **Idea (best): every soldier earns a name.**
@@ -536,7 +536,7 @@ Ours stays ours: a folktale company, where a name is earned at the fire and spok
 - **Comparables (learn, not copy):**
   - A pixel-art side-view kingdom builder loses the run with the crown;
   - A mobile card-battle game guards its king tower;
-  - Total War's standards break morale.
+  - A grand-strategy war series breaks morale at its standards.
   - None makes the order control itself the stake, nor stitches its history onto the cloth.
 - **D9:** free for everyone. The Lamplighter gets no protection for the banner and no extra patch.
 - **Art:** the patches are drawn in code on the existing cloth, at 4–6 px a motif and in the village's colours. A tear is a dark notch that ripples in the wind. No new panel.
@@ -573,7 +573,7 @@ copied byte for byte into `src/vendor/` and bundled, never fetched (`ui/more-gam
 **Kernel:** on the olive-terrace maps, the village press has one millstone. Two of your fighters can leave the line to push it off the upper terrace: it rolls down the slope the map draws, scatters what it meets, and where it stops it stays, a round stone wall that reshapes the field for the rest of the battle.
 - **Play:** drag from the press to choose the push (the stone follows the terrace contours, not your finger, so you read the slope); the two pushers are out of the fight for 6 s.
 - **Challenge, a real trade-off:** the stone is spent for the chapter (the press grinds less, so the next battle starts with less provision); and a stone stopped in the wrong place walls in your own line. The bot sim must show the stone wins close battles when placed well and loses them when rolled early.
-- **Comparables (learn, not copy):** That game's Log is an instant spell that clears a lane and vanishes; a lane-defence tower game has hero spells; a lawn-defence tower game has fixed lanes. Ours costs people and a future, follows real terrain, and leaves a wall you built by accident or by plan.
+- **Comparables (learn, not copy):** The comparison game's log spell is an instant spell that clears a lane and vanishes; a lane-defence tower game has hero spells; a lawn-defence tower game has fixed lanes. Ours costs people and a future, follows real terrain, and leaves a wall you built by accident or by plan.
 - **Subscription rule (owner, 2026-11-15):** nothing to do with the Lamplighter; it never promises new content.
 - **Art:** the stone drawn as a worn basalt disc with its square axle hole; its path leaves crushed grass and olive leaves; the press stands empty after.
 - **Second idea (backlog):** tug-of-war as the momentum bar's shape: a rope drawn between the two companies that both sides pull, never a number.
