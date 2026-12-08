@@ -35,3 +35,7 @@ export function skillCue(profile:Readonly<Profile>,state:Readonly<BattleState>,s
  const full=state.food>=99,limited=state.food>89,name=GUIDE.foodDropName();
  return {badge:used?'✓':full?tr('FULL','ممتلئ'):limited?tr('CAP','الحدّ'):'+10',label:used?`${name}${tr(' · used this battle',' · استُعمل في هذه المعركة')}`:full?`${name}${tr(' · food storage full at 99 food',' · المخزن ممتلئ عند 99 من المؤونة')}`:`${name} · ${limited?tr('storage almost full; ','المخزن يكاد يمتلئ؛ '):''}${tr('gain up to 10 food, limited to 99 food','اكسب حتى 10 من المؤونة، والحدّ 99')}${suffix}`,opportunity:false,activeEffect:false};
 }
+/** The field supplies choice: its name and what it gives now (+10, CAP, FULL or ✓), so the button says its effect (a captain's skill keeps its own name).
+ * Blind runs 2026-12-08 read the bare name as doing nothing (tests/food-choice-says-gain.test.ts). */
+export function foodChoiceText(cue:Readonly<SkillCue>):string{const name=cue.label.split(' · ')[0];// Arabic: the badge is a left-to-right isolate, or the sign jumps to the far side («10+»).
+ return name===GUIDE.foodDropName()?tr(`${name} ${cue.badge}`,`${name} \u2066${cue.badge}\u2069`):name;}

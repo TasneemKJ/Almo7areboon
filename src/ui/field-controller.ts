@@ -9,7 +9,7 @@ import {campLayout,campRecruits,type CampTarget} from '../view/world-camp.ts';
 import {arenaLayout} from '../view/visual-theme.ts';
 import {troopControlLabel} from './army-screen.ts';
 import {orderStatus} from './battle-orders.ts';
-import {skillCue} from './skill-cues.ts';
+import {skillCue,foodChoiceText} from './skill-cues.ts';
 import {textIfChanged} from './dom-state.ts';
 import {fieldFoodReadout,fieldGoalSummary,fieldGateState} from './field-controls.ts';
 import {gateChoiceLabel,gateLabelLift} from './field-gate-label.ts';
@@ -151,7 +151,7 @@ export function createFieldController(root:HTMLElement){
    }
    context.hidden=selected===null;enemy.classList.toggle('selected',typeof selected==='number');
    cover.classList.toggle('selected',selected==='cover');
-   context.querySelectorAll<HTMLButtonElement>('[data-skill]').forEach(button=>{const skill=button.dataset.skill as Skill;button.disabled=!game.canUseSkill(skill);const label=skillCue(p,s,skill,!button.disabled).label;button.setAttribute('aria-label',label);if(skill==='food')textIfChanged(button,label.split(' · ')[0]);});
+   context.querySelectorAll<HTMLButtonElement>('[data-skill]').forEach(button=>{const skill=button.dataset.skill as Skill;button.disabled=!game.canUseSkill(skill);const label=skillCue(p,s,skill,!button.disabled).label;button.setAttribute('aria-label',label);if(skill==='food')textIfChanged(button,foodChoiceText(skillCue(p,s,skill,!button.disabled)));});
    syncDusk(veil,tale,s,arena);
    syncFieldBlades(bladeLayer,tale,p,s,arena,w,h);
    if(s.time<lastDeployAt||s.phase==='ready'){lastDeployed=-1;lastHorn=null;}

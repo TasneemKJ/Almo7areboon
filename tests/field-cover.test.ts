@@ -41,7 +41,7 @@ test('the visible Supplies commitment names the actual support skill for every c
   const profile=defaultProfile();profile.chronicle!.enabled=true;profile.chronicle!.captain=captain;profile.chronicle!.choices[0]='scout';
   const h=fieldHarness(new Game(profile));h.update();h.controller.select('supplies',h.game);
   const button=h.node('field-context').querySelectorAll('[data-skill]')[0];
-  assert.equal(button.textContent,label);assert.match(button.getAttribute('aria-label')!,new RegExp(label));
+  assert.equal(button.textContent,label==='Food Drop'?'Food Drop +10':label);assert.match(button.getAttribute('aria-label')!,new RegExp(label));
  }
 });
 

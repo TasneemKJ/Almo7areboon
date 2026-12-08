@@ -71,7 +71,7 @@ test('supplies choices visibly name Food Drop and each authored captain replacem
  for(const [captain,name]of [['none','Food Drop'],['gatekeeper','Stand together'],['lantern','Borrowed dawn']]as const){
   const h=harness('escort');h.game.profile.chronicle!.captain=captain;h.game.state.stats.deployed=1;
   h.update();h.controller.select('supplies',h.game);const button=h.node('field-context').querySelectorAll('[data-skill]')[0];
-  assert.equal(button?.textContent,name,captain);assert.match(button.getAttribute('aria-label')!,new RegExp(name));
+  assert.equal(button?.textContent,name==='Food Drop'?'Food Drop +10':name,captain);assert.match(button.getAttribute('aria-label')!,new RegExp(name));
  }
 });
 test('the canonical Food Drop lesson points to the physical supplies target',()=>{
