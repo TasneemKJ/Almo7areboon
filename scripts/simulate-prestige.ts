@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { Game } from '../src/game/simulation.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
 import { defaultProfile } from '../src/game/save.ts';
 import { CARD_DEFS, QUESTS, foodUpgradeCost, unlockCost } from '../src/game/data.ts';
 import { cardBonuses } from '../src/game/cards.ts';
@@ -41,7 +41,7 @@ export function playPrestigeAttempt(game:Game,policy:PrestigePolicy,act:(a:Actio
   const roles:readonly UnitKind[]=policy==='objectives'?[0,1,2]:policy==='immediate'||policy==='clear-only'||policy==='minimal'&&chapter===1?[0]:[2,1,0,1];
   const available=roles.filter(kind=>game.profile.unlocked[kind]);
   if(policy!=='hold-gate'&&!reserve&&available.length&&act({type:'spawn',kind:available[cycle%available.length]}))cycle++;
-  if(chargerHoldDue(game.state))act({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
+  if(chargerBattle(game.profile)){const o=chargerBotOrder(game.state,!!(game.profile.mastery.chapters[0].earnedMask&2));if(o)act({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
   game.step(1/60);game.drainEvents();
  }
  return {outcome:game.state.phase,seconds:game.state.time,freeze};
@@ -91,6 +91,7 @@ export function simulatePrestige(options:PrestigeOptions={}) {
    streak=0;if(p.wins===1){const cost=Math.min(foodUpgradeCost(p),p.unlocked[1]?Infinity:unlockCost(1,p));firstVictoryPurchase=p.coins>=cost;}
    if(evolution.current&&!evolution.current.purchased)prepare();collect();
    if(p.enemyAge===5){const timeline=p.timeline,seals=currentSealCount(p),rankBefore=p.legacy.rank,gems=p.gems;assert.equal(act({type:'prestige',expectedTimeline:timeline,legacy:choice}),true,'real final win must prestige');transitions.push({timeline,nextTimeline:p.timeline,attempt:attempts,seals,rankBefore,rankAfter:p.legacy.rank,choice,actualGemCredit:p.gems-gems,cards:p.cards.reduce((s,n)=>s+n,0),bonuses:cardBonuses(p.cards),ledger:{...ledger,expectedGems:p.gems,expectedCoins:p.coins}});}
+   else if(policy==='objectives'&&chargerBattle(p)&&p.mastery.chapters[0].earnedMask!==7)assert.equal(act({type:'retry'}),true,'battle 1 gives Gate Unbroken or the time seal per run: replay for the other');
    else assert.equal(act({type:'next'}),true,'real win must continue');
   }else{streak++;maxStreak=Math.max(maxStreak,streak);if(evolution.current&&!evolution.current.purchased)prepare();assert.equal(act({type:'retry'}),true,'real loss must retry');}
  }

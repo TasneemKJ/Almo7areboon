@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
 import { defaultProfile, loadProfile, saveProfile, decodeSave } from '../src/game/save.ts';
 import { ERAS } from '../src/game/data.ts';
 import { masteryReward } from '../src/game/mastery.ts';
@@ -24,11 +24,13 @@ function fight(g:Game, deploy=true, chunk=1, pacing:1|2=1) {
     }
     // Mirror the port's wall-frame delta * speed input. Each action boundary
     // still receives exactly six simulation ticks at either pacing.
-    if(chargerHoldDue(g.state))g.dispatch({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
+    if(chargerBattle(g.profile)){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[0].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
     for(let i=0;i<6;i+=chunk*pacing) g.step(chunk/60*g.profile.speed);
   }
   assert.notEqual(g.state.phase,'running'); return g;
 }
+/** Battle 1 gives Gate Unbroken (Hold) or the time seal (Advance) per run, so its seals take a replay. */
+function fightForSeals(g:Game){fight(g);if(chargerBattle(g.profile)&&g.state.phase==='won'&&g.profile.mastery.chapters[0].earnedMask!==7){assert.equal(g.dispatch({type:'retry'}),true);fight(g);}return g;}
 test('successful actions count roles, actual freeze targets and meteor deaths, rejected calls count nothing',()=>{
  const g=prepared(4);g.dispatch({type:'start'});const before=structuredClone(g.state.stats);
  assert.equal(g.dispatch({type:'skill',skill:'meteor'}),false);assert.equal(g.dispatch({type:'spawn',kind:9 as never}),false);assert.deepEqual(g.state.stats,before);
@@ -39,7 +41,7 @@ test('successful actions count roles, actual freeze targets and meteor deaths, r
  assert.equal(g.dispatch({type:'spawn',kind:2}),true);assert.deepEqual(g.state.stats.deployedByKind,[0,0,1]);
 });
 test('all eighteen seals are earned through real public battle actions',()=>{
- for(let chapter=0;chapter<6;chapter++) { const g=fight(prepared(chapter));assert.equal(g.state.phase,'won');assert.equal(g.profile.mastery.chapters[chapter].earnedMask,7,`chapter ${chapter}: ${JSON.stringify(g.state.stats)}`);assert.equal(g.profile.pendingVictory?.settlement,'mastery-v1'); }
+ for(let chapter=0;chapter<6;chapter++) { const g=fightForSeals(prepared(chapter));assert.equal(g.state.phase,'won');assert.equal(g.profile.mastery.chapters[chapter].earnedMask,7,`chapter ${chapter}: ${JSON.stringify(g.state.stats)}`);assert.equal(g.profile.pendingVictory?.settlement,'mastery-v1'); }
 });
 for(const chapter of [0,5]) for(const reload of [false,true]) test(`real cleared chapter ${chapter} rematch loss ${reload?'reloads ready':'remains lost'} and advances once`,()=>{
  let g=fight(prepared(chapter));const receipt=structuredClone(g.profile.pendingVictory);assert.equal(g.profile.furthestBattle,5);assert.equal(g.dispatch({type:'retry'}),true);
@@ -102,8 +104,8 @@ test('fresh mixed timeline remains viable with common-only paid draws and honest
  assert.ok(trace.totalSeconds<=720,'competent path exceeds the approximate upper pacing target');
  assert.ok(trace.evolutionPurchases.length>=4);assert.ok(trace.evolutionPurchases.every(p=>Number(p.wins)<=1&&Number(p.losses)<=2));
  const evolves=trace.transitions.filter(t=>t.kind==='evolve');assert.ok(evolves.every(t=>t.enemyBefore===t.enemyAfter&&t.frontierBefore===t.frontierAfter));
- const first=trace.attempts[0];// 2026-12-08: battle 1's seal is 40 s, reached with an Advance order, not by guard taps alone (scripts/qa-gate/level1-sim.ts).
- assert.equal(first.earned,460);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
+ const first=trace.attempts[0];// 2026-12-08: Hold stands the line, so a first run that holds at the charger earns Clear and Gate Unbroken (mask 3), not the 40 s seal (scripts/qa-gate/level1-sim.ts).
+ assert.equal((first.settlement as {eligibleMask:number}).eligibleMask,3);assert.equal(first.earned,490);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
  // Optional calendar reward is claimed explicitly once; no future-day farming.
  const daily=simulateMastery('mixed',true);assert.equal(daily.completed,true);assert.equal(daily.dailyGems,30);assert.equal(daily.actions.filter(a=>a.action.type==='daily').length,1);
 });

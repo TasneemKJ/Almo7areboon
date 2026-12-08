@@ -50,3 +50,12 @@ export function chargerAhead(state: Readonly<BattleState>): boolean {
   const front = Math.max(0, ...state.units.filter(u => u.side === 'player' && u.hp > 0).map(u => u.x));
   return charger.x - front >= -26;
 }
+/**
+ * Battle 1's order as a player plays it, for bots and sims: Hold stands the line for 10 s, so one run earns either
+ * Gate Unbroken (Hold at the charger) or the time seal (Advance), never both (scripts/qa-gate/level1-sim.ts). The
+ * first run holds; once the gate seal is earned (mastery bit 2) the replay races with Advance.
+ */
+export function chargerBotOrder(state: Readonly<BattleState>, gateSealEarned: boolean): 'hold' | 'advance' | null {
+  if (!gateSealEarned) return chargerHoldDue(state) ? 'hold' : null;
+  return canIssueOrder(state, 'advance') ? 'advance' : null;
+}

@@ -1,6 +1,7 @@
 import type { BattleState } from './types.ts';
 export type BattleOrder = 'advance' | 'hold';
-export interface BattleOrders { charge: number; active: BattleOrder | null; until: number; }
+/** holdLine: under Hold, the world x where the front stood when the order was given; no troop steps past it. */
+export interface BattleOrders { charge: number; active: BattleOrder | null; until: number; holdLine?: number; }
 export const ORDER_COST = 60, ORDER_DURATION = 10;
 export const ORDER_EFFECTS = { advance: { damage: 1.2, movement: 1.15 }, hold: { received: .75 } } as const;
 export function createBattleOrders(): BattleOrders { return { charge: 0, active: null, until: 0 }; }
@@ -20,6 +21,7 @@ export function issueBattleOrder(state: BattleState, order: unknown): boolean {
   state.orders!.charge -= ORDER_COST;
   state.orders!.active = order;
   state.orders!.until = state.time + ORDER_DURATION;
+  state.orders!.holdLine = order === 'hold' ? Math.max(140, ...state.units.filter(u => u.side === 'player' && u.hp > 0).map(u => u.x)) : undefined;
   state.stats.ordersCast = (state.stats.ordersCast ?? 0) + 1;
   return true;
 }

@@ -4,6 +4,7 @@
 //                  0.5-1.0 s (a human cadence), no orders, no unlocks.
 //   guard+advance  the same taps, plus Advance whenever the charge reaches the order cost.
 //   guard+hold     the same taps, plus Hold as the charger (first-push.ts) nears the line, when the charge allows.
+//   hold+advance   Hold at the charger, then Advance as soon as the charge refills (both seals in one run, if skill allows).
 //   archer         guard taps until 150 coins allow the Thrower (ranged, kind 1) unlock, then taps the Thrower whenever
 //                  food allows. The unlock is bought while paused (the UI's prepare state), so no time passes.
 // Reports the outcome, time to win (or to the end), own units lost and gate damage taken.
@@ -15,9 +16,9 @@ import { chargerHoldDue } from '../../src/game/first-push.ts';
 import { unlockCost } from '../../src/game/data.ts';
 import type { UnitKind } from '../../src/game/types.ts';
 
-export type Strategy = 'guard' | 'guard+advance' | 'guard+hold' | 'archer';
+export type Strategy = 'guard' | 'guard+advance' | 'guard+hold' | 'hold+advance' | 'archer';
 export interface Result { outcome: 'won' | 'lost' | 'stalled'; seconds: number; unitsLost: number; gateDamage: number; kills: number; ordersCast: number; unlockedAt: number | null }
-export const STRATEGIES: readonly Strategy[] = ['guard', 'guard+advance', 'guard+hold', 'archer'];
+export const STRATEGIES: readonly Strategy[] = ['guard', 'guard+advance', 'guard+hold', 'hold+advance', 'archer'];
 export const SECONDS_CAP = 300;
 const STEP = 0.1;
 
@@ -42,8 +43,11 @@ export function playLevel1(strategy: Strategy, seed: number): Result {
       if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
     // Hold timed for the charger: the game's own cue (first-push.ts chargerHoldDue), the moment the battle hint names.
-    if (strategy === 'guard+hold' && chargerHoldDue(s)) {
+    if ((strategy === 'guard+hold' || strategy === 'hold+advance') && chargerHoldDue(s)) {
       if (game.dispatch({ type: 'order', order: 'hold' })) ordersCast++;
+    }
+    if (strategy === 'hold+advance' && s.stats.ordersCast && s.orders && s.orders.charge >= ORDER_COST && !s.orders.active) {
+      if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
     if (s.time >= nextTap) {
       const kind: UnitKind = wantsArcher && game.profile.unlocked[1] ? 1 : 0;

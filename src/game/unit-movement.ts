@@ -6,6 +6,9 @@ import type { BattleState, Side, Unit } from './types.ts';
 export function advanceUnit(state: BattleState, unit: Unit, speed: number, dt: number): void {
   const direction = unit.side === 'player' ? 1 : -1;
 let nextX = unit.x + speed * direction * dt * (unit.side === 'player' && activeBattleOrder(state,state.time) === 'advance' ? ORDER_EFFECTS.advance.movement : 1);
+// Hold plants the line: troops close up to it and stand (game/battle-orders.ts holdLine).
+const holdLine=unit.side==='player'&&activeBattleOrder(state,state.time)==='hold'?state.orders?.holdLine:undefined;
+if(holdLine!==undefined)nextX=Math.min(nextX,Math.max(unit.x,holdLine));
 const rallyLimit=chronicleMovementLimit(state,unit);
 if(rallyLimit!==null)nextX=Math.min(nextX,rallyLimit);
 for (const friend of state.units) {

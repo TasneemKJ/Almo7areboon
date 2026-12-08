@@ -2,7 +2,7 @@ import test from 'node:test';
 import { mainSource } from './helpers/main-source.ts';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
 import { defaultProfile, decodeSave } from '../src/game/save.ts';
 import { ERAS, foodUpgradeCost, unlockCost } from '../src/game/data.ts';
 import { resultsHtml } from '../src/ui/results-screen.ts';
@@ -21,7 +21,7 @@ function victory(chapter=0,capped=false) {
   const enemies=g.state.units.filter(u=>u.side==='enemy'&&u.hp>0);
   if(chapter!==2&&enemies.length>=3){g.dispatch({type:'skill',skill:'freeze'});g.dispatch({type:'skill',skill:'meteor'});}
   if((chapter===3||chapter===4)?g.state.skillsUsed.includes('freeze'):chapter===5||g.state.time>=10){if(g.dispatch({type:'spawn',kind:([0,1,2] as const)[cycle%3]}))cycle++;}
-  if(chargerHoldDue(g.state))g.dispatch({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
+  if(chargerBattle(g.profile)){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[0].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
   for(let i=0;i<6;i++)g.step(1/60);
  }
  assert.equal(g.state.phase,'won');return g;
@@ -37,7 +37,7 @@ test('settled receipt shows actual credits inside total earnings and never adver
  const html=resultsHtml(g.profile,g.state);
  assert.match(html,new RegExp(`Normal combat: ${Math.floor(g.state.earned-receipt.masteryCoins).toLocaleString('en-US')} coins`));
  assert.match(html,new RegExp(`Mastery credited: ${receipt.masteryCoins.toLocaleString('en-US')} coins · ${receipt.masteryGems} gems`));
- assert.match(html,/New seals: Clear, Gate Unbroken, Before the Embers Fade/);assert.match(html,/Already added/);assert.match(html,/>Replay /);
+ assert.match(html,/New seals: Clear, Gate Unbroken\./);assert.doesNotMatch(html,/New seals:[^<]*Embers/); // battle 1: Hold saves the gate, the time seal waits for a racing replayassert.match(html,/Already added/);assert.match(html,/>Replay /);
  assert.equal(resultsHtml(new Game(g.profile).profile,new Game(g.profile).state),html);
 });
 test('results label missing-seal rematches and preserve legacy Continue-first without invented counters',()=>{
@@ -101,7 +101,7 @@ test('real capped victory labels only credited mastery and keeps paid seals with
  const g=victory(0,true);const receipt=g.profile.pendingVictory!;assert.equal(receipt.settlement,'mastery-v1');if(receipt.settlement!=='mastery-v1')return;
  assert.equal(receipt.masteryCoins,0);assert.equal(receipt.masteryGems,2);assert.equal(g.state.earned,3);
  const before=JSON.stringify(g.profile),html=resultsHtml(g.profile,g.state);
- assert.match(html,/Normal combat: 3 coins/);assert.match(html,/Mastery credited: 0 coins · 2 gems/);assert.match(html,/0 coins · 0 gems remaining/);
+ assert.match(html,/Normal combat: 3 coins/);assert.match(html,/Mastery credited: 0 coins · 2 gems/);assert.match(html,/100 coins · 15 gems remaining/); // the time seal is still open after a Hold run
  assert.equal(JSON.stringify(g.profile),before);assert.doesNotMatch(html,/data-command="claim"/);
 });
 test('all third-objective presentation measures use sanitized actual counters and their comparison',async()=>{

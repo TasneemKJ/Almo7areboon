@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { Game } from '../src/game/simulation.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
 import { defaultProfile } from '../src/game/save.ts';
 import { CARD_DEFS, QUESTS, foodUpgradeCost, unlockCost } from '../src/game/data.ts';
 import type { Action, UnitKind } from '../src/game/types.ts';
@@ -22,7 +22,7 @@ export function playMasteryAttempt(game: Game, policy: MasteryPolicy, record?: (
     // Ten seconds gathers the starting food into an initial formation; it is
     // the reserve policy, not an artificial campaign-duration floor.
     if((policy==='immediate'||time>=10)&&available.length&&act({type:'spawn',kind:available[sequenceIndex%available.length]}))sequenceIndex++;
-    if(chargerHoldDue(game.state))act({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
+    if(chargerBattle(game.profile)){const o=chargerBotOrder(game.state,!!(game.profile.mastery.chapters[0].earnedMask&2));if(o)act({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
     game.step(1/60);game.drainEvents();
   }
   if(game.state.phase==='running')throw Error(`Combat timeout: ${policy}, chapter ${game.profile.enemyAge}`);

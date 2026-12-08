@@ -2,7 +2,7 @@ import {chronicleStartingFood} from '../src/game/chronicle-combat.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
 import { defaultProfile,loadProfile } from '../src/game/save.ts';
 import { currentSealCount,legacyEffects,prestigePreview } from '../src/game/prestige.ts';
 import type { LegacyChoice } from '../src/game/types.ts';
@@ -19,7 +19,7 @@ function fight(g:Game,deploy=true) {
       const reserve=(g.profile.enemyAge===3||g.profile.enemyAge===4)?!g.state.skillsUsed.includes('freeze'):g.profile.enemyAge===5?false:g.state.time<10;
       if(!reserve&&g.dispatch({type:'spawn',kind:([0,1,2] as const)[cycle%3]}))cycle++;
     }
-    if(chargerHoldDue(g.state))g.dispatch({type:'order',order:'hold'}); // battle 1's Hold cue (first-push.ts)
+    if(chargerBattle(g.profile)){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[0].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
     for(let i=0;i<6;i++)g.step(1/60);
   }
   assert.notEqual(g.state.phase,'running','real combat must reach terminal outcome');return g;
@@ -27,7 +27,8 @@ function fight(g:Game,deploy=true) {
 const bytes=(g:Game)=>JSON.stringify({profile:g.profile,state:g.state});
 test('one prepared empty-ledger campaign earns all eighteen seals and rank three through real actions',()=>{
   const g=prepared();assert.equal(currentSealCount(g.profile),0);
-  for(let chapter=0;chapter<6;chapter++) {fight(g);assert.equal(g.state.phase,'won');assert.equal(g.profile.mastery.chapters[chapter].earnedMask,7,`chapter ${chapter}`);if(chapter<5)assert.equal(g.dispatch({type:'next'}),true);}
+  for(let chapter=0;chapter<6;chapter++) {fight(g);if(chapter===0&&g.profile.mastery.chapters[0].earnedMask!==7){assert.equal(g.dispatch({type:'retry'}),true);fight(g);} // battle 1: Gate Unbroken or the time seal per run
+    assert.equal(g.state.phase,'won');assert.equal(g.profile.mastery.chapters[chapter].earnedMask,7,`chapter ${chapter}`);if(chapter<5)assert.equal(g.dispatch({type:'next'}),true);}
   assert.equal(currentSealCount(g.profile),18);const before=structuredClone(g.profile);assert.equal(g.dispatch({type:'next'}),false);
   assert.equal(g.dispatch({type:'prestige',expectedTimeline:1,legacy:'stillness'}),true);assert.equal(g.profile.legacy.rank,3);assert.equal(g.profile.timeline,2);assert.equal(currentSealCount(g.profile),0);assert.equal(g.profile.gems,before.gems+100);assert.equal(g.profile.wins,before.wins);
   assert.equal(g.state.phase,'ready');assert.equal(g.state.freezeUntil,0);const after=bytes(g);assert.equal(g.dispatch({type:'prestige',expectedTimeline:1,legacy:'hearth'}),false);assert.equal(bytes(g),after);
@@ -119,7 +120,8 @@ test('a fresh deliberate low-seal policy earns rank one without daily or fabrica
  const {simulatePrestige}=await import('../scripts/simulate-prestige.ts');const trace=simulatePrestige({targetTimeline:2,maxAttempts:100,policy:'minimal',choice:'watch',summon:true});assert.equal(trace.stopReason,'target-reached');assert.equal(trace.transitions[0].rankAfter,1);assert.ok(trace.transitions[0].seals<12);assert.equal(trace.ledger.expectedGems,trace.finalProfile.gems);assert.equal(trace.ledger.dailyGems,0);
 });
 test('prepared objective and Clear-only routes keep one initially empty ledger and reconcile actual rewards',async()=>{
- const {preparedSealCampaign}=await import('../scripts/simulate-prestige.ts');for(const clearOnly of [false,true]){const trace=preparedSealCampaign(clearOnly);assert.ok(trace.source.includes('EMPTY current mastery'));assert.ok(trace.initialProfile.mastery.chapters.every(r=>r.earnedMask===0));assert.equal(trace.stopReason,'target-reached');assert.equal(trace.attempts,6);assert.equal(trace.transitions[0].seals,clearOnly?6:18);assert.equal(trace.finalProfile.legacy.rank,clearOnly?1:3);assert.equal(trace.finalProfile.mastery.chapters.reduce((s,r)=>s+r.earnedMask,0),0);assert.equal(trace.ledger.expectedGems,trace.finalProfile.gems);assert.equal(trace.ledger.ordinaryGems,60);assert.equal(trace.ledger.masteryGems,clearOnly?120:300);assert.equal(trace.ledger.resetGems,100);assert.equal(trace.ledger.spentGems,0);assert.equal(trace.finalProfile.wins,6);assert.equal(trace.finalProfile.summonCount,0);}
+ const {preparedSealCampaign}=await import('../scripts/simulate-prestige.ts');for(const clearOnly of [false,true]){const trace=preparedSealCampaign(clearOnly);assert.ok(trace.source.includes('EMPTY current mastery'));assert.ok(trace.initialProfile.mastery.chapters.every(r=>r.earnedMask===0));assert.equal(trace.stopReason,'target-reached');const runs=clearOnly?6:7; // the objectives route replays battle 1 once: Gate Unbroken (Hold) and the time seal (Advance) come from different runs
+assert.equal(trace.attempts,runs);assert.equal(trace.transitions[0].seals,clearOnly?6:18);assert.equal(trace.finalProfile.legacy.rank,clearOnly?1:3);assert.equal(trace.finalProfile.mastery.chapters.reduce((s,r)=>s+r.earnedMask,0),0);assert.equal(trace.ledger.expectedGems,trace.finalProfile.gems);assert.equal(trace.ledger.ordinaryGems,10*runs);assert.equal(trace.ledger.masteryGems,clearOnly?120:300);assert.equal(trace.ledger.resetGems,100);assert.equal(trace.ledger.spentGems,0);assert.equal(trace.finalProfile.wins,runs);assert.equal(trace.finalProfile.summonCount,0);}
 });
 test('matched preparation comparisons expose concrete useful cases with identical starting profiles apart from legacy',async()=>{
  const {compareLegacyPreparations}=await import('../scripts/simulate-prestige.ts');const rows=compareLegacyPreparations();assert.equal(rows.length,27);
