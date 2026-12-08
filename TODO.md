@@ -26,6 +26,7 @@ Ordered tasks. Tick a task when it is done and never delete finished tasks. This
 - [x] Touch check `npm run review:mobile-touch` (320-412 portrait, 844x390, 4x CPU, #158 tap orders to a result)
 
 ## Next
+- [ ] 2026-12-08 placement pass, open lead: the enemy gate looks faintly translucent with a warm haze on its upper-left dome edge (studio/play/evidence/2026-12-08-scene-play2.png). Tried: dropping stageGlow's tall enemy beacon oval; blind A/B (Sonnet, same frame) scored a tie, 7/8/7 both, haze still seen, so it was reverted. The haze comes from elsewhere (next suspects: the canvas red copy in enemy-gate-texture.ts, the gate's own alpha or a second draw). Retro: the canvas trace should come before the fix; I guessed the drawer from code. Lesson lives in memory measured-blind-play (trace first).
 - [x] Home is a composed scene of the player's own gate (troops removed 2026-11-24, trope call); tablet Home and field type; iPad in the iOS project; new icon; `review:home` in Full verification (2026-11-24).
 - [ ] iPad 13" store screenshots of the new Home and field (needs the Simulator or a capture pass; the 2026-11-17 set on ios/taskit-1.3 shows the old Home).
 - [ ] Home on a real iPad in WKWebView (only Chromium and headless WebKit checked).
