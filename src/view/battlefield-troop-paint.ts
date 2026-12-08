@@ -8,6 +8,7 @@ import {characterGesture} from './character-gesture.ts';
 import {hitReaction} from './combat-choreography.ts';
 import {paintFrost} from './frost-release.ts';
 import {sideRing,sideTint} from './side-identity.ts';
+import {restTone,toneTroop} from './enemy-gate-texture.ts';
 import {battleAftermathPose} from './battle-aftermath.ts';
 import {lanePresentation,rankStagger,troopScale} from './lane-perspective.ts';
 import {ERAS} from '../game/data.ts';
@@ -55,6 +56,7 @@ export function poseTroop(body:ImageOrFallback,f:TroopFrame):void {
    body.setPosition(x+recoil.x+(gesture.forward+arrival.forward)*direction,y-(state.paused?0:pose.lift)-gesture.lift-arrival.lift+recoil.y);
   }
   if(unit.hitFlash>.105)body.setTintFill(0xfff9db);else if(unit.hitFlash>0)body.setTint(0xfff1cc);else if(frozen)body.setTint(0x91e5f0);else if(unit.storyShadow)body.setTint((state.chronicle?.revealUntil??0)>state.time?0xd4e3bc:0xb8b8d1);else if(sideTint(unit.side)!==null)body.setTint(sideTint(unit.side)!);else body.clearTint();
+  toneTroop(body,unit.hitFlash>.105?'hit':frozen?'ice':restTone(body.texture.key,unit.side));
  }else{
   body.setPosition(verdict?x+recoil.x+verdict.forward*facingDirection:x+recoil.x+(gesture.forward+arrival.forward)*direction,verdict?y-verdict.lift+recoil.y:y-gesture.lift-arrival.lift+recoil.y).setScale(facingDirection*perspective.scale*(verdict?verdict.sx:gesture.sx*arrival.sx),perspective.scale*(verdict?verdict.sy:gesture.sy*arrival.sy)).setAngle(verdict?verdict.angle*facingDirection+recoil.angle:pose.angle*direction+gesture.angle*direction+recoil.angle);
   drawTroop(body,unit.age,unit.kind,unit.side,verdict?verdict.frame/7:reduce||frozen?0:state.time,verdict?verdict.mode==='triumph':unit.attacking,unit.hitFlash>0);
@@ -120,7 +122,7 @@ export function updateTroopViews(c:TroopViewContext):void {
  else delete host.canvas().dataset.battleAftermath;
  for(const [id,view]of units)if(!ids.has(id)){
   if(host.reduce())view.body.destroy();
-  else {if(view.body instanceof Phaser.GameObjects.Image)view.body.clearTint();effects.fallen.add(view.body,view.side);}
+  else {if(view.body instanceof Phaser.GameObjects.Image){view.body.clearTint();toneTroop(view.body,restTone(view.body.texture.key,view.side));}effects.fallen.add(view.body,view.side);}
   units.delete(id);
  }
 }

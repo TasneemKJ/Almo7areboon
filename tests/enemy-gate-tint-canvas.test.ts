@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {enemyGateTexture,enemyTroopTexture} from '../src/view/enemy-gate-texture.ts';
+import {enemyGateTexture,enemyTroopTexture,restTone,toneTroop} from '../src/view/enemy-gate-texture.ts';
 
 function scene(type:number){
   const keys=new Set(['gate']),ops:string[]=[];
@@ -37,4 +37,22 @@ test('a troop sheet keeps its frames in the red copy, in the troop red',()=>{
   assert.equal(enemyTroopTexture(s as never,'army'),'army-red');
   assert.deepEqual(ops,['multiply','#ebad9e','destination-in']);
   assert.deepEqual(added,[['0',0,0,0,128,192],['1',0,128,0,128,192]]);
+});
+
+test('on canvas a struck or frozen troop swaps to a painted copy and back',()=>{
+  const keys=new Set(['army']),ops:string[]=[];
+  const context={set globalCompositeOperation(v:string){ops.push(v);},set fillStyle(v:string){ops.push(v);},drawImage(){},fillRect(){}};
+  const s={renderer:{type:1},textures:{exists:(k:string)=>keys.has(k),get:()=>({getSourceImage:()=>({width:768,height:192}),getFrameNames:()=>[]}),createCanvas:(k:string)=>{keys.add(k);return {context,refresh(){},add(){}};}}};
+  const body={scene:s,texture:{key:'army'},frame:{name:'3'},setTexture(k:string,f:string){body.texture.key=k;assert.equal(f,'3');}};
+  toneTroop(body as never,'hit');assert.equal(body.texture.key,'army-hit');
+  assert.deepEqual(ops,['source-atop','#fff9db']);
+  toneTroop(body as never,'ice');assert.equal(body.texture.key,'army-ice');
+  toneTroop(body as never,'red');assert.equal(body.texture.key,'army-red');
+  toneTroop(body as never,null);assert.equal(body.texture.key,'army');
+});
+
+test('only an enemy on the shared sheet rests in red',()=>{
+  assert.equal(restTone('army-0-0-player-red','enemy'),'red');
+  assert.equal(restTone('army-9-0-enemy','enemy'),null);
+  assert.equal(restTone('army-0-0-player','player'),null);
 });
