@@ -6,12 +6,12 @@ import {createRequire} from 'node:module';
 const {webkit}=createRequire(new URL('../../../tools/package.json',import.meta.url))('playwright-core');   // the studio's webkit (no chromium download)
 import {defaultProfile,SAVE_KEY,BACKUP_KEY} from '../src/game/save.ts';
 import {LANGUAGE_KEY} from '../src/game/locale.ts';
-const [out,mode='nohold',lang='en']=process.argv.slice(2),origin='http://127.0.0.1:4523';mkdirSync(out,{recursive:true});
+const [out,mode='nohold',lang='en',view='land']=process.argv.slice(2),origin='http://127.0.0.1:4523';mkdirSync(out,{recursive:true});
 const server=spawn('npx',['vite','preview','--host','127.0.0.1','--port','4523','--strictPort'],{stdio:'ignore'});
 await new Promise(r=>setTimeout(r,5000));
 const browser=await webkit.launch();
 try{
- const ctx=await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:2,hasTouch:true});const setup=await ctx.newPage();
+ const ctx=await browser.newContext({viewport:view==='portrait'?{width:393,height:852}:{width:844,height:390},deviceScaleFactor:2,hasTouch:true});const setup=await ctx.newPage();
  await setup.route(`${origin}/__setup`,r=>r.fulfill({contentType:'text/html',body:'<!doctype html>'}));await setup.goto(`${origin}/__setup`);
  const profile=defaultProfile();Object.assign(profile,{sound:false});
  await setup.evaluate(({profile,a,b,k,lang})=>{localStorage.setItem(a,JSON.stringify(profile));localStorage.setItem(b,JSON.stringify(profile));localStorage.setItem(k,lang);},{profile,a:SAVE_KEY,b:BACKUP_KEY,k:LANGUAGE_KEY,lang});await setup.close();
@@ -24,8 +24,11 @@ try{
   if(sec()-lastTap>0.8){await page.locator('.unit-card[data-unit="0"]').click({timeout:500}).catch(()=>{});lastTap=sec();}
   const hint=(await page.evaluate(()=>document.body.innerText).catch(()=>'')).split('\n').filter(l=>/Hold|اثبُت|runs|يندفع|Tap|انقر|صفّ/.test(l)).join(' | ');
   if(mode==='hold'&&!held&&/Tap Hold now|انقر «اثبُت» الآن/.test(hint)){held=await page.locator('#order-banner [data-order="hold"]').click({timeout:500}).then(()=>true).catch(()=>false);shots.push({at:sec().toFixed(1),held});}
-  if(n<plan.length&&sec()>=plan[n]){const f=`${out}/${mode}-${lang}-${String(n).padStart(2,'0')}.png`;await page.screenshot({path:f});shots.push({at:sec().toFixed(1),f:f.split('/').pop(),hint});n++;}
+  if(n<plan.length&&sec()>=plan[n]){const f=`${out}/${view}-${mode}-${lang}-${String(n).padStart(2,'0')}.png`;await page.screenshot({path:f});shots.push({at:sec().toFixed(1),f:f.split('/').pop(),hint});n++;}
   await page.waitForTimeout(60);
  }
- console.log(JSON.stringify({mode,lang,errors,shots},null,1));
+ // The enemy group's tap box: tap its far end (the rear enemy, not the ringed one) and see whether Freeze is offered.
+ const box=await page.locator('#field-enemy').boundingBox().catch(()=>null);let offered=null;
+ if(box){await page.mouse.click(box.x+box.width-8,box.y+box.height/2);await page.waitForTimeout(400);offered=await page.locator('#field-context [data-skill="freeze"]').isVisible().catch(()=>false);await page.screenshot({path:`${out}/${view}-${mode}-${lang}-enemytap.png`});}
+ console.log(JSON.stringify({mode,lang,view,errors,shots,enemyBox:box,freezeOfferedAtRearEnemy:offered},null,1));
 }finally{await browser.close();server.kill();}

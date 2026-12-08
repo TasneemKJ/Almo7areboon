@@ -127,8 +127,11 @@ export function createFieldController(root:HTMLElement){
    const target=typeof selected==='number'?s.units.find(u=>u.id===selected&&u.side==='enemy'&&u.hp>0):s.units.find(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
    enemy.hidden=!running||!target;
    if(target){
-    const size=48,x=target.x*.45*arena.scale,y=(arena.groundY+target.lane*arena.laneGap)*arena.scale;
-    place(enemy,{x:Math.max(0,Math.min(w-size,x-size/2)),y:Math.max(0,Math.min(h-size,y-size)),width:size,height:size});enemy.dataset.enemyId=String(target.id);
+    // Freeze and Meteor act on every enemy, so before a pick the box spans the whole visible group: any enemy tapped
+    // is a hit (blind critics 2026-12-08 tapped one without the ring and got nothing).
+    const size=48,y=(arena.groundY+target.lane*arena.laneGap)*arena.scale,group=typeof selected==='number'?[target]:s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
+    const xs=group.map(u=>u.x*.45*arena.scale),lo=Math.max(0,Math.min(...xs)-size/2),hi=Math.min(w,Math.max(...xs)+size/2),width=Math.max(size,hi-lo);
+    place(enemy,{x:Math.max(0,Math.min(w-width,lo)),y:Math.max(0,Math.min(h-size,y-size)),width,height:size});enemy.dataset.enemyId=String(target.id);
    }
    if(!running||s.paused||(typeof selected==='number'&&!target)||(selected==='supplies'&&!game.canUseSkill('food'))||(selected==='cover'&&!coverTarget)||(typeof selected==='number'&&!game.canUseSkill('freeze')&&!game.canUseSkill('meteor')))clear();
    const nextKey=selected===null?'':typeof selected==='string'?selected:'enemy';
