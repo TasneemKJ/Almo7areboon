@@ -98,7 +98,7 @@
 ## 2026-12-09 design pass: orders must reward attention (kit/PRESSURE.md)
 - Probe (tools/pressure-probe.ts, 6 seeds, 240 s): before, idle 837, attentive 396, blind order spam 329: spam beat watching ("spam-tap" in the blind round, C4 F5 A8).
 - Change (A2 call): Hold is a 4 s brace (`HOLD.duration`), Advance keeps 10 s; a charger striking while Advance runs hits the gate for double (`OPEN_GATE.mult` 2); cue widened to 280 px (`CUE.gap`, warnings 2.7-4.5 s); the bot's Hold waits out Freeze. Food notice moves above the command dock in battle (it covered Hold at the cue).
-- After: idle 837, attentive 396, spam 736 (≥0.8 × idle). Studio probe PASS. A timed Hold now earns all three battle-1 seals (skill pays); objectives route 6 runs.
+- After: idle 837, attentive 396, spam 736 (≥0.8 × idle). Studio probe PASS. For a fresh army battle 1 still asks the choice (level1-sim: Hold 42 s, gate 0, seal missed; Advance 36 s, gate damage 90). Only a strong replay army can time the 4 s Hold and also make the seal (the test expectations that changed); objectives route 6 runs.
 - Look: studio/play/evidence/2026-12-09-hold-cue-toast-clear.png, 2026-12-09-hold-brace-active.png (gate 180 after the brace).
 - Next: one screening critic on this build.
 - Retro: the UI pinned ORDER_DURATION in two places (now orderDuration()); the probe gate lives in tests/pressure-probe-2026-12-09.test.ts.
