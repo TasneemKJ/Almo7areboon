@@ -102,3 +102,9 @@
 - Look: studio/play/evidence/2026-12-09-hold-cue-toast-clear.png, 2026-12-09-hold-brace-active.png (gate 180 after the brace).
 - Next: one screening critic on this build.
 - Retro: the UI pinned ORDER_DURATION in two places (now orderDuration()); the probe gate lives in tests/pressure-probe-2026-12-09.test.ts.
+
+## 2026-12-09 screening critic H2 on 425bdbf (Hold brace)
+- One blind Sonnet critic (studio/play/2026-12-09-20-49-blind-drive.md): Story 5, Challenge 3, Interface 6, Atmosphere 8, Aliveness 6, Fairness 6. Challenge did not move (before 4); Fairness 6 (before 5), inside the noise.
+- Why: battle 1 "won in about 40 commands with no danger": an ignored charger costs 25% of the gate, the battle is still won (level1-sim: guard-only wins 100%). Battle 2 "a slow stalemate", the enemy gate stays at 264, taps limited by meat, waiting idle; one loss there (-101 gate while short of meat).
+- Also: the first screen is a save-unavailable dialog in the harness; a spawn tap with too little meat gives no feedback; the supply camp opens an unexplained "pick an enemy" mode.
+- Lesson: the probe measured gate lost, not whether the battle was ever in doubt. Next pass: idle must lose battle 1 or 2 outright, and battle 2 must not stall (the enemy gate has to fall to an attentive push). The probe gains a mark for that (kit/PRESSURE.md, outcome in doubt).
