@@ -29,8 +29,8 @@ function syncEconomy({root,$,game,money,coin,manualPaused}:HudView):void {
  const artStyle=storybookArt(p.age)?'storybook':'legacy';
  if(root.dataset.artStyle!==artStyle)root.dataset.artStyle=artStyle;
   textIfChanged($('coins'),money(p.coins));textIfChanged($('gems'),money(p.gems));
-  textIfChanged($('timeline'),tr(`TIMELINE ${p.timeline} · BATTLE ${p.enemyAge+1}`,`الخطّ الزمني ${p.timeline} · المعركة ${p.enemyAge+1}`));textIfChanged($('age-title'),chapterPresentation(p.age).title);
-  textIfChanged($('scene-name'),chapterPresentation(p.age).subtitle);
+  textIfChanged($('timeline'),tr(`TIMELINE ${p.timeline} · BATTLE ${p.enemyAge+1}`,`الخطّ الزمني ${p.timeline} · المعركة ${p.enemyAge+1}`));textIfChanged($('age-title'),chapterPresentation(p.enemyAge).title);
+  textIfChanged($('scene-name'),chapterPresentation(p.enemyAge).subtitle);
   textIfChanged($('food-count'),Math.floor(s.food).toString());$('food-fill').style.width=`${s.food>=99?100:(s.food%1)*100}%`;
   textIfChanged($('production'),`${foodRate(p).toFixed(2)}${tr('/sec','/ث')}`);
   const food=game.upgradeStatus('food'),base=game.upgradeStatus('base');
