@@ -36,7 +36,7 @@ export function eraEconomyScale(age: number): number {
   return 8 ** validAge;
 }
 
-export const AHEAD_PAY = 4; // swept 2026-12-09 on scripts/qa-gate/free-path-sim.ts: x2 and x3 lean on the pacing director in chapters 3-6, x4 once in chapter 2, x8 was one battle per goal
+export const AHEAD_PAY = 6; // swept 2026-12-09, scripts/qa-gate/free-path-sim.ts at 12 seeds: x4 leans on the pacing director 0.6-0.8 in chapters 3-4 and in 5-6 (the 2-seed test missed it); x6 0.5 in 3-4, 0 in 5-6; x8 one battle per goal
 /** Battle pay: the era scale at or behind the camp; ahead of it, the camp's scale x2 per chapter ahead (tests/battle-pay-follows-the-camp-2026-12-09.test.ts). */
 export function battleCoinScale(p: { readonly age: number; readonly enemyAge: number }): number {
   const age = Math.min(5, Math.max(0, Math.floor(p.age) || 0)), enemy = Math.min(5, Math.max(0, Math.floor(p.enemyAge) || 0));
