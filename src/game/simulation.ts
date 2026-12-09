@@ -13,7 +13,7 @@ import { resolveRoleHit, sweepTarget } from './role-traits.ts';
 import { battleStats } from './statistics.ts';
 import { advanceUnit } from './unit-movement.ts';
 import { applyPendingVictory, victoryStory } from './victory-restore.ts';
-import { ERAS, eraEconomyScale, cardBonus, foodRate } from './data.ts';
+import { ERAS, battleCoinScale, cardBonus, foodRate } from './data.ts';
 import { defaultProfile, loadProfile } from './save.ts';
 import { upgradeStatusFor, waveStatusFor, type UpgradeStatus } from './status-queries.ts';
 import { claimDaily, claimQuest, claimWeekly, evolve, summonCards, syncWeek, unlockTroop, upgradeBase, type EconomyPort } from './economy-actions.ts';
@@ -442,7 +442,7 @@ export class Game implements GamePort {
 
   private reward(coins: number, x?: number): void {
     if (!Number.isFinite(coins) || coins <= 0 || this.state.dusk) return;
-    const scaled = coins * eraEconomyScale(this.profile.enemyAge) * this.bonuses().coins + this.rewardRemainder;
+    const scaled = coins * battleCoinScale(this.profile) * this.bonuses().coins + this.rewardRemainder;
     const whole = Math.floor(scaled + 1e-9);
     this.rewardRemainder = Math.max(0, scaled - whole);
     const credited = Math.min(whole, Math.max(0, 1e9 - this.profile.coins));

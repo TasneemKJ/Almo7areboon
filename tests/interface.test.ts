@@ -248,7 +248,7 @@ test('battle choices show how much more later opponents pay',()=>{
  const g=new Game(p);
  const html=battleSelectionHtml(g.profile,g.state);
  assert.match(html,/AVAILABLE TO REPLAY · COINS ×1</);
- assert.match(html,/CURRENT BATTLE · COINS ×512</);
+ assert.match(html,/CURRENT BATTLE · COINS ×64</); // x4 per chapter ahead of a chapter-1 camp (tests/battle-pay-follows-the-camp-2026-12-09.test.ts)
  assert.match(html,/LOCKED</);
 });
 
