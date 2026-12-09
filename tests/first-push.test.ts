@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
-import { chargerHoldDue, CHARGER } from '../src/game/first-push.ts';
+import { chargerHoldDue, CHARGER, CHARGES, chargeTimes } from '../src/game/first-push.ts';
 
 function battle(hold: boolean, enemyAge = 0) {
   const p = defaultProfile(); p.enemyAge = enemyAge; if (enemyAge) { p.age = 5; p.unlocked = [true, true, true]; p.furthestBattle = 5; }
@@ -35,8 +35,12 @@ test('a Hold cast on the cue stops the charger at the line and keeps the gate wh
   assert.equal(g.state.phase, 'won');
 });
 
-test('no other battle has a charger', () => {
-  assert.equal(battle(false, 1).seen, false);
+test('chapter 1 replays have no charger; later chapters charge on the CHARGES table (2026-12-09 fight design pass)', () => {
+  assert.deepEqual(chargeTimes({ enemyAge: 0, timeline: 1 }), [CHARGER.at]);
+  assert.deepEqual(chargeTimes({ enemyAge: 0, timeline: 2 }), []);
+  for (let age = 1; age < 6; age++) assert.deepEqual(chargeTimes({ enemyAge: age, timeline: 1 }), CHARGES[age]);
+  assert.ok(CHARGES[1].length >= 1 && CHARGES[3].length >= 2, 'battle 2 meets a charger; later chapters meet more than one');
+  assert.equal(battle(false, 1).seen, true);
 });
 
 test('the Hold cue never fires once the charger is past the line (a Hold then meets no one and wastes the charge)', () => {

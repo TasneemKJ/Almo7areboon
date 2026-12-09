@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
-import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
+import { chargerBotOrder, chargeTimes } from '../src/game/first-push.ts';
 import { defaultProfile, loadProfile, saveProfile, decodeSave } from '../src/game/save.ts';
 import { ERAS } from '../src/game/data.ts';
 import { masteryReward } from '../src/game/mastery.ts';
@@ -24,13 +24,13 @@ function fight(g:Game, deploy=true, chunk=1, pacing:1|2=1) {
     }
     // Mirror the port's wall-frame delta * speed input. Each action boundary
     // still receives exactly six simulation ticks at either pacing.
-    if(chargerBattle(g.profile)){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[0].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
+    if(chargeTimes(g.profile).length){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[g.profile.enemyAge].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
     for(let i=0;i<6;i+=chunk*pacing) g.step(chunk/60*g.profile.speed);
   }
   assert.notEqual(g.state.phase,'running'); return g;
 }
 /** Battle 1 gives Gate Unbroken (Hold) or the time seal (Advance) per run, so its seals take a replay. */
-function fightForSeals(g:Game){fight(g);if(chargerBattle(g.profile)&&g.state.phase==='won'&&g.profile.mastery.chapters[0].earnedMask!==7){assert.equal(g.dispatch({type:'retry'}),true);fight(g);}return g;}
+function fightForSeals(g:Game){fight(g);if(chargeTimes(g.profile).length&&g.state.phase==='won'&&g.profile.mastery.chapters[g.profile.enemyAge].earnedMask!==7){assert.equal(g.dispatch({type:'retry'}),true);fight(g);}return g;}
 test('successful actions count roles, actual freeze targets and meteor deaths, rejected calls count nothing',()=>{
  const g=prepared(4);g.dispatch({type:'start'});const before=structuredClone(g.state.stats);
  assert.equal(g.dispatch({type:'skill',skill:'meteor'}),false);assert.equal(g.dispatch({type:'spawn',kind:9 as never}),false);assert.deepEqual(g.state.stats,before);

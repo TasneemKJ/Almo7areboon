@@ -11,13 +11,26 @@ import { activeBattleOrder, canIssueOrder } from './battle-orders.ts';
 /** at: seconds into battle 1; speed: px/s (guards march about 31); share: of the gate's full strength. Swept 2026-12-08 over 60 seeds and four tap paces. */
 export const CHARGER = { at: 16, speed: 80, share: 0.25 } as const;
 export function chargerBattle(p: { readonly enemyAge: number; readonly timeline: number }): boolean { return p.enemyAge === 0 && p.timeline === 1; }
+/**
+ * Later chapters (2026-12-09 design pass, studio/play/2026-12-09-camp-critic1..3.md: Challenge 3, Tension 3; a critic-policy
+ * probe won every chapter 2-6 battle with the gate untouched and lost the rest outright): nothing ever passed a holding
+ * line, so a fight was a clean win or a collapse. Chargers return in every later chapter, timed against the waves, so
+ * Advance costs gate and Hold costs time. CHARGES[chapter] = seconds into the battle; LATE_SHARE = gate share per strike.
+ */
+export const CHARGES: readonly (readonly number[])[] = [[], [22], [], [18, 41], [16, 36, 52], [19, 38, 58]];
+export const LATE_SHARE = 0.2;
+export function chargeTimes(p: { readonly enemyAge: number; readonly timeline: number }): readonly number[] {
+  if (chargerBattle(p)) return [CHARGER.at];
+  return CHARGES[Math.min(CHARGES.length - 1, Math.max(0, Math.floor(p.enemyAge)))] ?? [];
+}
 
 export interface ChargerHost { spawnCharger(): Unit | undefined; emit(event: { type: 'charger'; outcome: 'charging' | 'stopped' | 'struck'; x: number; lane: number; amount?: number }): void }
 
-/** Releases the charger once, at its time. */
-export function releaseCharger(state: BattleState, host: ChargerHost): void {
-  if (state.chargerReleased || state.time + 1e-9 < CHARGER.at) return;
-  state.chargerReleased = true;
+/** Releases each charger once, at its time. */
+export function releaseCharger(state: BattleState, host: ChargerHost, times: readonly number[] = [CHARGER.at]): void {
+  const sent = state.chargersSent ?? (state.chargerReleased ? 1 : 0);
+  if (sent >= times.length || state.time + 1e-9 < times[sent]) return;
+  state.chargersSent = sent + 1; state.chargerReleased = true;
   const unit = host.spawnCharger();
   if (unit) { unit.charger = true; host.emit({ type: 'charger', outcome: 'charging', x: unit.x, lane: unit.lane }); }
 }
@@ -30,7 +43,7 @@ export function actCharger(state: BattleState, unit: Unit, dt: number, host: Cha
   if (holding && met) { unit.hp = 0; host.emit({ type: 'charger', outcome: 'stopped', x: unit.x, lane: unit.lane }); return; }
   unit.x = Math.max(90, unit.x - CHARGER.speed * dt);
   if (unit.x <= 118) {
-    const amount = Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * CHARGER.share)));   // never the blow that ends the battle
+    const amount = Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * (state.chargersSent && state.lateCharges ? LATE_SHARE : CHARGER.share))));   // never the blow that ends the battle
     state.playerHp -= amount; state.stats.gateDamageTaken += amount; state.stats.damageTaken += amount;
     unit.hp = 0; host.emit({ type: 'charger', outcome: 'struck', x: unit.x, lane: unit.lane, amount });
   }

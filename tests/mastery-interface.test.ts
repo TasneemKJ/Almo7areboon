@@ -2,7 +2,7 @@ import test from 'node:test';
 import { mainSource } from './helpers/main-source.ts';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
-import { chargerBattle, chargerBotOrder } from '../src/game/first-push.ts';
+import { chargerBotOrder, chargeTimes } from '../src/game/first-push.ts';
 import { defaultProfile, decodeSave } from '../src/game/save.ts';
 import { ERAS, foodUpgradeCost, unlockCost } from '../src/game/data.ts';
 import { resultsHtml } from '../src/ui/results-screen.ts';
@@ -21,7 +21,7 @@ function victory(chapter=0,capped=false) {
   const enemies=g.state.units.filter(u=>u.side==='enemy'&&u.hp>0);
   if(chapter!==2&&enemies.length>=3){g.dispatch({type:'skill',skill:'freeze'});g.dispatch({type:'skill',skill:'meteor'});}
   if((chapter===3||chapter===4)?g.state.skillsUsed.includes('freeze'):chapter===5||g.state.time>=10){if(g.dispatch({type:'spawn',kind:([0,1,2] as const)[cycle%3]}))cycle++;}
-  if(chargerBattle(g.profile)){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[0].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
+  if(chargeTimes(g.profile).length){const o=chargerBotOrder(g.state,!!(g.profile.mastery.chapters[g.profile.enemyAge].earnedMask&2));if(o)g.dispatch({type:'order',order:o});} // battle 1: Hold first, race on the replay (first-push.ts)
   for(let i=0;i<6;i++)g.step(1/60);
  }
  assert.equal(g.state.phase,'won');return g;

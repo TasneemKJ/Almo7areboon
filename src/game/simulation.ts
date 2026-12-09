@@ -1,5 +1,5 @@
 import { createBattleOrders, earnMomentum, issueBattleOrder, activeBattleOrder, ORDER_EFFECTS } from './battle-orders.ts';
-import { chargerBattle, releaseCharger, actCharger, type ChargerHost } from './first-push.ts';
+import { chargerBattle, chargeTimes, releaseCharger, actCharger, type ChargerHost } from './first-push.ts';
 import { normalizeChronicle, chronicleEncounter, recordChronicleWin, type ChronicleAction } from './chronicle.ts';
 import { planChronicleAction } from './chronicle-actions.ts';
 import { createChronicleBattle, chronicleStartingFood, chronicleGateFactor, chronicleSpawn, toggleRally, chronicleDamage, chronicleBaseDamage, chronicleAfterHit, chronicleSkill, captainSkill, chronicleTick, chronicleOutcome, type ChronicleHost } from './chronicle-combat.ts';
@@ -255,7 +255,7 @@ export class Game implements GamePort {
     return missing > 0 ? status('food', missing, missing / foodRate(this.profile)) : status('available');
   }
 
-  private chargerHost(): ChargerHost { return { spawnCharger: () => this.spawn('enemy', 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => this.events.push(e) }; }
+  private chargerHost(): ChargerHost { return { spawnCharger: () => this.spawn('enemy', 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => { this.events.push(e); if (e.outcome === 'stopped' && this.state.lateCharges) { this.state.stats.kills++; this.reward(Math.round(150 * (1 + this.profile.enemyAge * 0.25)), e.x); } } }; }   // a charger the held line stops pays as a kill (later chapters)
   private spawn(side: Side, kind: UnitKind): boolean {
     if (this.state.units.filter(unit => unit.side === side && unit.hp > 0).length >= 60) return false;
     const spot = spawnSpot(this.state.units, side, side === 'player' ? this.playerLane : this.enemyLane);
@@ -326,7 +326,7 @@ export class Game implements GamePort {
     const deferChronicleWin=this.state.chronicle?.enabled===true&&chronicleOutcome(this.profile,this.state)==='won';
     if (this.checkEnd(deferChronicleWin)) return;
     while (this.state.wave < this.encounter.waves.length && this.state.time + 1e-9 >= this.encounter.waves[this.state.wave].time) this.state.wave++;
-    this.releaseScheduledSpawns(); if (chargerBattle(this.profile)) releaseCharger(this.state, this.chargerHost());
+    this.releaseScheduledSpawns(); if (!this.state.dusk) { const times = chargeTimes(this.profile); if (times.length) { this.state.lateCharges = !chargerBattle(this.profile); releaseCharger(this.state, this.chargerHost(), times); } }
 
     // Front bodies move first so the spacing check sees their new positions.
     const actors = [...this.state.units].sort((a, b) => a.side === b.side ? ((a.side === 'player' ? b.x - a.x : a.x - b.x) || a.id - b.id) : (a.side === 'player' ? -1 : 1));
