@@ -26,11 +26,19 @@ function companyArt(p:Readonly<Profile>):string {
  return ([0,1,2] as const).map(kind=>`<img class="camp-person ${p.unlocked[kind]?'joined':'visiting'}" src="${unitPortrait(p.age,kind)}" alt=""/>`).join('');
 }
 /** Pure reading only. No transient Camp presentation is part of a saved profile. */
+/** Moving camp is the goal: after a win, the next chapter free, the camp not ahead of the enemy. */
+export function campMoveLive(p:Readonly<Profile>):boolean {
+ return p.furthestBattle>=1&&p.age<ERAS.length-1&&p.age<=p.enemyAge&&!p.chronicle?.expedition&&!evolutionNeedsFullJourney(p.age);
+}
+/** The Company's road button carries the goal's verb while the move is the goal (tests/company-button-names-the-move-2026-12-09.test.ts). */
+export function campRoadLabel(p:Readonly<Profile>):string {
+ return campMoveLive(p)?tr('Move camp · The Road','انقل المخيّم · الطريق'):tr('The Road','الطريق');
+}
 /** The next journal goal as read-only heading text: Camp keeps Battle/Home as its only root controls. */
 export function campGoalText(p:Readonly<Profile>,day:number):string {
  // The one scarce choice comes first once a battle is won: moving camp, its price and the purse (economy measured
  // 2026-12-09: coins pile up because the move was two taps deep and never named). Never a chapter behind the purchase.
- if(p.furthestBattle>=1&&p.age<ERAS.length-1&&p.age<=p.enemyAge&&!p.chronicle?.expedition&&!evolutionNeedsFullJourney(p.age)){
+ if(campMoveLive(p)){
   const cost=ERAS[p.age].evolveCost,title=chapterPresentation(p.age+1).title,price=number(cost),purse=number(p.coins);
   return p.coins>=cost
    ?tr(`Next goal: move camp to ${title} for ${price} coins, in hand · see your Company`,`الهدف التالي: انقل المخيّم إلى «${title}» بـ${price} من النقود، وهي معك · انظر سريّتك`)
@@ -120,6 +128,6 @@ export function campFocusHtml(game:Game,focus:CampFocus,notice=''):string {
   const kind=focus.recruit,name=unitPresentationName(p.age,kind),cost=unlockCost(kind,p),joined=p.unlocked[kind],specialty=troopSpecialty(kind),foodCost=ERAS[p.age].units[kind].cost;
   return `<div class="camp-focus">${heading(name,notice)}<img class="camp-recruit-portrait" src="${unitPortrait(p.age,kind)}" alt=""/><p><strong>${ERAS[p.age].units[kind].role} · ${specialty.name}</strong>. ${specialty.effect}</p><p>${joined?tr('Part of your company.','من سريّتك.'):tr('A visitor waiting to join your company.','زائر ينتظر أن ينضمّ إلى سريّتك.')} ${tr(`Deployment in battle costs ${foodCost} food.`,`إرساله في المعركة يكلّف ${n(foodCost)} من المؤونة.`)} ${tr('Inspecting a troop here never deploys it.','تفقّد الجنديّ هنا لا يرسله.')}</p>${joined?'':wallet(p)+shortfall(cost,p)}<div class="camp-focus-actions">${joined?'':`<button class="big-button green" data-command="camp-local-unlock" data-camp-action="unlock" ${p.coins<cost?'disabled':''}>${tr(`Unlock ${name}`,`افتح ${name}`)} · ${coins(cost)}</button>`}${back()}</div></div>`;
  }
- if(focus==='company')return `<div class="camp-focus">${heading(tr('Your company','سريّتك'),notice)}<p>${tr('Meet a troop to read their role or invite them to join.','تعرّف إلى جنديّ لتقرأ دوره أو تدعوه للانضمام.')}</p><div class="camp-company-figures">${([0,1,2] as UnitKind[]).map(kind=>`<button class="camp-recruit" data-camp-recruit="${kind}" aria-label="${tr(`Inspect ${unitPresentationName(p.age,kind)}, ${p.unlocked[kind]?'in your company':'waiting to join'}`,`تفقّد ${unitPresentationName(p.age,kind)}، ${p.unlocked[kind]?'من سريّتك':'ينتظر الانضمام'}`)}"><img src="${unitPortrait(p.age,kind)}" alt=""/><span>${unitPresentationName(p.age,kind)}</span><small>${p.unlocked[kind]?tr('Joined','انضمّ'):tr('Waiting to join','ينتظر الانضمام')}</small></button>`).join('')}</div>${skillsHtml(p)}<div class="camp-focus-actions"><button class="big-button green" data-command="camp-evolution">${tr('The Road','الطريق')}</button><button class="big-button secondary" data-command="camp-storybook">${tr('Storybook decisions','قرارات كتاب الحكايات')}</button>${back()}</div></div>`;
+ if(focus==='company')return `<div class="camp-focus">${heading(tr('Your company','سريّتك'),notice)}<p>${tr('Meet a troop to read their role or invite them to join.','تعرّف إلى جنديّ لتقرأ دوره أو تدعوه للانضمام.')}</p><div class="camp-company-figures">${([0,1,2] as UnitKind[]).map(kind=>`<button class="camp-recruit" data-camp-recruit="${kind}" aria-label="${tr(`Inspect ${unitPresentationName(p.age,kind)}, ${p.unlocked[kind]?'in your company':'waiting to join'}`,`تفقّد ${unitPresentationName(p.age,kind)}، ${p.unlocked[kind]?'من سريّتك':'ينتظر الانضمام'}`)}"><img src="${unitPortrait(p.age,kind)}" alt=""/><span>${unitPresentationName(p.age,kind)}</span><small>${p.unlocked[kind]?tr('Joined','انضمّ'):tr('Waiting to join','ينتظر الانضمام')}</small></button>`).join('')}</div>${skillsHtml(p)}<div class="camp-focus-actions"><button class="big-button green" data-command="camp-evolution">${campRoadLabel(p)}</button><button class="big-button secondary" data-command="camp-storybook">${tr('Storybook decisions','قرارات كتاب الحكايات')}</button>${back()}</div></div>`;
  return `<div class="camp-focus">${heading(tr('Company journal','دفتر السريّة'),notice)}<div class="camp-focus-art" aria-hidden="true">${journalIllustration()}</div><div class="camp-focus-actions"><button class="big-button green" data-command="camp-chapters">${tr('Choose battle','اختر معركة')}</button><button class="big-button secondary" data-command="camp-journal">${tr('Company journal','دفتر السريّة')}</button>${back()}</div></div>`;
 }
