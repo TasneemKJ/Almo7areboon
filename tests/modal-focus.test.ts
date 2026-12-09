@@ -65,10 +65,12 @@ test('focused Preferences, recovery and consequence dialogs do not add a fourth 
  const layer:any={hidden:true,innerHTML:'',querySelector(){return null;},querySelectorAll(){return [];}};
  const context:any={campOwner:null,modal:null,modalVersion:0,focusFrame:0,focusBefore:null,document:{activeElement:null},lifetime:{disposed:false},playable:()=>true,$:()=>layer,icon:()=>'',isolateModal(){},syncPause(){},modalFocusables:()=>[],chronicleActionFromData,window:{cancelAnimationFrame(){}},requestAnimationFrame(){return 1;}};
  runInApp(code,context);
- for(const [name,count] of [['camp-focus',3],['settings',3],['save-recovery',3],['reset',3],['import',2],['leave-battle',2],['field-pause',3]] as const){
+ for(const [name,count] of [['camp-focus',3],['save-recovery',3],['reset',3],['import',2],['leave-battle',2],['field-pause',3]] as const){
   context.showModal(name,'<h2 id="dialog-title">Test</h2>'+Array.from({length:count},(_,i)=>`<button data-command="test-${i}">Action</button>`).join(''));
   assert.equal((layer.innerHTML.match(/<button\b/g)||[]).length,count,name);assert.doesNotMatch(layer.innerHTML,/close-button/);
  }
+ // Settings is taller than a phone: its one Close is the sticky top one, not a bottom button (tests/settings-has-a-top-close-2026-12-09.test.ts)
+ context.showModal('settings','<h2 id="dialog-title">Test</h2>');assert.equal((layer.innerHTML.match(/close-button/g)||[]).length,1,'settings');
 });
 
 

@@ -561,10 +561,10 @@ test('explicit field Resume releases a manual pause without restarting the battl
 
 test('Preferences is eight native fields (Language first), five direct actions and the quiet More from Tas row, with no nested catalogue',()=>{
  const h=harness(),c=h.context;h.click('settings');
- assert.equal((c.dialogHtml.match(/<button\b/g)||[]).length,6,'off the app there is nothing to buy, so no store entries');
+ assert.equal((c.dialogHtml.match(/<button\b/g)||[]).length,5,'off the app (Close is the sticky top one, 2026-12-09) there is nothing to buy, so no store entries');
  assert.match(c.dialogHtml,/<button class="preferences-more-games" data-command="more-games">More from Tas<\/button>/);
  assert.equal((c.dialogHtml.match(/<input\b|<select\b/g)||[]).length,8);
- for(const label of ['Sound','Atmosphere','Effects','Battle speed','Motion','Troop shapes','Watch intro','Watch film','Save &amp; recovery','Start over','Done'])assert.match(c.dialogHtml,new RegExp(label));
+ for(const label of ['Sound','Atmosphere','Effects','Battle speed','Motion','Troop shapes','Watch intro','Watch film','Save &amp; recovery','Start over'])assert.match(c.dialogHtml,new RegExp(label));
  assert.doesNotMatch(c.dialogHtml,/<details|data-command="retreat"|data-command="export"|data-command="import"/);
 });
 test('More from Tas opens over Preferences, a row opens that game, and every way back lands on the row',()=>{

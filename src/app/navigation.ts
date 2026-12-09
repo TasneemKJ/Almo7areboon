@@ -158,7 +158,7 @@ export function createNavigation(deps: NavigationDeps) {
     if(!replacing)navState.focusBefore=dom.activeElement() as HTMLElement;
     navState.modal=id;navState.modalVersion++;const version=navState.modalVersion;
     const dismissButton=`<button class="close-button" data-command="close" aria-label="${tr('Close','إغلاق')}">${icon('close')}</button>`;
-    const dismissMarkup=['film','quests','camp-focus','field-pause','settings','save-recovery','more-games','reset','import','leave-battle','result','result-expedition','session'].includes(id)?'':id==='chronicle'?dismissButton:`<div class="dialog-dismiss">${dismissButton}</div>`;
+    const dismissMarkup=['film','quests','camp-focus','field-pause','save-recovery','more-games','reset','import','leave-battle','result','result-expedition','session'].includes(id)?'':id==='chronicle'?dismissButton:`<div class="dialog-dismiss">${dismissButton}</div>`;
     layer.hidden=false;layer.innerHTML=`<section class="dialog ${(id==='result'||id==='result-expedition')?'result-dialog':id==='session'?'session-dialog':id==='camp-focus'?'camp-dialog':id==='film'?'film-dialog':id==='settings'?'preferences-dialog':id==='more-games'?'more-games-dialog':id==='quests'?'quest-record-dialog':id==='prestige'?'prestige-dialog':id==='chronicle'?'chronicle-dialog':''}" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="dialog-title">${dismissMarkup}${html}</section>`;
     isolateModal(true);ports.syncPause();dom.cancelFrame(navState.focusFrame);
     navState.focusFrame=dom.requestFrame(()=>{
