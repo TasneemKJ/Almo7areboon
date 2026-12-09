@@ -42,7 +42,7 @@ test('gate pennant becomes ready only when the real command can be accepted',()=
  g.dispatch({type:'pause'});assert.equal(orderPresentationFrame(g.state,300,false),null,'a paused command is unavailable');
  g.dispatch({type:'pause'});assert.equal(g.dispatch({type:'order',order:'hold'}),true);
  const active=orderPresentationFrame(g.state,300,false)!;assert.equal(active.ready,false);assert.equal(active.order,'hold');
- assert.equal(g.state.orders!.charge,0);assert.equal(g.state.orders!.until,10);
+ assert.equal(g.state.orders!.charge,0);assert.equal(g.state.orders!.until,4);
  g.state.orders!.charge=100;assert.equal(orderPresentationFrame(g.state,300,false)!.ready,false,'charge earned during an order cannot offer an overlapping cast');
  g.dispatch({type:'retreat'});assert.equal(orderPresentationFrame(g.state,300,false),null);
  g.dispatch({type:'retry'});assert.equal(orderPresentationFrame(g.state,300,false),null);

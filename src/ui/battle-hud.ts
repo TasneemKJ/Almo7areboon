@@ -84,8 +84,8 @@ export function battleGuidance(profile: Profile, state: BattleState, preview?: W
   if (state.paused) return tr('Battle paused. Resume to deploy your army.', 'المعركة متوقّفة. تابع لترسل جيشك.');
   // A charger outranks the danger line: it names the cause and the fix (2026-12-09 critic: "a defeat I could not explain").
   if (chargerAhead(state)) return chargerHoldDue(state)
-    ? tr('He is at your line. Tap Hold now to stop him.','بلغ صفّك. انقر «اثبُت» الآن لتوقفه.')
-    : tr('One enemy runs past your guards for the gate. Hold stops him at your line.','عدوٌّ يتجاوز حرّاسك نحو البوّابة. «اثبُت» يوقفه عند صفّك.');
+    ? tr('He nears your line. Tap Hold now to stop him.','يقترب من صفّك. انقر «اثبُت» الآن لتوقفه.')
+    : tr('One enemy runs past your guards for the gate. Hold stops him at your line; on Advance the gate stands open.','عدوٌّ يتجاوز حرّاسك نحو البوّابة. «اثبُت» يوقفه عند صفّك، وفي «تقدّم» تبقى البوّابة مكشوفة.');
   if (state.playerHp / state.playerMaxHp <= 0.3) return `${GUIDE.danger()} ${tr('Deploy reinforcements or use a skill.','أرسل المدد أو استعمل مهارة.')}`;
   // Battle 1's charger (game/first-push.ts): the one moment the order matters, named while it runs.
   if (state.stats.deployed === 0 && state.food >= ERAS[profile.age].units[0].cost) return tr('Deploy a melee warrior. Save some food for the next wave.', 'أرسل محارباً للقتال القريب، واحفظ بعض المؤونة للموجة التالية.');

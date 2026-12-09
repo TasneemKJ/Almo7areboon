@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
-import { ORDER_EFFECTS, activeBattleOrder } from '../src/game/battle-orders.ts';
+import { ORDER_EFFECTS, activeBattleOrder, orderDuration } from '../src/game/battle-orders.ts';
 import { BANNER_COMMIT, BANNER_TRAVEL, bannerDragIntent, bannerDragOffset, bannerOrderFromDrag, bannerView } from '../src/ui/banner-gesture.ts';
 
 // 2026-11-14: Advance/Hold are carried out with the company banner in the field. Drag forward (toward the enemy gate,
@@ -36,14 +36,14 @@ test('while dragging, the plate names the order it would give, or that momentum 
   assert.equal(bannerDragIntent(10, 0, true), null);
 });
 
-for (const [dx, order] of [[64, 'advance'], [-64, 'hold']] as const) test(`a ${order} drag gives exactly the existing ${order} order: 60 momentum, 10 seconds`, () => {
+for (const [dx, order] of [[64, 'advance'], [-64, 'hold']] as const) test(`a ${order} drag gives exactly the existing ${order} order: 60 momentum, its own duration (Advance 10 s, Hold a 4 s brace)`, () => {
   const g = fresh(); g.state.orders!.charge = 60;
   const mapped = bannerOrderFromDrag(dx, 0);
   assert.equal(mapped, order);
   assert.equal(g.dispatch({type: 'order', order: mapped!}), true);
   assert.equal(activeBattleOrder(g.state, g.state.time), order);
   assert.equal(g.state.orders!.charge, 0);
-  assert.equal(g.state.orders!.until, g.state.time + 10);
+  assert.equal(g.state.orders!.until, g.state.time + orderDuration(order));
   assert.equal(g.state.stats.ordersCast, 1);
 });
 
@@ -71,7 +71,7 @@ test('momentum is the banner cloth: quarters toward 60, full and ready at 60, th
   g.state.orders!.charge = 100;
   assert.deepEqual(bannerView(g.state), {ready: true, order: null, cloth: 1, steps: 4});
   g.dispatch({type: 'order', order: 'hold'});
-  for (let i = 0; i < 20; i++) g.step(.25);
+  for (let i = 0; i < 8; i++) g.step(.25);   // 2 s into the 4 s Hold brace
   const view = bannerView(g.state);
   assert.equal(view.order, 'hold'); assert.equal(view.ready, false);
   assert.ok(Math.abs(view.cloth - .5) < 1e-9); assert.equal(view.steps, 2);

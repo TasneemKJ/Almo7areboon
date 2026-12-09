@@ -19,6 +19,12 @@ export function chargerBattle(p: { readonly enemyAge: number; readonly timeline:
  */
 export const CHARGES: readonly (readonly number[])[] = [[], [22], [44], [18, 41], [16, 36, 52], [19, 38, 58]];
 export const LATE_SHARE = 0.2;
+/** A charger that strikes while the line is on Advance hits an unguarded gate (kit/PRESSURE.md 2026-12-09): blind Advance costs gate. */
+export const OPEN_GATE = { mult: 2 };
+/** The cue window: Hold is due once the charger is within `gap` px ahead of the front guard. */
+export const CUE = { gap: 280 };
+export const setCue = (o: Partial<typeof CUE>) => Object.assign(CUE, o);
+export const setOpenGate = (o: Partial<typeof OPEN_GATE>) => Object.assign(OPEN_GATE, o);
 export function chargeTimes(p: { readonly enemyAge: number; readonly timeline: number }): readonly number[] {
   if (chargerBattle(p)) return [CHARGER.at];
   return CHARGES[Math.min(CHARGES.length - 1, Math.max(0, Math.floor(p.enemyAge)))] ?? [];
@@ -43,7 +49,8 @@ export function actCharger(state: BattleState, unit: Unit, dt: number, host: Cha
   if (holding && met) { unit.hp = 0; host.emit({ type: 'charger', outcome: 'stopped', x: unit.x, lane: unit.lane }); return; }
   unit.x = Math.max(90, unit.x - CHARGER.speed * dt);
   if (unit.x <= 118) {
-    const amount = Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * (state.chargersSent && state.lateCharges ? LATE_SHARE : CHARGER.share))));   // never the blow that ends the battle
+    const open = activeBattleOrder(state, state.time) === 'advance' ? OPEN_GATE.mult : 1;   // the line ran out on Advance: the gate stands unguarded
+    const amount = Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * (state.chargersSent && state.lateCharges ? LATE_SHARE : CHARGER.share) * open)));   // never the blow that ends the battle
     state.playerHp -= amount; state.stats.gateDamageTaken += amount; state.stats.damageTaken += amount; state.stats.chargerStrikes = (state.stats.chargerStrikes ?? 0) + 1;
     unit.hp = 0; host.emit({ type: 'charger', outcome: 'struck', x: unit.x, lane: unit.lane, amount });
   }
@@ -52,9 +59,10 @@ export function actCharger(state: BattleState, unit: Unit, dt: number, host: Cha
 export function chargerHoldDue(state: Readonly<BattleState>): boolean {
   const charger = state.units.find(u => u.charger && u.hp > 0);
   if (!charger || !canIssueOrder(state, 'hold')) return false;
+  if (state.time < (state.freezeUntil ?? 0)) return false;   // frozen, he waits: a 4 s Hold cast now would burn out before he moves
   const front = Math.max(0, ...state.units.filter(u => u.side === 'player' && u.hp > 0).map(u => u.x));
   const gap = charger.x - front;   // past the front (gap below -26, actCharger's reach) Hold no longer meets him
-  return front > 0 && gap >= -26 && gap < 220;   // about 3 s at his speed: time to read the line and tap
+  return front > 0 && gap >= -26 && gap < CUE.gap;   // time to read the line and tap (kit/PRESSURE.md: 2 s or more)
 }
 /** The charger is on the field and not yet past the front guard: the window the battle hint speaks in. */
 export function chargerAhead(state: Readonly<BattleState>): boolean {

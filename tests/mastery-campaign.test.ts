@@ -105,7 +105,7 @@ test('fresh mixed timeline remains viable with common-only paid draws and honest
  assert.ok(trace.evolutionPurchases.length>=4);assert.ok(trace.evolutionPurchases.every(p=>Number(p.wins)<=1&&Number(p.losses)<=2));
  const evolves=trace.transitions.filter(t=>t.kind==='evolve');assert.ok(evolves.every(t=>t.enemyBefore===t.enemyAfter&&t.frontierBefore===t.frontierAfter));
  const first=trace.attempts[0];// 2026-12-08: Hold stands the line, so a first run that holds at the charger earns Clear and Gate Unbroken (mask 3), not the 40 s seal (scripts/qa-gate/level1-sim.ts).
- assert.equal((first.settlement as {eligibleMask:number}).eligibleMask,3);assert.equal(first.earned,490);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
+ assert.equal((first.settlement as {eligibleMask:number}).eligibleMask,3);assert.equal(first.earned,460);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
  // Optional calendar reward is claimed explicitly once; no future-day farming.
  const daily=simulateMastery('mixed',true);assert.equal(daily.completed,true);assert.equal(daily.dailyGems,30);assert.equal(daily.actions.filter(a=>a.action.type==='daily').length,1);
 });

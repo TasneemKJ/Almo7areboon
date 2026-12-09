@@ -26,7 +26,7 @@ export function isFirstBattle(p:Readonly<Profile>,s:Readonly<BattleState>):boole
 export function quietGuidance(game:Game,idleSeconds:number):string {
  const s=game.state,threshold=s.stats.deployed>0?8:IDLE_LINE_SECONDS;
  // The one other line: the charger (game/first-push.ts) at the line while Hold can stop him.
- if(s.phase==='running'&&!s.paused&&chargerHoldDue(s))return tr('He is at your line. Tap Hold now to stop him.','بلغ صفّك. انقر «اثبُت» الآن لتوقفه.');
+ if(s.phase==='running'&&!s.paused&&chargerHoldDue(s))return tr('He nears your line. Tap Hold now to stop him.','يقترب من صفّك. انقر «اثبُت» الآن لتوقفه.');
  if(s.phase!=='running'||s.paused||!(idleSeconds>=threshold)||!game.deploymentStatus(0).allowed)return '';
  return tr('Tap a troop card below to send a soldier.','اختر بطاقة مقاتل في الأسفل لترسل جندياً.');
 }

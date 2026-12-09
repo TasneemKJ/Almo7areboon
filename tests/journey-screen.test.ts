@@ -27,7 +27,7 @@ test('Journey preserves the result receipt and manual paused state',()=>{
 });
 test('banner distinguishes readiness, charge, paused and active countdown',()=>{
  const g=new Game();assert.equal(orderStatus(g.state).canCast,false);g.dispatch({type:'start'});g.state.orders!.charge=60;assert.equal(orderStatus(g.state).canCast,true);
- g.dispatch({type:'order',order:'hold'});assert.match(orderStatus(g.state).label,/Hold.*10s/);assert.equal(orderStatus(g.state).canCast,false);
+ g.dispatch({type:'order',order:'hold'});assert.match(orderStatus(g.state).label,/Hold.*4s/);assert.equal(orderStatus(g.state).canCast,false);
  g.dispatch({type:'pause'});assert.match(orderStatus(g.state).label,/Paused/);
 });
 test('completed chapter recommends affordable troop preparation with a reachable destination',()=>{

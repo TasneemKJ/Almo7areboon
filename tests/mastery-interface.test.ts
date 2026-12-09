@@ -37,7 +37,7 @@ test('settled receipt shows actual credits inside total earnings and never adver
  const html=resultsHtml(g.profile,g.state);
  assert.match(html,new RegExp(`Normal combat: ${Math.floor(g.state.earned-receipt.masteryCoins).toLocaleString('en-US')} coins`));
  assert.match(html,new RegExp(`Mastery credited: ${receipt.masteryCoins.toLocaleString('en-US')} coins · ${receipt.masteryGems} gems`));
- assert.match(html,/New seals: Clear, Gate Unbroken\./);assert.doesNotMatch(html,/New seals:[^<]*Embers/); // battle 1: Hold saves the gate, the time seal waits for a racing replayassert.match(html,/Already added/);assert.match(html,/>Replay /);
+ assert.match(html,/New seals: Clear, Gate Unbroken, Before the Embers Fade\./); // 2026-12-09: Hold is a 4 s brace, so a Hold timed at the charger saves the gate and still makes the timeassert.match(html,/Already added/);assert.match(html,/>Replay /);
  assert.equal(resultsHtml(new Game(g.profile).profile,new Game(g.profile).state),html);
 });
 test('results label missing-seal rematches and preserve legacy Continue-first without invented counters',()=>{
@@ -101,7 +101,7 @@ test('real capped victory labels only credited mastery and keeps paid seals with
  const g=victory(0,true);const receipt=g.profile.pendingVictory!;assert.equal(receipt.settlement,'mastery-v1');if(receipt.settlement!=='mastery-v1')return;
  assert.equal(receipt.masteryCoins,0);assert.equal(receipt.masteryGems,2);assert.equal(g.state.earned,3);
  const before=JSON.stringify(g.profile),html=resultsHtml(g.profile,g.state);
- assert.match(html,/Normal combat: 3 coins/);assert.match(html,/Mastery credited: 0 coins · 2 gems/);assert.match(html,/100 coins · 15 gems remaining/); // the time seal is still open after a Hold run
+ assert.match(html,/Normal combat: 3 coins/);assert.match(html,/Mastery credited: 0 coins · 2 gems/);assert.match(html,/0 coins · 0 gems remaining/); // a timed Hold earns all three seals (2026-12-09 brace)
  assert.equal(JSON.stringify(g.profile),before);assert.doesNotMatch(html,/data-command="claim"/);
 });
 test('all third-objective presentation measures use sanitized actual counters and their comparison',async()=>{

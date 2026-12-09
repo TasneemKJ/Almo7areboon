@@ -1,4 +1,4 @@
-import {activeBattleOrder,canIssueOrder,ORDER_COST,ORDER_DURATION,type BattleOrder} from '../game/battle-orders.ts';
+import {activeBattleOrder,canIssueOrder,ORDER_COST,orderDuration,type BattleOrder} from '../game/battle-orders.ts';
 import type {BattleState} from '../game/types.ts';
 
 /**
@@ -43,7 +43,7 @@ export interface BannerView {
 export function bannerView(state:Readonly<BattleState>):BannerView {
  const order=activeBattleOrder(state,state.time);
  const charge=state.orders?.charge??0;
- const raw=order?((state.orders?.until??0)-state.time)/ORDER_DURATION:charge/ORDER_COST;
+ const raw=order?((state.orders?.until??0)-state.time)/orderDuration(order):charge/ORDER_COST;
  const cloth=Math.max(0,Math.min(1,Number.isFinite(raw)?raw:0));
  return {ready:canIssueOrder(state,'advance'),order,cloth,steps:Math.min(4,Math.floor(cloth*4+1e-9)) as BannerView['steps']};
 }

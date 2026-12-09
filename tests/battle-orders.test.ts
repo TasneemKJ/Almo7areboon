@@ -19,9 +19,10 @@ test('unavailable paused invalid and repeated orders reject without mutation',()
  assert(g.dispatch({type:'order',order:'advance'}));assert.equal(g.state.orders!.charge,0);reject('hold');reject('advance');
  assert.equal(g.state.stats.ordersCast,1);assert.equal(g.drainEvents().filter(e=>e.type==='order').length,1);
 });
-test('order strength lasts ten simulation seconds and pause freezes expiry',()=>{
+test('order strength lasts its simulation seconds (Hold a 4 s brace) and pause freezes expiry',()=>{
  const g=armed('hold');assert.equal(activeBattleOrder(g.state,g.state.time),'hold');g.dispatch({type:'pause'});for(let i=0;i<100;i++)g.step(.25);assert.equal(g.state.time,0);assert.equal(activeBattleOrder(g.state,g.state.time),'hold');g.dispatch({type:'pause'});
- for(let i=0;i<39;i++)g.step(.25);assert.equal(activeBattleOrder(g.state,g.state.time),'hold');g.step(.25);assert.equal(activeBattleOrder(g.state,g.state.time),null);
+ for(let i=0;i<15;i++)g.step(.25);assert.equal(activeBattleOrder(g.state,g.state.time),'hold');g.step(.25);assert.equal(activeBattleOrder(g.state,g.state.time),null);
+ const a=armed('advance');for(let i=0;i<39;i++)a.step(.25);assert.equal(activeBattleOrder(a.state,a.state.time),'advance');a.step(.25);assert.equal(activeBattleOrder(a.state,a.state.time),null);
 });
 test('retry and old-save loading clear transient order strength',()=>{
  const g=armed('advance');g.dispatch({type:'retreat'});assert(g.dispatch({type:'retry'}));assert.deepEqual(g.state.orders,createBattleOrders());assert.equal(g.state.stats.ordersCast,0);

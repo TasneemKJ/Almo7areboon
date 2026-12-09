@@ -1,4 +1,4 @@
-import { activeBattleOrder, canIssueOrder, ORDER_DURATION } from '../game/battle-orders.ts';
+import { activeBattleOrder, canIssueOrder, orderDuration } from '../game/battle-orders.ts';
 import type { BattleState } from '../game/types.ts';
 const VILLAGE_ORDER_ANSWER_DURATION=2.4;
 /** Bounded view geometry; simulation owns charge, strength and time. */
@@ -6,7 +6,7 @@ export function orderPresentationFrame(state: Readonly<BattleState>, groundY: nu
  const order=activeBattleOrder(state,state.time);
  const ready=canIssueOrder(state,'hold')&&canIssueOrder(state,'advance');
  if(!order&&!ready)return null;
- const start=(state.orders?.until??NaN)-ORDER_DURATION,elapsed=state.time-start;
+ const start=(state.orders?.until??NaN)-orderDuration(state.orders?.active),elapsed=state.time-start;
  const answer=order&&Number.isFinite(elapsed)&&elapsed>=0&&elapsed<VILLAGE_ORDER_ANSWER_DURATION?{kind:order,progress:reduced?1:Math.max(0,Math.min(1,elapsed/VILLAGE_ORDER_ANSWER_DURATION))}:null;
  const pulse=reduced?1:.85+Math.sin(state.time*4)*.15;
  const marks=order?state.units.filter(u=>u.side==='player'&&u.hp>0).slice(0,24).map(u=>({id:u.id,x:Math.max(0,Math.min(450,u.x*.45)),y:groundY+u.lane*laneGap,radius:u.kind===2?15:10})):[];
