@@ -22,7 +22,7 @@ test('actual controller speaks a food decision once while its visible seconds co
  assert.match(h.node('field-cue').textContent,/wait 1s/);
  assert.equal(changes.length,1);assert.match(changes[0],/Supplies.*Food Drop.*10.*once per battle/);
  h.game.state.playerHp=h.game.state.playerMaxHp*.2;h.update();h.update();
- assert.equal(changes.length,2);assert.match(changes[1],/^Your base is in danger/);
+ assert.equal(changes.length,2);assert.match(changes[1],/^Your gate is in danger/);
  h.game.state.phase='won';h.update();assert.equal(changes.at(-1),'');
 });
 test('actual controller preserves the authored hold objective but does not announce each passing second',()=>{

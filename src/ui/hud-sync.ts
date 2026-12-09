@@ -40,7 +40,7 @@ function syncEconomy({root,$,game,money,coin,manualPaused}:HudView):void {
   textIfChanged($('base-level'),`${tr('','الصمود ')}${compactNumber(s.playerMaxHp)}${tr(' health','')}${base.nextValue===null?max:`${arrow}${compactNumber(base.nextValue)}`}`);
   htmlIfChanged($('food-upgrade'),food.cost===null?tr('MAX','الأقصى'):coin(food.cost));htmlIfChanged($('base-upgrade'),base.cost===null?tr('MAX','الأقصى'):coin(base.cost));
   $('food-upgrade').setAttribute('aria-label',food.cost===null?tr('Food production fully upgraded','إنتاج المؤونة مطوَّر بالكامل'):tr(`Upgrade food production for ${food.cost} coins`,`طوّر إنتاج المؤونة مقابل ${food.cost} من النقود`));
-  $('base-upgrade').setAttribute('aria-label',base.cost===null?tr('Base health fully upgraded','صمود الحصن مطوَّر بالكامل'):tr(`Upgrade base health for ${base.cost} coins`,`طوّر صمود الحصن مقابل ${base.cost} من النقود`));
+  $('base-upgrade').setAttribute('aria-label',base.cost===null?tr('Gate strength fully upgraded','صمود البوّابة مطوَّر بالكامل'):tr(`Upgrade gate strength for ${base.cost} coins`,`طوّر صمود البوّابة مقابل ${base.cost} من النقود`));
   $('food-upgrade').toggleAttribute('disabled',!food.allowed);$('base-upgrade').toggleAttribute('disabled',!base.allowed);
   $('ready').hidden=s.phase!=='ready';$('pause-banner').hidden=!(manualPaused&&s.phase==='running');
   textIfChanged($('pause'),manualPaused?'▶':'Ⅱ');$('pause').setAttribute('aria-label',manualPaused?tr('Resume battle','تابع المعركة'):tr('Pause battle','أوقف المعركة مؤقّتاً'));
@@ -57,8 +57,8 @@ function syncBattleStatus({$,game,manualPaused}:HudView):void {
   textIfChanged($('deploy-hint'),battleGuidance(p,s,wave.preview,game.deploymentStatus(0)));
   const health=baseHealthDisplay(s.playerHp,s.playerMaxHp);
   $('world').classList.toggle('base-danger',s.phase==='running'&&health.danger);
-  textIfChanged($('base-status'),tr(`Your base: ${health.label}. Enemy base: ${baseHealthDisplay(s.enemyHp,s.enemyMaxHp).label}.`,`حصنك: ${health.label}. حصن العدوّ: ${baseHealthDisplay(s.enemyHp,s.enemyMaxHp).label}.`));
-  textIfChanged($('game-status'),s.phase==='running'?(s.paused?tr('Battle paused.','المعركة متوقّفة.'):health.danger?tr('Your base is in danger.','حصنك في خطر.'):tr('Battle running.','المعركة جارية.')):s.phase==='ready'?tr('Ready. Start a battle.','جاهز. ابدأ معركة.'):s.phase==='won'?tr('Victory.','نصر.'):tr('Defeat. Your coins are safe.','هزيمة. نقودك في أمان.'));
+  textIfChanged($('base-status'),tr(`Your gate: ${health.label}. Enemy gate: ${baseHealthDisplay(s.enemyHp,s.enemyMaxHp).label}.`,`بوّابتك: ${health.label}. بوّابة العدوّ: ${baseHealthDisplay(s.enemyHp,s.enemyMaxHp).label}.`));
+  textIfChanged($('game-status'),s.phase==='running'?(s.paused?tr('Battle paused.','المعركة متوقّفة.'):health.danger?tr('Your gate is in danger.','بوّابتك في خطر.'):tr('Battle running.','المعركة جارية.')):s.phase==='ready'?tr('Ready. Start a battle.','جاهز. ابدأ معركة.'):s.phase==='won'?tr('Victory.','نصر.'):tr('Defeat. Your coins are safe.','هزيمة. نقودك في أمان.'));
 }
 function syncTroopButtons({root,game}:HudView):void {
  const p=game.profile,s=game.state;

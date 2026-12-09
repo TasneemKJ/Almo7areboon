@@ -46,7 +46,7 @@ test('P23: battle selection exposes only unlocked ready-state battles',()=>{
  assert.match(main(),/battleSelectionHtml\((?:ports\.)?sessionState\.game\.profile,\s*(?:ports\.)?sessionState\.game\.state\)/);
 });
 test('P24: evolution has an explicit reset warning and confirmation action',()=>{
- const g=new Game();const html=evolutionDialogHtml(g.profile,g.state)!;assert.match(html,/Food and base upgrades/);assert.match(html,/cards and gems/);assert.match(html,/confirm-evolve/);
+ const g=new Game();const html=evolutionDialogHtml(g.profile,g.state)!;assert.match(html,/Food and gate upgrades/);assert.match(html,/cards and gems/);assert.match(html,/confirm-evolve/);
  g.dispatch({type:'start'});assert.equal(evolutionDialogHtml(g.profile,g.state),null);
  assert.match(main(),/'confirm-evolve':/);assert.match(main(),/evolutionDialogHtml\((?:ports\.)?sessionState\.game\.profile,\s*(?:ports\.)?sessionState\.game\.state\)/);
 });
@@ -155,7 +155,7 @@ test('incoming formations display counts and expand roles without premature clea
  assert.equal(waveAccessibleLabel(status),'Volley wave 3 of 5. 1 melee, 2 ranged. Arrives in 8 seconds.');
  assert.equal(waveLabel({...status,preview:null,nextIn:null,pendingEnemies:1}),'FINAL WAVE · 1 INCOMING');
  assert.equal(waveLabel({...status,preview:null,nextIn:null,pendingEnemies:0,enemiesRemaining:2}),'2 ENEMIES REMAIN');
- assert.equal(waveLabel({...status,preview:null,nextIn:null,pendingEnemies:0,cleared:true}),'WAVES CLEARED · ATTACK THE BASE');
+ assert.equal(waveLabel({...status,preview:null,nextIn:null,pendingEnemies:0,cleared:true}),'WAVES CLEARED · ATTACK THE GATE');
  assert.equal(waveLabel({...status,preview:{...status.preview,counts:[0,0,1]}}),'VOLLEY 3/5 · 1H · 8s');
  assert.equal(waveAccessibleLabel({...status,preview:{...status.preview,counts:[0,0,1]}}),'Volley wave 3 of 5. 1 heavy. Arrives in 8 seconds.');
  assert.equal(waveAccessibleLabel({...status,preview:null,pendingEnemies:1}),'Final wave. 1 enemy incoming.');

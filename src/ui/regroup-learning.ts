@@ -30,7 +30,7 @@ export function regroupLearningHtml(profile:Readonly<Profile>,state:Readonly<Bat
  else if(counsel?.station==='storehouse')
   funded=tr(`Food production can be upgraded for ${number(foodUpgradeCost(profile))} coins. Faster food lets you deploy more often.`,`تستطيع تطوير إنتاج المؤونة مقابل ${num(foodUpgradeCost(profile))} من النقود. مؤونة أسرع تعني جنداً أكثر في الميدان.`);
  else if(counsel?.station==='gate')
-  funded=tr(`Base health can be upgraded for ${number(baseUpgradeCost(profile))} coins. A stronger gate gives your army more time.`,`تستطيع تطوير صمود الحصن مقابل ${num(baseUpgradeCost(profile))} من النقود. البوّابة الأقوى تمنح جيشك وقتاً أطول.`);
+  funded=tr(`Gate strength can be upgraded for ${number(baseUpgradeCost(profile))} coins. A stronger gate gives your army more time.`,`تستطيع تطوير صمود البوّابة مقابل ${num(baseUpgradeCost(profile))} من النقود. البوّابة الأقوى تمنح جيشك وقتاً أطول.`);
  else if(profile.gems>=cardPackCost(1)&&availableSummonOdds(profile.summonCount,profile.cards).some(weight=>weight>0))
   funded=tr(`You have enough for a single summon costing ${number(cardPackCost(1))} gems; review its odds and your collection in Cards before spending.`,`معك ما يكفي لاستدعاء واحد كلفته ${num(cardPackCost(1))} من الجواهر؛ راجع فرصه ومجموعتك في «البطاقات» قبل أن تنفق.`);
  const replay=earlierChapter(profile)!==null

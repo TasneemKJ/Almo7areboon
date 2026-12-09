@@ -20,7 +20,7 @@ const COLORS: Record<CardRarity, string> = { common: '#82b975', rare: '#76a8de',
 function card(idSource: string, rarity: CardRarity, stat: CardDef['stat'], icon: string, secondary?: CardDef['secondary'], arabic = idSource, shown = idSource): CardDef {
   const name = shown;
   const english = `Multiplies unit ${stat}${secondary ? ` and ${secondary === 'base' ? 'base health' : secondary === 'food' ? 'food production' : 'coins earned'}` : ''}.`;
-  const arabicDescription = `تُضاعِف ${stat === 'health' ? 'صحّة' : 'ضرر'} جنودك${secondary ? ` و${secondary === 'base' ? 'صمود الحصن' : secondary === 'food' ? 'إنتاج المؤونة' : 'النقود المكتسبة'}` : ''}.`;
+  const arabicDescription = `تُضاعِف ${stat === 'health' ? 'صحّة' : 'ضرر'} جنودك${secondary ? ` و${secondary === 'base' ? 'صمود البوّابة' : secondary === 'food' ? 'إنتاج المؤونة' : 'النقود المكتسبة'}` : ''}.`;
   // Getters: the shown name and description follow the current language; the id stays derived from the English name.
   return { id: idSource.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), get name() { return tr(name, arabic); }, get description() { return tr(english, arabicDescription); }, icon, color: COLORS[rarity], stat, rarity, ...(secondary ? { secondary } : {}) };
 }

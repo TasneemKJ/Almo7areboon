@@ -22,7 +22,7 @@ test('experienced, paused and endangered battles retain their existing hint prio
  game.profile.wins=0;assert.equal(game.dispatch({type:'pause'}),true);
  assert.match(battleGuidance(game.profile,game.state,game.waveStatus().preview),/^Battle paused/);
  assert.equal(game.dispatch({type:'pause'}),true);game.state.playerHp=game.state.playerMaxHp*.3;
- assert.match(battleGuidance(game.profile,game.state,game.waveStatus().preview),/^Your base is in danger/);
+ assert.match(battleGuidance(game.profile,game.state,game.waveStatus().preview),/^Your gate is in danger/);
 });
 test('capacity badges and real skill gains agree without rounding away partial storage',()=>{
  for(const [food,badge,gain,accepted] of [[89,'+10',10,true],[89.01,'CAP',9.99,true],[98.5,'CAP',.5,true],[99,'FULL',0,false]] as const){

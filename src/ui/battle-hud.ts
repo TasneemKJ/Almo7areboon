@@ -44,7 +44,7 @@ export function captainSkill(captain: { skill: string; description: string }): {
  * both to write the line and to recognise it, so the Arabic can never drift from its probe.
  */
 export const GUIDE = {
-  danger: () => tr('Your base is in danger.', 'حصنك في خطر.'),
+  danger: () => tr('Your gate is in danger.', 'بوّابتك في خطر.'),
   piling: () => tr('Food is piling up', 'المؤونة تتكدّس'),
   foodDrop: () => tr('Food Drop adds', 'إمداد المؤونة يضيف'),
   tapFreeze: () => tr('Tap Freeze', 'انقر على «التجميد»'),
@@ -134,7 +134,7 @@ export function baseHealthDisplay(hp: number, maximum: number): { ratio: number;
 
 
 /** Compact visible chip; delayed final members always precede clearance. */
-const objectiveOrder=(objective?:MissionObjective)=>({escort:tr('Escort the cart','رافق العربة'),hold:tr('Protect the courtyard','احمِ الساحة'),rescue:tr('Bring the scout home','أعِد الكشّاف إلى بيته'),light:tr('Hold the lantern, then break the gate','احرس القنديل، ثم حطّم البوّابة'),boss:tr('Defeat the keeper, then break the gate','اهزم حارس الجرس، ثم حطّم البوّابة'),siege:tr('Attack the base','هاجم الحصن')}[objective??'siege']);
+const objectiveOrder=(objective?:MissionObjective)=>({escort:tr('Escort the cart','رافق العربة'),hold:tr('Protect the courtyard','احمِ الساحة'),rescue:tr('Bring the scout home','أعِد الكشّاف إلى بيته'),light:tr('Hold the lantern, then break the gate','احرس القنديل، ثم حطّم البوّابة'),boss:tr('Defeat the keeper, then break the gate','اهزم حارس الجرس، ثم حطّم البوّابة'),siege:tr('Attack the gate','هاجم البوّابة')}[objective??'siege']);
 
 export function waveLabel(status: WaveStatus,objective?:MissionObjective): string {
   const p=status.preview;

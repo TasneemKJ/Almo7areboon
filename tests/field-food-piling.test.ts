@@ -44,7 +44,7 @@ test('actual physical field retains canonical danger before piling food and firs
  for(const deployed of [0,1]){
   const h=harness();h.g.state.stats.deployed=deployed;h.g.state.playerHp=h.g.state.playerMaxHp*.3;
   const before=JSON.stringify([h.g.profile,h.g.state]);h.update();
-  assert.equal(h.cue.textContent,'Your base is in danger. Deploy reinforcements or use a skill.');
+  assert.equal(h.cue.textContent,'Your gate is in danger. Deploy reinforcements or use a skill.');
   assert.equal(JSON.stringify([h.g.profile,h.g.state]),before);
  }
 });
@@ -73,7 +73,7 @@ test('actual field states the authored Chronicle objective while preserving urge
  h.g.profile.chronicle={...createChronicle(),enabled:true,route:'watch'};h.g.state.chronicle=createChronicleBattle(h.g.profile);
  const before=JSON.stringify([h.g.profile,h.g.state]);h.update();
  assert.equal(h.cue.textContent,'Keep the courtyard safe · 45 seconds left');assert.equal(JSON.stringify([h.g.profile,h.g.state]),before);
- h.g.state.playerHp=h.g.state.playerMaxHp*.2;h.update();assert.match(h.cue.textContent,/^Your base is in danger/);
+ h.g.state.playerHp=h.g.state.playerMaxHp*.2;h.update();assert.match(h.cue.textContent,/^Your gate is in danger/);
 });
 
 test('Chronicle routes retain the food and first-skill lessons before their objective',()=>{

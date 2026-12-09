@@ -36,6 +36,6 @@ function arabicWaveInspectionHtml(status: Readonly<WaveStatus>, objective?: Miss
   const next = wave ? `<p>الموجة ${n(wave.number)} من ${n(wave.total)}: ${wave.counts.flatMap((count, kind) => count ? [`${roles[kind]}: ${n(count)}`] : []).join('، ')}.</p><p>يصل أوّل أفراد هذه الموجة بعد ${secondsLong(Math.ceil(wave.nextIn), n)} من وقت المعركة. قد يصل الباقون متتابعين.</p>${pending}<p>${counter}</p><p>${current}</p>`
     : status.pendingEnemies > 0 ? `<p>ما زال ${enemies(status.pendingEnemies)} من الموجة الأخيرة في الطريق. ${current}</p>`
     : status.enemiesRemaining > 0 ? `<p>وصلت الموجات كلّها. ${current} احمِ خطّك الأماميّ حتى تهزمهم.</p>`
-    : objective && objective !== 'siege' ? `<p>لم يبقَ أعداء أحياء. ${waveAccessibleLabel(status, objective)}</p>` : '<p>لم يبقَ أعداء أحياء. يستطيع جيشك مهاجمة حصن العدوّ.</p>';
+    : objective && objective !== 'siege' ? `<p>لم يبقَ أعداء أحياء. ${waveAccessibleLabel(status, objective)}</p>` : '<p>لم يبقَ أعداء أحياء. يستطيع جيشك مهاجمة بوّابة العدوّ.</p>';
   return `<span class="eyebrow">ملاحظات الميدان</span><h2 id="dialog-title">${title}</h2>${next}<p>قراءة هذه الملاحظات توقف وقت المعركة. أغلقها لتعود، وأيّ إيقاف يدويّ يبقى كما هو.</p><button class="big-button secondary" data-command="close">عُد إلى المعركة</button>`;
 }
