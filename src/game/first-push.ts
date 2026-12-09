@@ -17,7 +17,7 @@ export function chargerBattle(p: { readonly enemyAge: number; readonly timeline:
  * line, so a fight was a clean win or a collapse. Chargers return in every later chapter, timed against the waves, so
  * Advance costs gate and Hold costs time. CHARGES[chapter] = seconds into the battle; LATE_SHARE = gate share per strike.
  */
-export const CHARGES: readonly (readonly number[])[] = [[], [22], [], [18, 41], [16, 36, 52], [19, 38, 58]];
+export const CHARGES: readonly (readonly number[])[] = [[], [22], [44], [18, 41], [16, 36, 52], [19, 38, 58]];
 export const LATE_SHARE = 0.2;
 export function chargeTimes(p: { readonly enemyAge: number; readonly timeline: number }): readonly number[] {
   if (chargerBattle(p)) return [CHARGER.at];

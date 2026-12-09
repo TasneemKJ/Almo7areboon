@@ -39,7 +39,7 @@ test('chapter 1 replays have no charger; later chapters charge on the CHARGES ta
   assert.deepEqual(chargeTimes({ enemyAge: 0, timeline: 1 }), [CHARGER.at]);
   assert.deepEqual(chargeTimes({ enemyAge: 0, timeline: 2 }), []);
   for (let age = 1; age < 6; age++) assert.deepEqual(chargeTimes({ enemyAge: age, timeline: 1 }), CHARGES[age]);
-  assert.ok(CHARGES[1].length >= 1 && CHARGES[3].length >= 2, 'battle 2 meets a charger; later chapters meet more than one');
+  assert.ok(CHARGES[1].length >= 1 && CHARGES[2].length >= 1 && CHARGES[3].length >= 2, 'battle 2 meets a charger; later chapters meet more than one');
   assert.equal(battle(false, 1).seen, true);
 });
 
