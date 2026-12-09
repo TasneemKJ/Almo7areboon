@@ -13,7 +13,7 @@ import {n,tr} from './i18n.ts';
 import type {CampFocus,CampStation} from './camp-owner.ts';
 import {nextGoalLabel} from './next-goal.ts';
 import {campSmithyHtml} from './smithy-screen.ts';
-import {FREE_AGES} from './app-bridge.ts';
+import {FREE_AGES,evolutionNeedsFullJourney} from './app-bridge.ts';
 const number=(n:number)=>Math.floor(n).toLocaleString('en-US');
 const escape=(text:string)=>text.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
 const heading=(title:string,notice:string)=>`<h2 id="dialog-title">${title}</h2><p id="camp-focus-save-status" class="camp-saving-note" role="status" aria-live="polite" ${notice?'':'hidden'}>${escape(notice)}</p>`;
@@ -28,6 +28,14 @@ function companyArt(p:Readonly<Profile>):string {
 /** Pure reading only. No transient Camp presentation is part of a saved profile. */
 /** The next journal goal as read-only heading text: Camp keeps Battle/Home as its only root controls. */
 export function campGoalText(p:Readonly<Profile>,day:number):string {
+ // The one scarce choice comes first once a battle is won: moving camp, its price and the purse (economy measured
+ // 2026-12-09: coins pile up because the move was two taps deep and never named). Never a chapter behind the purchase.
+ if(p.furthestBattle>=1&&p.age<ERAS.length-1&&p.age<=p.enemyAge&&!p.chronicle?.expedition&&!evolutionNeedsFullJourney(p.age)){
+  const cost=ERAS[p.age].evolveCost,title=chapterPresentation(p.age+1).title,price=number(cost),purse=number(p.coins);
+  return p.coins>=cost
+   ?tr(`Next goal: move camp to ${title} for ${price} coins, in hand · see your Company`,`الهدف التالي: انقل المخيّم إلى «${title}» بـ${price} من النقود، وهي معك · انظر سريّتك`)
+   :tr(`Next goal: move camp to ${title} for ${price} coins, you have ${purse} · see your Company`,`الهدف التالي: انقل المخيّم إلى «${title}» بـ${price} من النقود، ومعك ${purse} · انظر سريّتك`);
+ }
  const goal=nextGoalLabel(p,day);
  // The fallback goal has the same text and label (both «Your journey»), in either language.
  return goal.text===goal.label?'':tr(`Next goal: ${goal.text} · see the Journal`,`الهدف التالي: ${goal.text} · انظر الدفتر`);
