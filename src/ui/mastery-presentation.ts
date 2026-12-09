@@ -42,6 +42,11 @@ export function orderLessonHint(profile:Profile,state:BattleState):string {
  return tr('Call Advance when momentum is full: troops hit harder and march faster.','نادِ «تقدّم» حين يكتمل الزخم: يضرب الجند أقوى ويسيرون أسرع.');
 }
 export function masteryAdvice(profile:Profile,state:BattleState):string {
+ const strikes=state.stats.chargerStrikes??0; // the strikes a player never saw, named first (2026-12-09 critic: "a defeat I could not explain")
+ if(state.phase==='lost'&&strikes>0){const rest=adviceAfterStrikes(profile,state);return (strikes===1?tr('An enemy ran past your guards and struck the gate. Hold stops him at your line.','تجاوز عدوٌّ حرّاسك وضرب البوّابة. «اثبُت» يوقفه عند صفّك.'):tr(`Enemies ran past your guards and struck the gate ${number(strikes)} times. Hold stops them at your line.`,`تجاوز أعداءٌ حرّاسك وضربوا البوّابة (×${number(strikes)}). «اثبُت» يوقفهم عند صفّك.`))+(rest?` ${rest}`:'');}
+ return adviceAfterStrikes(profile,state);
+}
+function adviceAfterStrikes(profile:Profile,state:BattleState):string {
  const stats=battleStats(state.stats),units=ERAS[profile.age].units;
  if(stats.deployed===0)return tr('Deploy warriors once food is ready; this attempt had no successful deployments.','أرسِل المحاربين حين تجهز المؤونة، فلم تُرسل أحداً في هذه المحاولة.');
  if(profile.unlocked.some((available,kind)=>available&&state.food>=units[kind].cost))return tr('Spend the unused food on reinforcements before your gate falls.','أنفِق المؤونة الباقية على المدد قبل أن تسقط بوّابتك.');

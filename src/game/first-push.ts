@@ -44,7 +44,7 @@ export function actCharger(state: BattleState, unit: Unit, dt: number, host: Cha
   unit.x = Math.max(90, unit.x - CHARGER.speed * dt);
   if (unit.x <= 118) {
     const amount = Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * (state.chargersSent && state.lateCharges ? LATE_SHARE : CHARGER.share))));   // never the blow that ends the battle
-    state.playerHp -= amount; state.stats.gateDamageTaken += amount; state.stats.damageTaken += amount;
+    state.playerHp -= amount; state.stats.gateDamageTaken += amount; state.stats.damageTaken += amount; state.stats.chargerStrikes = (state.stats.chargerStrikes ?? 0) + 1;
     unit.hp = 0; host.emit({ type: 'charger', outcome: 'struck', x: unit.x, lane: unit.lane, amount });
   }
 }
