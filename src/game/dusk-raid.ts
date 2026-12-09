@@ -52,7 +52,8 @@ export function duskEncounter<T extends { readonly age: number; readonly waves: 
 /** How visible a raider at `x` is: whole inside a lamp's light, a shadow beyond it. Always whole outside a raid. */
 export function duskSight(s: Readonly<Pick<BattleState, 'dusk'>>, x: number): number {
   if (!s.dusk) return 1;
-  const near = Math.min(...s.dusk.lamps.map(lamp => Math.abs(lamp - x)), Infinity);
+  // the home gate carries its own lamp: what strikes it is always seen (tests/dusk-gate-has-its-lamp-2026-12-09.test.ts)
+  const near = Math.min(...[FIELD_MIN, ...s.dusk.lamps].map(lamp => Math.abs(lamp - x)));
   return near <= LAMP_REACH ? 1 : near <= LAMP_REACH + 40 ? 1 - .9 * (near - LAMP_REACH) / 40 : .1;
 }
 

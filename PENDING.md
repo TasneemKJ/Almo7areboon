@@ -48,3 +48,6 @@
   - Next: critics 2 and 3 on this build (lead measure: makes the move, and what it skipped for it). Then the raid's readability (one critic so far: a signal; missing-cue check first: grep what draws the raid's attackers and gate hits).
   - /better: pro = follow the player's own path from the goal to the action; raw = the critic's words and the goal's pointer; method = match the verb on every step; proof = the next two critics.
   - Retro: slow = the first critic run never started (I left another game's play session open; the bridge said BUSY); cost = ~170k tokens for one critic report; lesson: end every play session right after its look (now in this row and the bridge's BUSY reply).
+- 2026-12-09 DONE (A2), critic 1's raid finding, missing-cue check first: raiders show only in lamplight (duskSight), and one at the home gate (x 90) stayed at 0.1 unless a hung lamp reached it, so the gate fell with no attacker visible. The home gate now carries its own lamp (FIELD_MIN joins the lamps in duskSight); the enemy gate keeps the dark. Gate tests/dusk-gate-has-its-lamp-2026-12-09.test.ts failed first; npm test 1777/0.
+  - Look: NOT ASSESSED yet. Not rebuilt while critic 2 plays the 5ac7e74 dist (a rebuild mid-run changes its build); next: build, staged raid on the bridge, frame of a raider at the gate.
+  - Retro: cost = small; lesson lives in the gate.
