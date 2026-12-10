@@ -4,5 +4,9 @@
   "bundleId": "Tas.Almo7areboon",
   "appId": "6834161789",
   "settingsFile": "src/ui/preferences-screen.ts",
-  "pressureProbe": "node --experimental-strip-types tools/pressure-probe.ts"
+  "pressureProbe": "node --experimental-strip-types tools/pressure-probe.ts",
+  "emDashAllow": [
+    "src/ui/entry-screen.ts"
+  ],
+  "emDashAllowWhy": "2026-12-10: the browser tab title is quoted in the locked docs/WORLD.md (A5, owner only); never shown in the iOS app"
 }
