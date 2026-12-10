@@ -1,0 +1,60 @@
+2.6s open Almo7areboon fresh save
+15.8s tap 196,495
+32.1s strip 3000ms 8 frames
+41.1s strip 1200ms 8 frames after tap 196,775
+52.7s drag 196,650->196,200 (scrolled)
+61.1s tap 115,808
+2.6s open Almo7areboon fresh save
+12.2s tap 196,558
+22.0s tap 196,515
+36.0s strip 3000ms 8 frames
+50.1s strip 1200ms 8 frames after tap 196,780
+62.6s strip 1200ms 8 frames after tap 62,67
+105.0s strip 1200ms 8 frames after tap 196,720
+124.5s strip 4000ms 8 frames
+142.3s strip 1200ms 8 frames after tap 325,775
+161.9s tap 325,775
+178.9s tap 196,710
+196.5s tap 196,714
+213.6s tap 196,654
+231.5s tap 196,720
+251.8s strip 1200ms 8 frames after tap 196,654
+270.5s tap 196,720
+289.6s tap 196,770
+319.7s tap 196,560
+343.2s strip 1200ms 8 frames after tap 290,380
+364.2s strip 1200ms 8 frames after tap 196,675
+385.6s tap 285,775
+442.9s tap 196,635
+466.5s tap 325,775
+492.5s strip 1500ms 8 frames after tap 325,775
+516.5s tap 325,775
+542.5s tap 196,615
+567.9s tap 196,67
+593.6s tap 196,560
+619.4s tap 105,380
+644.6s tap 196,675
+671.7s tap 105,620
+701.8s tap 196,650
+728.4s tap 196,614
+755.4s tap 290,620
+783.0s tap 196,765
+811.1s tap 285,775
+879.0s tap 196,635
+909.6s tap 325,775
+938.0s tap 325,775
+969.2s tap 196,560
+999.6s tap 285,775
+1031.2s tap 196,635
+1064.5s tap 325,775
+1096.0s tap 325,775
+1130.1s tap 196,560
+1163.3s tap 285,775
+1196.3s tap 196,635
+1231.3s strip 1200ms 8 frames after tap 360,36
+1270.4s strip 1200ms 8 frames after tap 196,405
+1305.0s tap 325,775
+1344.2s tap 196,560
+1433.4s tap 285,775
+1469.7s tap 325,775
+1508.0s tap 325,775
