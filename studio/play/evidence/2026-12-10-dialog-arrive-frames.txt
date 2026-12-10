@@ -1,0 +1,17 @@
+visible enter-world settings
+0ms opacity 0.00 matrix(0.96, 0, 0, 0.96, 0, 10) layer modal-layer arriving
+21ms opacity 0.33 matrix(0.973277, 0, 0, 0.973277, 0, 6.68075) layer modal-layer arriving
+26ms opacity 0.38 matrix(0.975126, 0, 0, 0.975126, 0, 6.218619) layer modal-layer arriving
+40ms opacity 0.48 matrix(0.97925, 0, 0, 0.97925, 0, 5.187584) layer modal-layer arriving
+55ms opacity 0.58 matrix(0.983365, 0, 0, 0.983365, 0, 4.158704) layer modal-layer arriving
+72ms opacity 0.69 matrix(0.987624, 0, 0, 0.987624, 0, 3.094106) layer modal-layer arriving
+90ms opacity 0.79 matrix(0.991612, 0, 0, 0.991612, 0, 2.097025) layer modal-layer arriving
+107ms opacity 0.87 matrix(0.994817, 0, 0, 0.994817, 0, 1.295768) layer modal-layer arriving
+125ms opacity 0.94 matrix(0.997509, 0, 0, 0.997509, 0, 0.62282) layer modal-layer arriving
+140ms opacity 0.98 matrix(0.999088, 0, 0, 0.999088, 0, 0.228117) layer modal-layer arriving
+157ms opacity 1.00 matrix(0.999964, 0, 0, 0.999964, 0, 0.009104) layer modal-layer arriving
+176ms opacity 1.00 none layer modal-layer arriving
+190ms opacity 1.00 none layer modal-layer arriving
+209ms opacity 1.00 none layer modal-layer arriving
+224ms opacity 1.00 none layer modal-layer arriving
+240ms opacity 1.00 none layer modal-layer arriving

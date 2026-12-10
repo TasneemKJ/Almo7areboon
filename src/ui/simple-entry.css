@@ -106,3 +106,8 @@ button.entry-path-note{min-height:44px;margin-top:4px;padding:6px 14px;border:1p
 .result-tale p+p{margin-top:6px}
 :root[lang="ar"] .result-tale p{font-style:normal;line-height:1.75}
 @media(max-height:440px) and (orientation:landscape){.compact-result>.result-tale{grid-column:1}}
+
+/* 2026-12-10 Antigravity animation audit (studio/art-review/2026-12-10-anim/verdict.md): a dialog popped in one frame after the dim.
+   A newly opened dialog settles in; a re-render of the same one does not replay it; the film is a cut; reduced motion stops it (continuation.css). */
+@keyframes dialog-arrive{from{opacity:0;transform:translateY(10px) scale(.96)}}
+#modal-layer.arriving>.dialog:not(.film-dialog){animation:dialog-arrive .18s ease-out}
