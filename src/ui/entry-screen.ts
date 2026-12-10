@@ -5,7 +5,7 @@ import { FREE_AGES } from './app-bridge.ts';
 import { storybookArt } from '../view/storybook-art.ts';
 
 /** The page title in the current language (index.html carries the English one until boot). */
-export function documentTitle():string { return tr('Almo7areboon — Through the Levant','المحاربون — عبر بلاد الشام'); }
+export function documentTitle():string { return tr('Almo7areboon: Through the Levant','المحاربون: عبر بلاد الشام'); }
 
 /** A settings-only save is not evidence of play; older saves retain their real history. */
 export function hasPriorPlay(profile:Profile):boolean {

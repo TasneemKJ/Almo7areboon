@@ -10,8 +10,8 @@ the field are [OBJECTS.md](OBJECTS.md).
 A fictional Levant at dusk: "Fictional Levantine settings, not exact historical reconstructions" (`CREDITS.md`), and
 "original art, not exact historical reconstruction" (`DESIGN_RULES.md` principle 7). The kicker on Home is "A
 LEVANTINE FOLKTALE" / «حكاية من بلاد الشام» (`entryScreenHtml`, `src/ui/entry-screen.ts`); the page title is
-"Almo7areboon — Through the Levant" (`documentTitle`).
-<!-- check: src/ui/entry-screen.ts :: export function documentTitle():string { return tr('Almo7areboon — Through the Levant','المحاربون — عبر بلاد الشام'); } -->
+"Almo7areboon: Through the Levant" (`documentTitle`).
+<!-- check: src/ui/entry-screen.ts :: export function documentTitle():string { return tr('Almo7areboon: Through the Levant','المحاربون: عبر بلاد الشام'); } -->
 
 ## 2. Six chapters, six places
 The shown names, subtitles and periods are in `chaptersEn` / `chaptersAr` (`src/ui/chapter-presentation.ts`); the
@@ -94,3 +94,4 @@ Gate: `npm test` (`tests/store-compliance.test.ts`), then `npm run review:home` 
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.0.1 · 2026-12-10: the tab title takes a colon in place of the long dash (owner: "Fix long dash issues").

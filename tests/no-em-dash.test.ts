@@ -15,8 +15,6 @@ function files(dir: string): string[] {
 test('no em dash in any non-comment source line', () => {
   const hits = files('src').flatMap((f) => readFileSync(f, 'utf8').split('\n')
     .map((l, i) => ({ f, i: i + 1, l }))
-    // the tab title is quoted in the locked docs/WORLD.md (A5: owner only); it never shows inside the iOS app
-    .filter(({ l }) => !l.includes('function documentTitle()'))
     .filter(({ l }) => l.replace(/\s\/\/\s.*$/, '').includes('—') && !/^\s*(\/\/|\*|\/\*|<!--)/.test(l)));
   assert.deepEqual(hits.map(({ f, i }) => `${f}:${i}`), []);
 });
