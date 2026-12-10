@@ -2,9 +2,9 @@ import type { SaveSessionStatus } from '../game/save-session.ts';
 import { tr } from './i18n.ts';
 
 /** English, kept for readers of the constant; show `temporarySessionText()` instead. */
-export const temporarySessionNotice = 'Temporary play — progress is not saved.';
+export const temporarySessionNotice = 'Temporary play, progress is not saved.';
 /** The temporary-play notice in the current language. */
-export function temporarySessionText(): string { return tr(temporarySessionNotice, 'لعب مؤقّت — لن يُحفظ تقدّمك.'); }
+export function temporarySessionText(): string { return tr(temporarySessionNotice, 'لعب مؤقّت، لن يُحفظ تقدّمك.'); }
 /** The "saving failed" notice shown on Quests and Camp, in the current language. */
 export function savingUnavailableText(): string {
   return tr('Saving is unavailable. Return Home, then open Settings to export a backup before closing.', 'الحفظ غير متاح. عُد إلى الرئيسية، ثم افتح الإعدادات وصدّر نسخة احتياطية قبل الإغلاق.');

@@ -30,7 +30,7 @@ test('future saves offer only explicit temporary play and export', () => {
 });
 test('ordinary and temporary states do not produce a blocking recovery dialog', () => {
   for (const status of ['starting', 'active', 'temporary', 'suspended', 'disposed'] as const) assert.equal(saveSessionDialogHtml(status), '');
-  assert.equal(temporarySessionNotice, 'Temporary play — progress is not saved.');
+  assert.equal(temporarySessionNotice, 'Temporary play, progress is not saved.');
 });
 
 test('a retry that hits the same problem is acknowledged instead of silently repeating the dialog', () => {

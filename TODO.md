@@ -1,3 +1,4 @@
+- [x] 2026-12-10 (owner: play every game, fix what blocks) Blind play won battle 1 and started battle 2, no blocker (studio/play/2026-12-10-03-16-blind-drive.md). Fixed: em dash in player text («لعب مؤقّت — لن يُحفظ» under the battle, film label, chronicle line); the studio checker skipped .ts files. Gate tests/no-em-dash.test.ts fails on the old code. Look: studio/play/evidence/2026-12-10-temp-play-no-dash.png. Kept: the browser tab title still has the dash because the locked docs/WORLD.md quotes it (needs the owner, A5; never shown in the iOS app). Retro: a checker's file-type list is a gate too; .ts was missing for months.
 # TODO
 
 Ordered tasks. Tick a task when it is done and never delete finished tasks. This file replaces `docs/TODO.md` (its content is the Standing goals below).

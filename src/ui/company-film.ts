@@ -3,8 +3,8 @@ import {lang,tr} from './i18n.ts';
 export const COMPANY_FILMS = Object.freeze({en:'./film/company-en.mp4',ar:'./film/company-ar.mp4'});
 /** The film's own chrome and transcript, in one language: the game's at first, then the film's when the player picks one. */
 const FILM_COPY={
- en:{title:'Those who walk together',close:'Close',picker:'Film language',video:'Those who walk together — English film',play:'Play film',ready:'Press Play film when you are ready.',transcript:'At dusk, one lamp becomes a promise. No one has to hold the road alone. From quiet doorways, a company gathers. Over the hills, courage travels on foot. When the distant footsteps answer… we stand together.'},
- ar:{title:'الذين يسيرون معًا',close:'إغلاق',picker:'لغة الفيلم',video:'الذين يسيرون معًا — فيلم بالعربية',play:'شاهد الفيلم',ready:'انقر «شاهد الفيلم» عندما تكون مستعدًا.',transcript:'عند الغروب، يصبح ضوء القنديل وعدًا. لن يحرس أحدٌ الطريق وحده. من عتبات هادئة، تجتمع السريّة. فوق التلال، تمضي الشجاعة على الأقدام. وحين تجيب الخطوات البعيدة، نقف معًا.'},
+ en:{title:'Those who walk together',close:'Close',picker:'Film language',video:'Those who walk together, English film',play:'Play film',ready:'Press Play film when you are ready.',transcript:'At dusk, one lamp becomes a promise. No one has to hold the road alone. From quiet doorways, a company gathers. Over the hills, courage travels on foot. When the distant footsteps answer… we stand together.'},
+ ar:{title:'الذين يسيرون معًا',close:'إغلاق',picker:'لغة الفيلم',video:'الذين يسيرون معًا، فيلم بالعربية',play:'شاهد الفيلم',ready:'انقر «شاهد الفيلم» عندما تكون مستعدًا.',transcript:'عند الغروب، يصبح ضوء القنديل وعدًا. لن يحرس أحدٌ الطريق وحده. من عتبات هادئة، تجتمع السريّة. فوق التلال، تمضي الشجاعة على الأقدام. وحين تجيب الخطوات البعيدة، نقف معًا.'},
 } as const;
 /** "Film EN / AR · Game English": both film languages, and the language the game itself is in. */
 const filmNote=(film:'en'|'ar')=>film==='ar'?`الفيلم بالعربية والإنجليزية · اللعبة ${lang()==='ar'?'بالعربية':'بالإنجليزية'}`:`Film EN / AR · Game ${lang()==='ar'?'Arabic':'English'}`;
