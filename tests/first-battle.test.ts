@@ -99,10 +99,10 @@ test('the drag lesson and the tactical hints share the line in six-second turns,
   assert.match(src, /canCast&&!\(\(s\.stats\.ordersCast\?\?0\)>0\)&&\(!hint\|\|dragTurn\(s\.time\)\)\)return drag;/, 'a due hint gets the odd slices');
 });
 
-test('a first victory without an order names the banner on its card (the drag lesson lives on the first Victory card)', () => {
+test('a first victory without an order names the banner on its card (the banner order lesson lives on the first Victory card)', () => {
   setLang('en');
   const g = fresh(); g.state.stats.deployed = 8; g.state.enemyHp = 0; g.step(1 / 60); assert.equal(g.state.phase, 'won');
-  assert.ok(firstBattleTale(g.profile, g.state).some(l => /Carried forward when its cloth is lit/.test(l)), 'no order given: the banner lesson is shown');
+  assert.ok(firstBattleTale(g.profile, g.state).some(l => /When the banner fills/.test(l)), 'no order given: the banner lesson is shown');
   const h = fresh(); h.state.stats.deployed = 8; h.state.stats.ordersCast = 1; h.state.enemyHp = 0; h.step(1 / 60);
-  assert.ok(!firstBattleTale(h.profile, h.state).some(l => /Carried forward when its cloth is lit/.test(l)), 'an order given: no banner lesson');
+  assert.ok(!firstBattleTale(h.profile, h.state).some(l => /When the banner fills/.test(l)), 'an order given: no banner lesson');
 });

@@ -232,7 +232,7 @@ class Battlefield extends Phaser.Scene {
    }
    this.effects.recordProvision(e);
    if(e.type==='spawn')this.effects.recordArrival(e,game.state.units);
-   if(e.type==='spawn'){this.effects.emit(x,y,5,0xdfd4b1,true,.4,e.lane??1);this.effects.ring(x,y,0xc9e2b3,13);this.effects.flare(x,y-4,16,e.side==='enemy'?0xff8b55:0x6fd6ff,.3);}
+   if(e.type==='spawn'){const door=e.side==='player'&&e.lane===0;const sx=door?96:x,sy=door?this.yAt(1):y,sl=door?1:(e.lane??1);this.effects.emit(sx,sy,5,0xdfd4b1,true,.4,sl);this.effects.ring(sx,sy,e.side==='player'?0xf6dca8:0xc9e2b3,14);if(e.side==='player')this.effects.flare(sx,sy-4,16,0x6fd6ff,.3);}
    if(e.type==='hit'){
     if(e.source?.kind===2&&e.target==='unit'&&(e.amount??0)>0&&!this.reduce)this.effects.hitStop.trigger();
     const trait=traitCueForHit(e);

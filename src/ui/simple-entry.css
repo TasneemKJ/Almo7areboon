@@ -24,7 +24,8 @@
 /* The ground line is the plate's own: 68% down its courtyard, wherever cover puts the plate, above the actions. */
 .entry-stage{flex:1 1 auto;min-height:0;pointer-events:none}
 .entry-scene{position:absolute;z-index:0;left:50%;bottom:calc(100% - var(--foot));transform:translateX(-50%);width:min(100%,520px,calc(var(--room) * 1.45));aspect-ratio:1.45;container-type:inline-size}
-.entry-light{position:absolute;left:4cqw;bottom:-16cqw;width:92cqw;height:76cqw;border-radius:50%;background:radial-gradient(closest-side,#ffd58a55,#ffb85a22 55%,transparent);mix-blend-mode:screen}
+.entry-light{position:absolute;left:4cqw;bottom:-16cqw;width:92cqw;height:76cqw;border-radius:50%;background:radial-gradient(closest-side,#ffd58a55,#ffb85a22 55%,transparent);mix-blend-mode:screen;animation:entry-light-breathe 3.6s ease-in-out infinite}
+@keyframes entry-light-breathe{0%,100%{opacity:.65;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
 .entry-gate{position:absolute;left:16cqw;bottom:-8.5cqw;width:68cqw;height:68cqw;object-fit:contain;filter:drop-shadow(0 .6cqw .4cqw #0b1a1488)}
 .entry-scene::before{content:"";position:absolute;left:16cqw;right:16cqw;bottom:-2.6cqw;height:6cqw;border-radius:50%;background:radial-gradient(closest-side,#120c08aa,#120c0800)}
 .entry-actions{position:relative;z-index:1;width:min(100%,300px);margin-inline:auto;display:grid;gap:8px}
@@ -61,6 +62,7 @@
  .entry-settings{min-height:54px;font-size:19px;border-radius:14px}
  .entry-screen{--copy:360px;--act:270px}
 }
+[data-motion=reduced] .entry-screen *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.entry-screen *{animation:none!important;transition:none!important}}
 
 /* Ordinary results fit in one view; the original complete receipt is deliberate. */
@@ -79,6 +81,7 @@ html:has(#modal-layer:not([hidden])),body:has(#modal-layer:not([hidden])),
 .compact-result-actions{display:grid;gap:9px}
 .compact-result-actions>.big-button{width:100%;min-height:46px;padding:10px 12px;font-size:14px;line-height:1.3;white-space:normal}
 .result-back{position:sticky;top:0;z-index:3;width:100%;margin-bottom:16px}
+.result-back::before{content:"";position:absolute;inset:-28px 0 -8px;z-index:-1;background:var(--paper);box-shadow:-24px 0 0 var(--paper),24px 0 0 var(--paper);pointer-events:none}
 @media(max-height:440px) and (orientation:landscape){
  .dialog:has(>.compact-result){max-width:650px;padding:18px 22px}
  .compact-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.9fr);column-gap:24px;align-items:center;text-align:start}
@@ -109,5 +112,5 @@ button.entry-path-note{min-height:44px;margin-top:4px;padding:6px 14px;border:1p
 
 /* 2026-12-10 Antigravity animation audit (studio/art-review/2026-12-10-anim/verdict.md): a dialog popped in one frame after the dim.
    A newly opened dialog settles in; a re-render of the same one does not replay it; the film is a cut; reduced motion stops it (continuation.css). */
-@keyframes dialog-arrive{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@keyframes dialog-arrive{from{opacity:.08;transform:translateY(8px) scale(.97)}}
 #modal-layer.arriving>.dialog:not(.film-dialog){animation:dialog-arrive .18s ease-out}

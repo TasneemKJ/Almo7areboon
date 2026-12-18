@@ -196,7 +196,7 @@ export class Game implements GamePort {
   private doNext(action: ActionOf<'next'>): boolean {
     const advancement = advanceStatus(this.profile,this.state);
     if (!advancement.allowed || advancement.target !== 'battle') return false;
-    this.profile.pendingVictory = null;
+    this.profile.pendingVictory = null; leaveField(this.profile);
     this.profile.enemyAge++;
     this.profile.furthestBattle = Math.max(this.profile.furthestBattle,this.profile.enemyAge);
     this.state = this.newBattle();
@@ -228,7 +228,7 @@ export class Game implements GamePort {
 
   private doSelectBattle(action: ActionOf<'select-battle'>): boolean {
     if (this.state.phase !== 'ready' || !Number.isInteger(action.battle) || action.battle < 0 || action.battle > this.profile.furthestBattle) return false;
-    this.profile.enemyAge = action.battle;
+    if (this.profile.enemyAge !== action.battle) leaveField(this.profile); this.profile.enemyAge = action.battle;
     this.state = this.newBattle();
     return true;
   }

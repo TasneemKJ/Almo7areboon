@@ -49,11 +49,12 @@ function syncRecruits(recruits:readonly HTMLButtonElement[],plan:ReturnType<type
  * is a hit (blind critics 2026-12-08 tapped one without the ring and got nothing). Kept between the two gate boxes,
  * so a Hold tap on the gate at the charger moment reaches the gate. */
 function enemyGroupBox(s:Game['state'],target:Game['state']['units'][number],picked:boolean,arena:ReturnType<typeof arenaLayout>,w:number,h:number){
- const size=48,y=(arena.groundY+target.lane*arena.laneGap)*arena.scale,group=picked?[target]:s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
- const edge=gateEdges(arena.scale,w),xs=group.map(u=>u.x*.45*arena.scale);
+ const size=48,group=picked?[target]:s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1);
+ const edge=gateEdges(arena.scale,w),xs=group.map(u=>u.x*.45*arena.scale),ys=group.map(u=>(arena.groundY+u.lane*arena.laneGap)*arena.scale);
  let lo=Math.max(edge.holdRight,Math.min(...xs)-size/2),hi=Math.min(edge.advanceLeft,Math.max(...xs)+size/2);
  if(hi-lo<size){const mid=Math.max(edge.holdRight+size/2,Math.min(edge.advanceLeft-size/2,(lo+hi)/2));lo=mid-size/2;hi=mid+size/2;}
- return {x:lo,y:Math.max(0,Math.min(h-size,y-size)),width:hi-lo,height:size};
+ const top=Math.max(0,Math.min(h-size,Math.min(...ys)-size)),bottom=Math.min(h,Math.max(top+size,Math.max(...ys)+8));
+ return {x:lo,y:top,width:hi-lo,height:bottom-top};
 }
 /** Gate tap boxes span x±size/2 around art x 39 (Hold) and 411 (Advance); other world boxes keep out of them. */
 const gateHitSize=(scale:number)=>Math.max(44,Math.min(88,72*scale));
@@ -128,7 +129,7 @@ export function createFieldController(root:HTMLElement){
    syncGates(gates,arena,w,orders,running,{player:p.age,enemy:p.enemyAge});
    place(supplies,plan.supplies);
    // Gather lives on your own camp (the gate shelter on the left), where the gathered company waits.
-   {const size=Math.max(64,Math.min(116,108*arena.scale)),left=Math.max(0,70*arena.scale-size/2),top=Math.max(0,arena.groundY*arena.scale-72*arena.scale);place(standard,{x:left,y:top,width:size,height:Math.max(64,Math.min(116,100*arena.scale))});}
+   {const size=Math.max(64,Math.min(116,108*arena.scale)),height=Math.max(64,Math.min(116,100*arena.scale)),left=Math.max(0,70*arena.scale-size/2),top=Math.max(0,(arena.groundY+28)*arena.scale-height);place(standard,{x:left,y:top,width:size,height});}
    syncBanner(banner,plan.banner,s,running);
    standard.hidden=!running||!s.chronicle?.enabled||s.stats.deployed===0;
    standard.setAttribute('aria-disabled',String(s.paused));standard.setAttribute('aria-pressed',String(s.chronicle?.rally??false));
@@ -143,6 +144,9 @@ export function createFieldController(root:HTMLElement){
     place(enemy,enemyGroupBox(s,target,typeof selected==='number',arena,w,h));enemy.dataset.enemyId=String(target.id);
    }
    if(!running||s.paused||(typeof selected==='number'&&!target)||(selected==='supplies'&&!game.canUseSkill('food'))||(selected==='cover'&&!coverTarget)||(typeof selected==='number'&&!game.canUseSkill('freeze')&&!game.canUseSkill('meteor')))clear();
+   const enemySelected=typeof selected==='number',enemyTeach=!enemySelected&&running&&!s.paused&&p.wins<2&&s.stats.skillsCast===0&&(game.canUseSkill('freeze')||game.canUseSkill('meteor'))&&s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1).length>=3;
+   enemy.dataset.teachSkill=String(enemyTeach);
+   textIfChanged(enemy.querySelector<HTMLElement>('.world-target-name')!,enemySelected?tr('Choose Freeze or Meteor','اختر «التجميد» أو «النيزك»'):tr('Select enemy','اختر عدوّاً'));
    const nextKey=selected===null?'':typeof selected==='string'?selected:'enemy';
    if(nextKey!==contextKey){
     contextKey=nextKey;

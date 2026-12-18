@@ -8,7 +8,7 @@ export function physicalSkillCue(canonical:string,supportName=GUIDE.foodDropName
  if(canonical.includes(GUIDE.tapFreeze()))return tr('Select an enemy, then Freeze to hold the group.','اختر عدوّاً، ثم «التجميد» لتوقف المجموعة.');
  if(canonical.includes(GUIDE.tapMeteor()))return tr('Select an enemy, then Meteor to strike the group.','اختر عدوّاً، ثم «النيزك» لتضرب المجموعة.');
  if(canonical.startsWith(GUIDE.trySkill())&&canonical.includes(supportName))return tr(`Select supplies, then ${supportName}. Each skill works once per battle.`,`اختر المؤن، ثم ${supportName}. كلّ مهارة تعمل مرّةً في المعركة.`);
- if(canonical.startsWith(GUIDE.affordable()))return `${GUIDE.affordable()} ${tr('Visit Company in Camp after this battle to unlock them.','زُر «السريّة» في المخيّم بعد هذه المعركة لتفتحهم.')}`;
+ if(canonical.startsWith(GUIDE.affordable()))return `${GUIDE.affordable()} ${tr('Tap their glowing card below or visit Company in Camp to unlock them.','انقر على بطاقتهم المضيئة أدناه أو زُر «سريّتك» في المخيّم لتفتحهم.')}`;
  return canonical;
 }
 /** One physical instruction: immediate needs precede the current authored objective. */

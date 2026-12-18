@@ -12,8 +12,12 @@
  #app[data-field-mode="field"] .field-chrome button{min-width:56px;min-height:56px;font-size:17px;border-radius:14px}
  #app[data-field-mode="field"] .banner-plate{font-size:17px;padding:5px 12px 6px}
  #app[data-field-mode="field"][data-entry="play"] .battle-view>.deployment{padding-top:14px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
- #app[data-field-mode="field"][data-entry="play"] .deployment .order-banner{max-width:920px}
+ #app[data-field-mode="field"][data-entry="play"] .deployment .order-banner{max-width:920px;grid-template-columns:minmax(0,1fr) 128px 128px;gap:10px;padding-bottom:10px}
+ #app[data-field-mode="field"][data-entry="play"] .deployment .order-status{font-size:13px;min-height:32px}
+ #app[data-field-mode="field"][data-entry="play"] .deployment .order-banner button{min-height:52px;font-size:15px}
+ #app[data-field-mode="field"][data-entry="play"] .deployment .order-banner button span{font-size:11px;line-height:20px}
  #app[data-field-mode="field"][data-entry="play"] .deployment .unit-cards{max-width:920px;gap:16px}
+ #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked .unit-price{font-size:16px}
  #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card{height:86px!important;border-radius:43px 18px 18px 43px}
  [dir="rtl"] #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card{border-radius:18px 43px 43px 18px}
  #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card::before{top:8px;width:66px;height:66px}

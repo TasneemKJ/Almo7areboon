@@ -62,6 +62,10 @@
 #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked{background:radial-gradient(ellipse 80% 120% at 70% 0,#3c2b1f,#261910 80%);border-color:#6f5a40}
 #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked::before{border-color:#7d6a4d;filter:saturate(.45) brightness(.85)}
 #app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked img{opacity:.6;filter:grayscale(.55)}
+#app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked.affordable{background:radial-gradient(ellipse 80% 120% at 70% 0,#5a3e20,#312011 80%);border-color:#f0ce87}
+#app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked.affordable::before{border-color:#f0ce87;filter:none}
+#app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked.affordable img{opacity:1;filter:none}
+#app[data-field-mode="field"][data-entry="play"] .deployment .unit-card.locked.affordable .unit-price{color:#fff0be;font-weight:900}
 @media (max-width:359px){#app[data-field-mode="field"][data-entry="play"] .deployment .unit-card .unit-name{font-size:10px}}
 
 /* The company banner, planted in the field. Momentum lights the cloth outward from the staff; four brass rings on the

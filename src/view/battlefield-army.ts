@@ -62,8 +62,8 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
    g.fillEllipse(380,groundY+15,134,21);
    g.lineStyle(1.4,SIDE_COLOURS.player,.38);g.strokeEllipse(70,groundY+15,134,21);
    g.lineStyle(1.4,SIDE_COLOURS.enemy,.42);g.strokeEllipse(380,groundY+15,134,21);
-   h.fillStyle(0xffd18a,.11*breathe);h.fillCircle(70,groundY-12,46);
-   h.fillStyle(0xff8a5b,.13*breathe);h.fillCircle(380,groundY-12,48);
+   h.fillStyle(0xffd18a,.07*breathe);h.fillCircle(70,groundY-2,28);
+   h.fillStyle(0xff8a5b,.07*breathe);h.fillCircle(380,groundY-2,28);
    playerBase.setPosition(70,groundY+15).setDepth(groundY+12);
    enemyBase.setPosition(380,groundY+15).setDepth(groundY+12);
    paintWaveSignal(host,layers.arrivalSignal,groundY,h,effects);

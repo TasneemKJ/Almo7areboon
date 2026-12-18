@@ -191,6 +191,7 @@ export function createNavigation(deps: NavigationDeps) {
   function showResult(focusCommand?:string){
     if(!ports.guardAction()||navState.modal==='session')return;
     if(ports.sessionState.game.state.phase!=='won'&&ports.sessionState.game.state.phase!=='lost')return;
+    root?.querySelector?.('#toast')?.classList?.remove('visible');
     ports.persist();
     // A failed ownership check/save may synchronously replace this modal with recovery.
     const fresh=navState.modal!=='result';
@@ -207,7 +208,7 @@ export function createNavigation(deps: NavigationDeps) {
     const fromCamp=navState.entryEntered&&root!.dataset.fieldMode==='camp'&&navState.modal===null;
     if(!ports.guardAction()||(!fromCamp&&navState.modal!=='field-pause'&&(navState.modal!=='result'||!['won','lost'].includes(ports.sessionState.game.state.phase))))return;
     const owner=navState.modal;ports.persist();if(!ports.playable()||navState.modal!==owner)return;
-    fieldControls.clear();navState.campOwner=null;$('camp-view').hidden=true;
+    fieldControls.clear();navState.campOwner=null;$('camp-view').hidden=true;root?.querySelector?.('#toast')?.classList?.remove('visible');
     navState.entryEntered=false;navState.entrySaved=hasPriorPlay(ports.sessionState.game.profile);root!.dataset.fieldMode='field';navState.resultDetailsOpen=false;syncEntry();closeModal(false);ports.syncPause();
     $('entry-play').focus({preventScroll:true});
   }

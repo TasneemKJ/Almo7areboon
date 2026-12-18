@@ -30,7 +30,7 @@ test('real loss adds optional preparation teaching without writing progress or b
  const g=loss(),before=JSON.stringify([g.profile,g.state]);
  const html=resultsHtml(g.profile,g.state);
  assert.match(html,/<details class="chapter-scouting regroup-teaching">/);
- assert.match(html,/<summary>Prepare the next attempt<\/summary>/);
+ assert.match(html,/<summary>How to strengthen the company<\/summary>/);
  assert.match(html,/Prepare next attempt/);assert.match(html,/Summons are random/);
  assert.doesNotMatch(html,/Earlier unlocked chapters/);assert.equal(JSON.stringify([g.profile,g.state]),before);
  assert.equal(g.dispatch({type:'retry'}),true);assert.equal(g.state.phase,'ready');

@@ -29,7 +29,7 @@ button,.game-shell { -webkit-user-select:none; -webkit-touch-callout:none; }
 .icon { width:26px; height:26px; flex-shrink:0; vertical-align:middle; overflow:visible; }
 .game-shell { width:100%; max-width:480px; height:100dvh; min-height:540px; max-height:1020px; margin:auto; position:relative; overflow:hidden; color:var(--ink); background:linear-gradient(180deg,#faf3df 0%,#f5eedb 55%,#ece0c4 100%); box-shadow:0 0 0 1px #d6cdac4a,0 22px 90px #071c24aa; display:flex; flex-direction:column; --era-accent:#b9db8d; }
 .battle-view { flex:1; display:flex; flex-direction:column; min-height:0; }
-.world { flex:1; min-height:200px; position:relative; isolation:isolate; overflow:hidden; background:#83b7a4; }
+.world { flex:1; min-height:200px; position:relative; isolation:isolate; overflow:hidden; background:#0f2326; }
 .world:before { content:''; position:absolute; inset:0; background:linear-gradient(#102d459e,transparent 35%); z-index:1; pointer-events:none; }
 .world:after { content:''; position:absolute; inset:0; box-shadow:inset 0 -2px #183e4759; pointer-events:none; }
 #battlefield { position:absolute; inset:0; touch-action:manipulation; -webkit-user-select:none; -webkit-touch-callout:none; }
@@ -200,7 +200,7 @@ button,.game-shell { -webkit-user-select:none; -webkit-touch-callout:none; }
 /* 2026-12-09: in a running battle a notice must never cover Hold/Advance at the charger cue; it sits above the command dock. */
 main:has(#world[data-phase="running"]) .toast { bottom:auto; top:calc(150px + env(safe-area-inset-top,0px)); }
 .modal-layer { position:absolute; z-index:10; inset:0; display:grid; place-items:center; padding:17px; background:#0b293bd6; backdrop-filter:blur(3px); }
-.dialog { width:100%; max-width:385px; max-height:100%; overflow:auto; overscroll-behavior:contain; background-color:#f8f0da; background-image:linear-gradient(180deg,#fbf4e1 0%,#f4ebd3 100%); border:1.5px solid #d9bd82; border-radius:20px; box-shadow:0 8px 0 #102c3b77,0 24px 70px #081c2b99,inset 0 2px 0 #fffaf0; padding:27px 22px; position:relative; text-align:center; animation:appear .18s ease-out; }
+.dialog { width:100%; max-width:385px; max-height:100%; overflow:auto; overscroll-behavior:contain; background-color:#f8f0da; background-image:linear-gradient(180deg,#fbf4e1 0%,#f4ebd3 100%); border:1.5px solid #d9bd82; border-radius:20px; box-shadow:0 8px 0 #102c3b77,0 24px 70px #081c2b99,inset 0 2px 0 #fffaf0; padding:27px 22px 30px; position:relative; text-align:center; animation:appear .18s ease-out; }
 .dialog>.eyebrow { display:block; margin-top:6px; font-size:9px; color:#4f6559; }
 .dialog h2 { margin:9px 0 12px; font-size:29px; letter-spacing:-.8px; }
 .dialog>p.session-retry { color:#8f2f29; font-weight:700; }
