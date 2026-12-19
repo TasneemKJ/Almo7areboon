@@ -106,13 +106,14 @@ export function simulatePrestige(options:PrestigeOptions={}) {
 function pCollection(p:Profile){return p.cards.map((copies,index)=>({id:CARD_DEFS[index].id,rarity:CARD_DEFS[index].rarity,copies})).filter(c=>c.copies>0);}
 
 export function preparedSealCampaign(clearOnly=false) {
- const p=defaultProfile();p.age=5;p.foodLevel=clearOnly?100:12;p.unlocked=[true,true,true];
- return simulatePrestige({profile:p,source:`prepared historical age5/food${p.foodLevel}/all roles; EMPTY current mastery; no cards, wallet grants, counters or fabricated outcomes`,targetTimeline:2,maxAttempts:30,policy:clearOnly?'clear-only':'objectives',choice:'stillness',summon:false,recovery:'fixed'});
+ const p=defaultProfile();p.age=5;p.foodLevel=clearOnly?100:12;p.unlocked=[true,true,true];if(clearOnly)p.timeline=2;
+ return simulatePrestige({profile:p,source:`prepared historical age5/food${p.foodLevel}/all roles; EMPTY current mastery; no cards, wallet grants, counters or fabricated outcomes`,targetTimeline:clearOnly?3:2,maxAttempts:30,policy:clearOnly?'clear-only':'objectives',choice:'stillness',summon:false,recovery:'fixed'});
 }
 export function compareLegacyPreparations() {
  const rows=[];
  for(const scenario of ['opening','pressured-gate','control'] as const)for(const rank of [0,1,3] as const)for(const choice of ['hearth','watch','stillness'] as const) {
   const p=defaultProfile();p.legacy={rank,selected:choice};
+  if(scenario==='opening'||scenario==='pressured-gate')p.timeline=2;
   if(scenario==='pressured-gate'){p.age=1;p.baseLevel=1;}
   if(scenario==='control'){p.age=2;p.enemyAge=3;p.furthestBattle=3;p.foodLevel=0;p.unlocked=[true,true,true];}
   const g=new Game(p),before=structuredClone(g.profile),actions:Array<{time:number;action:Action}>=[];

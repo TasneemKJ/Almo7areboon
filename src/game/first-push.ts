@@ -4,12 +4,12 @@ import { activeBattleOrder, canIssueOrder } from './battle-orders.ts';
 /**
  * Battle 1 (first timeline) had no stake: at a human tap pace every try won with the gate untouched (2026-12-08,
  * scripts/qa-gate/level1-pace.ts), and more enemies only stalled the line or walled slow players. One charger joins:
- * it runs past the guards (more taps do not stop it) and strikes the gate once for a fixed share; a line on Hold when
- * it arrives stops it dead. The order meter fills once before it comes, so the one order is a choice: Advance for the
- * quick win, or Hold for the whole gate.
+ * it runs past the guards (more taps do not stop it) and fatally breaches the gate if unblocked (2026-12-19 first-stake
+ * pass); a line on Hold when it arrives stops it dead. At `at: 12` blind order spam wastes its first order before the
+ * charger arrives, while an attentive player gets ~3.2 s of warning cue to tap Hold and win intact.
  */
-/** at: seconds into battle 1; speed: px/s (guards march about 31); share: of the gate's full strength. Swept 2026-12-08 over 60 seeds and four tap paces. */
-export const CHARGER = { at: 16, speed: 80, share: 0.25 } as const;
+/** at: seconds into battle 1; speed: px/s (guards march about 31); share: full gate breach on Battle 1. */
+export const CHARGER = { at: 12, speed: 80, share: 1 } as const;
 export function chargerBattle(p: { readonly enemyAge: number; readonly timeline: number }): boolean { return p.enemyAge === 0 && p.timeline === 1; }
 /**
  * Later chapters (2026-12-09 design pass, studio/play/2026-12-09-camp-critic1..3.md: Challenge 3, Tension 3; a critic-policy
@@ -49,8 +49,11 @@ export function actCharger(state: BattleState, unit: Unit, dt: number, host: Cha
   if (holding && met) { unit.hp = 0; host.emit({ type: 'charger', outcome: 'stopped', x: unit.x, lane: unit.lane }); return; }
   unit.x = Math.max(90, unit.x - CHARGER.speed * dt);
   if (unit.x <= 118) {
+    const fatal = !state.lateCharges && (!state.chronicle?.enabled || state.chronicle.objective === 'siege') && !state.dusk; // Battle 1 siege: ignoring Hold fatally breaches the gate
     const open = activeBattleOrder(state, state.time) === 'advance' ? OPEN_GATE.mult : 1;   // the line ran out on Advance: the gate stands unguarded
-    const amount = Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * (state.chargersSent && state.lateCharges ? LATE_SHARE : CHARGER.share) * open)));   // never the blow that ends the battle
+    const amount = fatal
+      ? Math.max(0, state.playerHp)
+      : Math.max(0, Math.min(state.playerHp - 1, Math.round(state.playerMaxHp * (state.lateCharges ? LATE_SHARE : 0.25) * open)));   // later chapters and non-siege story routes: never the blow that ends the battle
     state.playerHp -= amount; state.stats.gateDamageTaken += amount; state.stats.damageTaken += amount; state.stats.chargerStrikes = (state.stats.chargerStrikes ?? 0) + 1;
     unit.hp = 0; host.emit({ type: 'charger', outcome: 'struck', x: unit.x, lane: unit.lane, amount });
   }
@@ -77,6 +80,10 @@ export function chargerAhead(state: Readonly<BattleState>): boolean {
  * first run holds; once the gate seal is earned (mastery bit 2) the replay races with Advance.
  */
 export function chargerBotOrder(state: Readonly<BattleState>, gateSealEarned: boolean): 'hold' | 'advance' | null {
+  if (!state.lateCharges) {
+    if (chargerHoldDue(state)) return 'hold';
+    return gateSealEarned && state.chargerReleased && !state.units.some(u => u.charger && u.hp > 0) && canIssueOrder(state, 'advance') ? 'advance' : null;
+  }
   if (!gateSealEarned) return chargerHoldDue(state) ? 'hold' : null;
   return canIssueOrder(state, 'advance') ? 'advance' : null;
 }

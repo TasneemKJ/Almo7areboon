@@ -12,5 +12,7 @@ test('pressure probe: watching beats idle, blind order spam does not', () => {
   assert.ok(idle >= 0.15 * r.holding, `idle loss ${idle}`);
   assert.ok(attentive <= 0.5 * idle, `attentive ${attentive} vs idle ${idle}`);
   assert.ok(spam >= 0.8 * idle, `spam ${spam} vs idle ${idle}`);
+  assert.equal(r.firstStakeLost, true, 'idle loses the first stake outright');
+  assert.equal(probe('attentive', 1).firstStakeLost, false, 'attentive keeps the first stake');
   assert.ok(Math.min(...seeds.flatMap((s) => probe('idle', s).warn)) >= 2, 'every charger cue lasts 2 s or more');
 });

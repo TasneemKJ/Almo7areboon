@@ -32,10 +32,11 @@ test('the lifecycle asks after the result dialog closes, never in the same frame
 test('the first chapter boss is a won climax within two minutes of combat from a fresh game', async () => {
   const { Game } = await import('../src/game/simulation.ts');
   const { defaultProfile } = await import('../src/game/save.ts');
+  const { chargerHoldDue } = await import('../src/game/first-push.ts');
   const game = new Game(defaultProfile());
   game.dispatch({ type: 'start' });
   let steps = 0;
-  for (; game.state.phase === 'running' && steps < 6000; steps++) { game.dispatch({ type: 'spawn', kind: 0 }); game.step(0.1); }
+  for (; game.state.phase === 'running' && steps < 6000; steps++) { game.dispatch({ type: 'spawn', kind: 0 }); if (!game.state.lateCharges && chargerHoldDue(game.state)) game.dispatch({ type: 'order', order: 'hold' }); game.step(0.1); }
   assert.equal(game.state.phase, 'won', 'the first battle is won');
   assert.ok(steps * 0.1 <= 120, `won after ${steps * 0.1} s of combat`);
   assert.equal(wonClimax(game.profile, game.state), true, 'and that first clear is a won climax (the ask may follow)');

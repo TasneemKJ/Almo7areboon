@@ -84,7 +84,7 @@ for(const rank of [1,2,3] as const)test(`Stillness rank ${rank} suppresses real 
  assert.ok(g.state.units.some(u=>u.side==='enemy'&&u.x<frozen.get(u.id)!.x),'enemy resumes on first eligible expiry step');
 });
 for(const rank of [1,2,3] as const)test(`Stillness rank ${rank} suppresses a real gate attacker then resumes actual damage at expiry`,()=>{
- const p=defaultProfile();p.age=5;p.legacy={rank,selected:'stillness'};const g=new Game(p);g.dispatch({type:'start'});
+ const p=defaultProfile();p.age=5;p.timeline=2;p.legacy={rank,selected:'stillness'};const g=new Game(p);g.dispatch({type:'start'});
  // wait for an enemy at the gate (battle 1's charger strikes once and falls, first-push.ts: not an attacker)
  for(let i=0;i<18000&&!(g.state.stats.gateDamageTaken>0&&g.state.units.some(u=>u.side==='enemy'&&u.attacking))&&g.state.phase==='running';i++)g.step(1/60);
  assert.equal(g.state.phase,'running');assert.ok(g.state.units.some(u=>u.side==='enemy'&&u.attacking));assert.ok(g.state.stats.gateDamageTaken>0);
@@ -134,6 +134,6 @@ test('matched preparation comparisons expose concrete useful cases with identica
  const control=get('control',3,'stillness');assert.equal(control.outcome,'won');assert.ok(control.seconds<get('control',0,'stillness').seconds);assert.equal(control.freeze[0].until,control.freeze[0].castTime+10);assert.equal(control.freeze[0].targets,3);
 });
 test('bounded campaign reports a still-running timeout rather than inventing defeat or Retry',async()=>{
- const {simulatePrestige}=await import('../scripts/simulate-prestige.ts');const p=defaultProfile();p.age=5;p.baseLevel=100;p.cards.fill(1000);
- const trace=simulatePrestige({profile:p,source:'prepared maximum gate timeout boundary',targetTimeline:2,maxAttempts:1,policy:'hold-gate',summon:false});assert.equal(trace.stopReason,'battle-timeout');assert.equal(trace.attempts,1);assert.equal(trace.attemptRows.length,0);assert.ok(trace.combatTimeout);assert.equal(trace.transitions.length,0);assert.ok(!trace.actions.some(a=>a.action.type==='retry'));assert.equal(trace.ledger.expectedGems,trace.finalProfile.gems);assert.equal(trace.ledger.expectedCoins,trace.finalProfile.coins);
+ const {simulatePrestige}=await import('../scripts/simulate-prestige.ts');const p=defaultProfile();p.age=5;p.timeline=2;p.baseLevel=100;p.cards.fill(1000);
+ const trace=simulatePrestige({profile:p,source:'prepared maximum gate timeout boundary',targetTimeline:3,maxAttempts:1,policy:'hold-gate',summon:false});assert.equal(trace.stopReason,'battle-timeout');assert.equal(trace.attempts,1);assert.equal(trace.attemptRows.length,0);assert.ok(trace.combatTimeout);assert.equal(trace.transitions.length,0);assert.ok(!trace.actions.some(a=>a.action.type==='retry'));assert.equal(trace.ledger.expectedGems,trace.finalProfile.gems);assert.equal(trace.ledger.expectedCoins,trace.finalProfile.coins);
 });

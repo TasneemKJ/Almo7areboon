@@ -48,9 +48,10 @@ test('the ask is owed only by a won climax, a chapter boss won: never a replay, 
 test('a launch owes no rating: a restored won result arrives without a battle batch, so nothing sets the ask', async () => {
   const { Game } = await import('../src/game/simulation.ts');
   const { defaultProfile, decodeSave } = await import('../src/game/save.ts');
+  const { chargerHoldDue } = await import('../src/game/first-push.ts');
   const p = defaultProfile(); Object.assign(p, { played: true });
   const game = new Game(p); game.dispatch({ type: 'start' });
-  for (let t = 0; game.state.phase === 'running' && t < 200; t += 0.1) { game.dispatch({ type: 'spawn', kind: 0 }); game.step(0.1); }
+  for (let t = 0; game.state.phase === 'running' && t < 200; t += 0.1) { game.dispatch({ type: 'spawn', kind: 0 }); if (!game.state.lateCharges && chargerHoldDue(game.state)) game.dispatch({ type: 'order', order: 'hold' }); game.step(0.1); }
   assert.equal(game.state.phase, 'won');
   assert.ok(game.drainEvents().some(e => e.type === 'win'), 'the battle itself sends the win');
   const relaunched = new Game(decodeSave(JSON.stringify(game.profile)).profile!);

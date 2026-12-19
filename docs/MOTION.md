@@ -1,5 +1,5 @@
 # Almo7areboon motion bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.1 · 2026-12-19 · changes need the owner (creative calls inside the bible stay with Claude)
 
 Game feel: what answers a finger, how hard a blow lands, and what reduced motion keeps. Every concrete value names
 the file and the constant or function it comes from. Hidden `check:` tags hold exact text in that file. Frame
@@ -62,9 +62,12 @@ keeps strength and meaning". Effects are bounded: AGENTS.md "Keep visual effects
 - The opening tale: three stills with 0.3 s cross-fades (`STILL_FADE_MS`, `src/app/intro.ts`); result count-up
   skipped (`src/app/navigation.ts`).
 **Not gated:**
-- The white hit flash on a struck troop: `body.setTintFill(0xfff9db)` while `hitFlash > .105`, about 55 ms on every
-  hit, at `src/view/battlefield-troop-paint.ts:57`. `src/view/combat-choreography.ts` says reduced motion keeps "one
-  static readable contact flash", so this may be on purpose; it is a full-body white flash, not a static mark.
+- The warm hit flash on a struck troop: `body.setTint(0xfff4d6)` while `hitFlash > .105`, about 55 ms on every hit,
+  at `src/view/battlefield-troop-paint.ts:60` (matching the Canvas multiply pass in `src/view/enemy-gate-texture.ts`).
+  It uses a multiplicative tint so internal ink lines remain visible under both WebGL and Canvas, keeping the
+  static contact flash specified in `src/view/combat-choreography.ts`.
+<!-- check: src/view/battlefield-troop-paint.ts :: body.setTint(0xfff4d6) -->
+<!-- check: src/view/enemy-gate-texture.ts :: hit:'#fff4d6' -->
 **Kept, with a cost:** under reduced motion `troopPose` returns frame 0 (`src/view/visual-theme.ts`), so troops
 slide along the lane in one still pose.
 
@@ -95,3 +98,4 @@ Gate: `npm test` (`tests/banner-gesture.test.ts`); `npm run review:mobile-touch`
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- locked v1.1 · 2026-12-19: owner-approved hit-flash change from flat cream fill (setTintFill 0xfff9db) to warm multiplicative tint (setTint 0xfff4d6) preserving ink line detail (WebGL and Canvas).

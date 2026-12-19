@@ -20,7 +20,7 @@ function shop(g: Game) {
 }
 export function probe(policy: Policy, seed = 1) {
   Math.random = seeded(1000 + seed); const rnd = seeded(seed);
-  const g = new Game(); let clock = 0, loss = 0, holding = 0, firstThreat: number | null = null, battles = 0, lostBattles = 0;
+  const g = new Game(); let clock = 0, loss = 0, holding = 0, firstThreat: number | null = null, battles = 0, lostBattles = 0, firstStakeLost: boolean | null = null;
   const warn: number[] = [];
   while (clock < WINDOW && battles < 12) {
     battles++; shop(g); g.dispatch({ type: 'start' } as any); let next = 0.5 + rnd() * 0.5, due = 0;
@@ -40,15 +40,16 @@ export function probe(policy: Policy, seed = 1) {
       loss += Math.max(0, hp0 - g.state.playerHp);
     }
     if (g.state.phase === 'lost') lostBattles++;
+    if (firstStakeLost === null && (g.state.phase === 'won' || g.state.phase === 'lost')) firstStakeLost = g.state.phase === 'lost';
     if (g.state.phase === 'won' || g.state.phase === 'lost') g.dispatch({ type: g.state.phase === 'won' ? 'next' : 'retry' } as any);
   }
-  return { loss: Math.round(loss), holding, firstThreat, warn, battles, lostBattles };
+  return { loss: Math.round(loss), holding, firstThreat, warn, battles, lostBattles, firstStakeLost: firstStakeLost === true };
 }
 
 export const SEEDS = [1, 2, 3, 4, 5, 6];
 if (import.meta.url === `file://${process.argv[1]}`) {
-const avg = (p: Policy) => { const rs = SEEDS.map((s) => probe(p, s)); return { ...rs[0], loss: Math.round(rs.reduce((a, x) => a + x.loss, 0) / rs.length), warn: rs.flatMap((x) => x.warn) }; };
+const avg = (p: Policy) => { const rs = SEEDS.map((s) => probe(p, s)); return { ...rs[0], loss: Math.round(rs.reduce((a, x) => a + x.loss, 0) / rs.length), warn: rs.flatMap((x) => x.warn), firstStakeLost: rs.filter((x) => x.firstStakeLost).length > rs.length / 2 }; };
 const r = { idle: avg('idle'), attentive: avg('attentive'), spam: avg('spam') };
 console.log(JSON.stringify({ windowSec: WINDOW, firstThreatSec: r.idle.firstThreat, holding: r.idle.holding, warnSec: r.idle.warn,
-  policies: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { loss: v.loss, battles: v.battles, lostBattles: v.lostBattles }])) }));
+  policies: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, { loss: v.loss, battles: v.battles, lostBattles: v.lostBattles, firstStakeLost: v.firstStakeLost }])) }));
 }

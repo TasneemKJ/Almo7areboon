@@ -1,5 +1,6 @@
 import {Game} from '../src/game/simulation.ts';
 import {defaultProfile} from '../src/game/save.ts';
+import {chargerHoldDue} from '../src/game/first-push.ts';
 import {createChronicle,ROUTES,type RouteId} from '../src/game/chronicle.ts';
 import type {Profile,UnitKind} from '../src/game/types.ts';
 export function preparedChronicleProfile():Profile {
@@ -17,6 +18,7 @@ export function simulateChronicle(route:RouteId,profile=preparedChronicleProfile
   if(game.state.time>18&&!game.state.skillsUsed.includes('food'))game.dispatch({type:'skill',skill:'food'});
   if(game.state.units.filter(u=>u.side==='enemy').length>=4&&!game.state.skillsUsed.includes('freeze'))game.dispatch({type:'skill',skill:'freeze'});
   if(game.state.time>44&&game.state.units.filter(u=>u.side==='enemy').length>=3&&!game.state.skillsUsed.includes('meteor'))game.dispatch({type:'skill',skill:'meteor'});
+  if(chargerHoldDue(game.state)&&!game.state.lateCharges)game.dispatch({type:'order',order:'hold'});
   game.step(1/60);
  }
  return game;

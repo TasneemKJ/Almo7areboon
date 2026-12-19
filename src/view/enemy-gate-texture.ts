@@ -3,7 +3,7 @@ import type Phaser from 'phaser';
 /** Phaser.CANVAS. That renderer (every iPhone) ignores setTint, so the enemy's red is painted into a copy once. */
 const CANVAS_RENDERER=1;
 export type Tone='red'|'hit'|'ice';
-const TONES:Record<Tone,string>={red:'#ebad9e',hit:'#fff9db',ice:'#91e5f0'};
+const TONES:Record<Tone,string>={red:'#ebad9e',hit:'#fff4d6',ice:'#91e5f0'};
 function paintedCopy(scene:Phaser.Scene,key:string,suffix:Tone,colour:string):string {
   if(scene.renderer?.type!==CANVAS_RENDERER)return key;
   const red=`${key}-${suffix}`;
@@ -13,9 +13,8 @@ function paintedCopy(scene:Phaser.Scene,key:string,suffix:Tone,colour:string):st
   if(!copy)return key;
   const c=copy.context;
   c.drawImage(source,0,0);
-  const fill=suffix==='hit';
-  c.globalCompositeOperation=fill?'source-atop':'multiply';c.fillStyle=colour;c.fillRect(0,0,source.width,source.height);
-  if(!fill){c.globalCompositeOperation='destination-in';c.drawImage(source,0,0);}
+  c.globalCompositeOperation='multiply';c.fillStyle=colour;c.fillRect(0,0,source.width,source.height);
+  c.globalCompositeOperation='destination-in';c.drawImage(source,0,0);
   for(const name of sheet.getFrameNames()){const f=sheet.get(name);copy.add(name,0,f.cutX,f.cutY,f.cutWidth,f.cutHeight);}
   copy.refresh();
   return red;

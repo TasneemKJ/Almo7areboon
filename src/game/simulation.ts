@@ -81,7 +81,7 @@ export class Game implements GamePort {
     this.rewardRemainder = 0;
     this.playerLane = 0;
     this.enemyLane = 0;
-    return { orders: createBattleOrders(), chronicle: createChronicleBattle(this.profile), stats: battleStats(), phase: 'ready', paused: false, time: 0, food: Math.min(99,legacyEffects(this.profile.legacy).startingFood+chronicleStartingFood(this.profile)+(rallyLevel(this.profile)?RALLY_FOOD:0)), playerHp, playerMaxHp: playerHp, enemyHp, enemyMaxHp: enemyHp, units: [], wave: 0, totalWaves: this.encounter.waves.length, earned: 0, freezeUntil: 0, skillsUsed: [] };
+    return { orders: createBattleOrders(), chronicle: createChronicleBattle(this.profile), stats: battleStats(), phase: 'ready', paused: false, time: 0, food: Math.min(99,legacyEffects(this.profile.legacy).startingFood+chronicleStartingFood(this.profile)+((chargerBattle(this.profile)&&(!this.profile.chronicle?.enabled||(this.profile.chronicle.route==='road'&&!this.profile.chronicle.expedition))?0:rallyLevel(this.profile))?RALLY_FOOD:0)), playerHp, playerMaxHp: playerHp, enemyHp, enemyMaxHp: enemyHp, units: [], wave: 0, totalWaves: this.encounter.waves.length, earned: 0, freezeUntil: 0, skillsUsed: [] };
   }
 
   private buildEncounter(): void { const base = companyEncounter(this.profile, chronicleEncounter(encounterForAge(this.profile.enemyAge),this.profile.chronicle!,this.profile.enemyAge)); this.encounter = this.state?.dusk ? duskEncounter(base) : base; this.schedule = scheduledSpawns(this.encounter); if (this.state) this.state.totalWaves = this.encounter.waves.length; }

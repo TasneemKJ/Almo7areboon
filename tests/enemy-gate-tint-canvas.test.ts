@@ -45,7 +45,7 @@ test('on canvas a struck or frozen troop swaps to a painted copy and back',()=>{
   const s={renderer:{type:1},textures:{exists:(k:string)=>keys.has(k),get:()=>({getSourceImage:()=>({width:768,height:192}),getFrameNames:()=>[]}),createCanvas:(k:string)=>{keys.add(k);return {context,refresh(){},add(){}};}}};
   const body={scene:s,texture:{key:'army'},frame:{name:'3'},setTexture(k:string,f:string){body.texture.key=k;assert.equal(f,'3');}};
   toneTroop(body as never,'hit');assert.equal(body.texture.key,'army-hit');
-  assert.deepEqual(ops,['source-atop','#fff9db']);
+  assert.deepEqual(ops,['multiply','#fff4d6','destination-in']);
   toneTroop(body as never,'ice');assert.equal(body.texture.key,'army-ice');
   toneTroop(body as never,'red');assert.equal(body.texture.key,'army-red');
   toneTroop(body as never,null);assert.equal(body.texture.key,'army');

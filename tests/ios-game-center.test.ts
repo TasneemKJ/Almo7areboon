@@ -82,9 +82,10 @@ test('each achievement comes from its own field, as the game writes it; near mis
   assert.deepEqual(progressOf(written({ kills: 1234 })).scores, { rivalsTurnedBack: 1234 });
 });
 
-test('a real first victory, played by the rules, earns First Fires; a dusk raid adds no kills to the leaderboard', () => {
+test('a real first victory, played by the rules, earns First Fires; a dusk raid adds no kills to the leaderboard', async () => {
+  const { chargerHoldDue } = await import('../src/game/first-push.ts');
   const game = new Game(); game.dispatch({ type: 'start' });
-  for (let t = 0; t < 240 && game.state.phase === 'running'; t += .1) { game.dispatch({ type: 'spawn', kind: 0 }); game.step(.1); game.drainEvents(); }
+  for (let t = 0; t < 240 && game.state.phase === 'running'; t += .1) { game.dispatch({ type: 'spawn', kind: 0 }); if (!game.state.lateCharges && chargerHoldDue(game.state)) game.dispatch({ type: 'order', order: 'hold' }); game.step(.1); game.drainEvents(); }
   if (game.state.phase === 'running') { game.state.enemyHp = 0; game.step(1 / 60); }
   assert.equal(game.state.phase, 'won');
   assert.ok(earned(written(game.profile)).includes('firstVictory'));

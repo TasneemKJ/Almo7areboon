@@ -57,7 +57,7 @@ export function poseTroop(body:ImageOrFallback,f:TroopFrame):void {
    body.setAngle(pose.angle*direction+gesture.angle*direction+recoil.angle);body.setScale(scale*density*gesture.sx*arrival.sx,scale*density*gesture.sy*arrival.sy).setFlipX(direction<0);
    body.setPosition(x+recoil.x+(gesture.forward+arrival.forward)*direction,y-(state.paused?0:pose.lift)-gesture.lift-arrival.lift+recoil.y);
   }
-  if(unit.hitFlash>.105)body.setTintFill(0xfff9db);else if(unit.hitFlash>0)body.setTint(0xfff1cc);else if(frozen)body.setTint(0x91e5f0);else if(unit.storyShadow)body.setTint((state.chronicle?.revealUntil??0)>state.time?0xd4e3bc:0xb8b8d1);else if(sideTint(unit.side)!==null)body.setTint(sideTint(unit.side)!);else body.clearTint();
+  if(unit.hitFlash>.105)body.setTint(0xfff4d6);else if(unit.hitFlash>0)body.setTint(0xfff1cc);else if(frozen)body.setTint(0x91e5f0);else if(unit.storyShadow)body.setTint((state.chronicle?.revealUntil??0)>state.time?0xd4e3bc:0xb8b8d1);else if(sideTint(unit.side)!==null)body.setTint(sideTint(unit.side)!);else body.clearTint();
   toneTroop(body,unit.hitFlash>.105?'hit':frozen?'ice':restTone(body.texture.key,unit.side));
  }else{
   body.setPosition(verdict?x+recoil.x+verdict.forward*facingDirection:x+recoil.x+(gesture.forward+arrival.forward)*direction,verdict?y-verdict.lift+recoil.y:y-gesture.lift-arrival.lift+recoil.y).setScale(facingDirection*perspective.scale*(verdict?verdict.sx:gesture.sx*arrival.sx),perspective.scale*(verdict?verdict.sy:gesture.sy*arrival.sy)).setAngle(verdict?verdict.angle*facingDirection+recoil.angle:pose.angle*direction+gesture.angle*direction+recoil.angle);

@@ -20,11 +20,12 @@ function battle(hold: boolean, enemyAge = 0) {
   return { g, seen, held, struck };
 }
 
-test('battle 1 sends one charger that guards alone cannot stop: it takes a quarter of the gate, never the last blow', () => {
+test('battle 1 sends one charger that guards alone cannot stop: ignoring Hold fatally breaches the gate', () => {
   const { g, seen, struck } = battle(false);
   assert.ok(seen, 'a charger takes the field');
-  assert.equal(struck, Math.round(g.state.playerMaxHp * CHARGER.share));
-  assert.equal(g.state.phase, 'won');
+  assert.equal(struck, g.state.playerMaxHp);
+  assert.equal(g.state.playerHp, 0);
+  assert.equal(g.state.phase, 'lost');
 });
 
 test('a Hold cast on the cue stops the charger at the line and keeps the gate whole', () => {

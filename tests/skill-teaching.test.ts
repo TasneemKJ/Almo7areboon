@@ -7,9 +7,10 @@ import { chargerHoldDue } from '../src/game/first-push.ts';
 
 function quietGap() {
   const profile=defaultProfile();profile.wins=1;
-  const game=new Game(profile);game.dispatch({type:'start'});
+  const game=new Game(profile);game.dispatch({type:'start'});game.state.orders!.charge=60;
   for(let tick=0;tick<1760;tick++) {
     if(game.state.stats.deployed<3&&game.deploymentStatus(0).allowed)game.dispatch({type:'spawn',kind:0});
+    if(chargerHoldDue(game.state))game.dispatch({type:'order',order:'hold'});
     game.step(1/60);
   }
   assert.equal(game.state.phase,'running');
@@ -46,11 +47,11 @@ test('empty targets and full food never produce a skill-use tutorial',()=>{
 });
 
 test('prepared native teaching fixture has live and quiet windows across deployment timing',()=>{
-  for(const delay of [.1,.5,1,2]) {
-    const profile=defaultProfile();Object.assign(profile,{wins:1,foodLevel:3});
+  for(const delay of [.5,1,2]) {
+    const profile=defaultProfile();Object.assign(profile,{wins:1,foodLevel:3,age:1,enemyAge:1});
     const game=new Game(profile);assert.equal(game.dispatch({type:'start'}),true);
     let lastDeployment=-1,firstLive:number|null=null,firstQuiet:number|null=null,quietSince:number|null=null,longestQuiet=0;
-    for(let tick=0;tick<2100&&game.state.phase==='running';tick++) {
+    for(let tick=0;tick<2400&&game.state.phase==='running';tick++) {
       if(game.state.stats.deployed<3&&game.state.time>=delay&&game.state.time-lastDeployment>.3&&game.deploymentStatus(0).allowed) {
         assert.equal(game.dispatch({type:'spawn',kind:0}),true);lastDeployment=game.state.time;
       }

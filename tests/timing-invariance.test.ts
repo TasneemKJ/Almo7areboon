@@ -7,6 +7,7 @@ function run(partition: (frame: number) => number, pauses = false): string {
   const profile = defaultProfile();
   profile.unlocked = [true, true, true];
   profile.foodLevel = 10;
+  profile.timeline = 2;
   const game = new Game(profile);
   game.dispatch({ type: 'start' });
   for (let kind = 0; kind < 3; kind++) game.dispatch({ type: 'spawn', kind: kind as 0 | 1 | 2 });

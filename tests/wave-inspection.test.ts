@@ -17,7 +17,7 @@ test('six real opponent schedules expose the actual next composition and battle-
 });
 test('actual forthcoming volley and bulwark teach existing counters rather than guaranteed wins',()=>{
  for(const [age,intent,copy] of [[0,'bulwark','Ranged troops deal extra damage to heavy enemies'],[1,'volley','Melee guards take less damage from ranged enemies']] as const){
-  const p=defaultProfile();p.enemyAge=age;p.baseLevel=100;const g=new Game(p);g.dispatch({type:'start'});
+  const p=defaultProfile();p.enemyAge=age;p.timeline=2;p.baseLevel=100;p.chronicle!.enabled=false;const g=new Game(p);g.dispatch({type:'start'});
   for(let n=0;n<3000&&g.state.phase==='running'&&g.waveStatus().preview?.intent!==intent;n++)g.step(1/60);
   assert.equal(g.waveStatus().preview?.intent,intent);assert.ok(waveInspectionHtml(g.waveStatus()).includes(copy));
  }
