@@ -224,6 +224,7 @@ class Battlefield extends Phaser.Scene {
     this.effects.floatText(x+40,this.layout.groundY-70,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
    }
    if(e.type==='win'||e.type==='lose')this.aftermath={phase:e.type==='win'?'won':'lost',at:this.clock};
+   if(e.type==='win'||e.type==='lose')this.effects.addTrauma(.85);
    if(e.storyCue){
     const words:Partial<Record<NonNullable<GameEvent['storyCue']>,string>>={'bell-warning':tr('THE BELL WAKES','الجرس يستيقظ'),'bell-stilled':tr('STILLED','سكت الجرس'),shatter:tr('SHATTER','تحطّم'),captain:game.profile.chronicle?.captain==='gatekeeper'?tr('STAND TOGETHER','كتفاً إلى كتف'):tr('BORROWED DAWN','فجرٌ مستعار'),rally:tr('TOGETHER','معاً'),rescued:tr('COME HOME','عُد إلى البيت')};
     if(words[e.storyCue])this.effects.floatText(x,y-50,words[e.storyCue]!,'#e5d4ad',e.storyCue==='captain');
@@ -253,7 +254,7 @@ class Battlefield extends Phaser.Scene {
     // A heavy falling is the loudest thing on the field: wider dust, a second ring and a short low shake (none when reduced).
     this.effects.emit(x,y-10,18,e.side==='player'?0x82cce8:0xe6b388,true,.7,e.lane??1);this.effects.emit(x,y-16,8,0xf4e6c2,false,.45,e.lane??1);
     this.effects.flare(x,y-14,34,e.side==='player'?0x5ccfff:0xff8a50,.38);this.effects.ring(x,y-6,e.side==='player'?0x82cce8:0xf0c08a,30);
-    this.effects.cameraKick(70,.0016,2);
+    this.effects.cameraKick(70,.0016,2);this.effects.hitStop.triggerJuice(.04,this.reduce);this.effects.addTrauma(.15);
     return;
    }
    if(e.type==='death'){this.effects.emit(x,y-12,9,e.side==='player'?0x82cce8:0xe6b388,true,.52,e.lane??1);this.effects.flare(x,y-14,18,e.side==='player'?0x5ccfff:0xff8a50,.3);this.effects.ring(x,y-8,e.side==='player'?0x82cce8:0xe6b388,15);}

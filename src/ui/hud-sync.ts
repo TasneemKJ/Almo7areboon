@@ -22,16 +22,27 @@ export interface HudView {
  manualPaused:boolean;
 }
 
+function popEl(el:HTMLElement,reduced:boolean):void {
+ if(reduced||typeof el.classList?.remove!=='function')return;
+ el.classList.remove('hud-pop');
+ void el.offsetWidth;
+ el.classList.add('hud-pop');
+}
+
 function syncEconomy({root,$,game,money,coin,manualPaused}:HudView):void {
- const p=game.profile,s=game.state;
+ const p=game.profile,s=game.state,reduced=root.dataset.motion==='reduced';
  $('world').dataset.phase=s.phase;
  updateOrderBanner($('order-banner'),s);
  const artStyle=storybookArt(p.age)?'storybook':'legacy';
  if(root.dataset.artStyle!==artStyle)root.dataset.artStyle=artStyle;
-  textIfChanged($('coins'),money(p.coins));textIfChanged($('gems'),money(p.gems));
+  const coinsEl=$('coins'),nextCoins=money(p.coins);
+  if(coinsEl.textContent!==nextCoins){coinsEl.textContent=nextCoins;popEl(coinsEl,reduced);}
+  textIfChanged($('gems'),money(p.gems));
   textIfChanged($('timeline'),tr(`TIMELINE ${p.timeline} · BATTLE ${p.enemyAge+1}`,`الخطّ الزمني ${p.timeline} · المعركة ${p.enemyAge+1}`));textIfChanged($('age-title'),chapterPresentation(p.enemyAge).title);
   textIfChanged($('scene-name'),chapterPresentation(p.enemyAge).subtitle);
-  textIfChanged($('food-count'),Math.floor(s.food).toString());$('food-fill').style.width=`${s.food>=99?100:(s.food%1)*100}%`;
+  const foodEl=$('food-count'),nextFood=Math.floor(s.food).toString();
+  if(foodEl.textContent!==nextFood){foodEl.textContent=nextFood;popEl(foodEl,reduced);}
+  $('food-fill').style.width=`${s.food>=99?100:(s.food%1)*100}%`;
   textIfChanged($('production'),`${foodRate(p).toFixed(2)}${tr('/sec','/ث')}`);
   const food=game.upgradeStatus('food'),base=game.upgradeStatus('base');
   // Arabic reads right to left, so the "becomes" arrow points left.

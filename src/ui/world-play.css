@@ -129,3 +129,6 @@
 .field-food.sack-ready .icon{animation:field-food-breathe 1.8s ease-in-out infinite}
 @keyframes field-food-breathe{0%,100%{filter:drop-shadow(0 0 0 #ffd27a00)}50%{filter:drop-shadow(0 0 6px #ffd27acc)}}
 [data-motion=reduced] .field-ripple,[data-motion=reduced] .field-dust i,[data-motion=reduced] .field-food.sack-ready .icon{animation:none;opacity:.8}
+@keyframes hud-pop{0%{transform:scale(1.08,.92)}100%{transform:scale(1)}}
+.hud-pop{animation:hud-pop 180ms cubic-bezier(.34,1.56,.64,1)}
+[data-motion=full] [data-unit]:active:not(:disabled){transform:scale(1.08,.92)}

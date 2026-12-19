@@ -99,3 +99,4 @@ Gate: `npm test` (`tests/banner-gesture.test.ts`); `npm run review:mobile-touch`
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
 - locked v1.1 · 2026-12-19: owner-approved hit-flash change from flat cream fill (setTintFill 0xfff9db) to warm multiplicative tint (setTint 0xfff4d6) preserving ink line detail (WebGL and Canvas).
+- 2026-12-19 (owner-approved juice pass): added tiered trauma² camera micro-shake (`0.15` clash / `0.45` heavy-gate / `0.85` fort break) in `src/view/camera-impulses.ts` + `src/view/action-echoes.ts`, budgeted hit-stop (`40 ms` elite kill / `90 ms` fort breach, `0.4 s` cooldown, monotonic `id` restoring `timeScale = 1.0`) in `src/view/battlefield-effects.ts`, and `hud-pop` (`1.08/0.92 -> 1.0` ease-out-back) on recruit/gold/food in `src/ui/world-play.css` + `src/ui/hud-sync.ts`, all gated by `reducedMotion`.

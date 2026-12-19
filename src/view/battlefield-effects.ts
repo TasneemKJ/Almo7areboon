@@ -32,7 +32,7 @@ export function createBattlefieldEffects(host:EffectsHost,layers:{fx:Phaser.Game
  const cues=createCues(host,layers);
  const {emit,ring,flare,floatText}=particles;
  let baseHit:Record<Side,number>={player:0,enemy:0};
- let stop=0,cool=0,stops=0;
+ let stop=0,cool=0,stops=0,stopId=0;
  const fallen=new DeathVisuals();
  function baseImpact(x:number,y:number,amount:number,heavy:boolean,targetSide:Side,targetAge:number):void {
    baseHit[targetSide]=.18;
@@ -44,13 +44,13 @@ export function createBattlefieldEffects(host:EffectsHost,layers:{fx:Phaser.Game
    ring(x,y,targetSide==='player'?0x8fe7f0:0xffbb8b,heavy?29:18);
    flare(x,y,heavy?34:22,targetSide==='player'?0x7fdcff:0xffa060,heavy?.34:.24);
    if(amount>0)floatText(x,y-17,compactNumber(amount),'#fff1c8',false,heavy);
-   if(heavy)answers.cameraKick(55,.0012,1);
+   if(heavy){answers.cameraKick(55,.0012,1);answers.addTrauma(.45);}
   }
  function impact(x:number,y:number,amount:number,age:number,kind:Unit['kind'],side:Side,heavy=kind===2):void {
    cues.pushImpactCue({x,y,age,kind,side,life:heavy?.3:.24,max:heavy?.3:.24});
    emit(x,y+4,heavy?8:4,side==='player'?0xf6dca8:0xff9b71,true,heavy?.38:.24);
    if(!host.reduce()){
-    if(heavy){ring(x,y+2,0xffe49c,17);answers.cameraKick(42,.0009,1);}
+    if(heavy){ring(x,y+2,0xffe49c,17);answers.cameraKick(42,.0009,1);answers.addTrauma(.15);}
     else ring(x,y+2,side==='player'?0xf6e6b8:0xffb38a,10);
    }
    flare(x,y,heavy?24:14,side==='player'?0xbfefff:0xffc890,heavy?.26:.18);
@@ -71,7 +71,7 @@ export function createBattlefieldEffects(host:EffectsHost,layers:{fx:Phaser.Game
    marks.rewardEvidence(particles.floaters());
  }
  function reset(reason:'motion'|'scene'='scene'):void {
-  stop=0;cool=0;answers.reset();delete host.canvas().dataset.battleOrder;baseHit={player:0,enemy:0};
+  stop=0;cool=0;stopId++;answers.reset();delete host.canvas().dataset.battleOrder;baseHit={player:0,enemy:0};
   marks.reset(reason,cues.pendingMemories());
   delete host.canvas().dataset.battlefieldMemoryPending;
   for(const g of groundFx)g.clear();
@@ -83,13 +83,16 @@ export function createBattlefieldEffects(host:EffectsHost,layers:{fx:Phaser.Game
   baseHit:(side:Side)=>baseHit[side],
   pushImpactCue:cues.pushImpactCue,pushAttackCue:cues.pushAttackCue,pushBolt:cues.pushBolt,
   cueSnapshot:cues.snapshot,
-  /** Hit-stop: a heavy blow freezes the scene for about 50 ms, at most twice a second. */
+  /** Hit-stop: a heavy blow freezes the scene (40 ms elite kill / 90 ms fort breach), at most once per 0.4 s. */
   hitStop:{
    get count():number {return stops;},
    get remaining():number {return stop;},
    get cooldown():number {return cool;},
-   trigger():boolean {if(cool>0)return false;stop=.05;cool=.5;stops++;if(host.webdriver?host.webdriver():navigator.webdriver)host.canvas().dataset.hitStops=String(stops);return true;},
-   cancel():void {stop=0;cool=0;},
+   get id():number {return stopId;},
+   get timeScale():number {return stop>0?0:1;},
+   trigger():boolean {if(cool>0)return false;stop=.05;cool=.5;stops++;stopId++;if(host.webdriver?host.webdriver():navigator.webdriver)host.canvas().dataset.hitStops=String(stops);return true;},
+   triggerJuice(duration=.04,reduced=host.reduce()):boolean {if(reduced||cool>0)return false;stop=duration;cool=.4;stops++;stopId++;if(host.webdriver?host.webdriver():navigator.webdriver)host.canvas().dataset.hitStops=String(stops);return true;},
+   cancel():void {stop=0;cool=0;stopId++;},
    /** Cools the limiter and reports whether this frame is frozen. */
    frozen(dt:number):boolean {
     if(cool>0)cool=Math.max(0,cool-dt);
