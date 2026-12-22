@@ -1,0 +1,10 @@
+{
+ "chapter2": {
+  "is": "The first screen after pressing continue, chapter two ready",
+  "from": "chapter2-ready",
+  "start": "tap(/^\\s*(تابع|Continue)/)",
+  "until": "![...document.querySelectorAll('button')].some(b=>b.offsetParent&&/^\\s*(تابع|Continue)/.test(b.innerText))",
+  "max": 10,
+  "settle": 2500
+ }
+}
