@@ -1,10 +1,10 @@
 // The pressure probe (studio kit/PRESSURE.md): the first 240 s of fighting from a fresh save (battle 1, then the next
 // battles), under three policies, by the game's own rules. Loss = gate strength lost; holding = the gate's full strength.
-// warnSec = for each gate strike by a charger, the seconds a Hold could still stop him (chargerHoldDue) before it landed.
+// warnSec = for each gate strike, the seconds the right order could still be given (answerDue) before it landed.
 //   node --experimental-strip-types tools/pressure-probe.ts      prints one JSON line for the studio's tools/pressure-probe.mjs
 import { Game } from '../src/game/simulation.ts';
 import { canIssueOrder } from '../src/game/battle-orders.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { answerDue } from '../src/game/first-push.ts';
 import { unlockCost } from '../src/game/data.ts';
 
 const WINDOW = 240, STEP = 0.1;
@@ -27,8 +27,8 @@ export function probe(policy: Policy, seed = 1) {
     holding = Math.max(holding, g.state.playerMaxHp);
     while (g.state.phase === 'running' && clock < WINDOW) {
       const s = g.state;
-      if (chargerHoldDue(s)) due += STEP;
-      if (policy === 'attentive' && chargerHoldDue(s)) g.dispatch({ type: 'order', order: 'hold' } as any);
+      if (answerDue(s)) due += STEP;
+      if (policy === 'attentive' && answerDue(s)) g.dispatch({ type: 'order', order: answerDue(s)! } as any);
       if (policy === 'spam') for (const o of rnd() < 0.5 ? ['hold', 'advance'] : ['advance', 'hold']) if (canIssueOrder(s, o as any) && g.dispatch({ type: 'order', order: o } as any)) break; // every order the moment it is ready, either one
       if (s.time >= next) { const k = g.profile.unlocked[1] && Math.floor(s.time) % 2 ? 1 : 0; if (g.deploymentStatus(k as any).allowed) g.dispatch({ type: 'spawn', kind: k } as any); next = s.time + 0.5 + rnd() * 0.5; }
       const hp0 = s.playerHp; g.step(STEP); clock += STEP;

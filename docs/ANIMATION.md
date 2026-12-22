@@ -1,5 +1,5 @@
 # Almo7areboon animation bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 How things move frame by frame, and how long each moment lasts. Every concrete value names the file and the
 constant or function it comes from. Hidden `check:` tags hold exact text in that file. Game feel (hit-stop, camera
@@ -43,6 +43,12 @@ simulation: recoil, lift and lean are view-only (`src/view/combat-choreography.t
 <!-- check: src/view/recruit-arrival.ts :: export const ARRIVAL_FOR=.3; -->
 <!-- check: src/game/smithy.ts :: export const BLADE_HOLD_MS = 3500, BLADE_LAST_MS = 450; -->
 <!-- check: src/ui/count-up.ts :: export const COUNT_UP_MS = 800; -->
+
+Battle 1's signs (2026-12-23, the shipped thrower and rider strips, no new art): both hold the raised-arm frame while they
+get ready. The thrower stands on his own gate for 6 s, then three stones fly; the rider waits 3 s before his gate on the
+near lane while his beast sinks and paws the ground, then charges. One sign at a time. Look: `scripts/look-signs.mjs`.
+<!-- check: src/view/battlefield-troop-paint.ts :: export const SIGN_THROWER={x:372,lift:64,tip:-9,tipUp:34}; -->
+<!-- check: src/game/first-push.ts :: rest: 2, ready: 3, draw: 6, speed: 160, share: 0.5 } as const; -->
 
 ## 4. The opening tale
 - Three beats (`INTRO_BEATS`, `src/ui/intro-screen.ts`): dusk 3.8 s, rival 3.7 s, gather 3.8 s, then a 0.7 s settle
@@ -90,3 +96,4 @@ Gate: `npm test` (`tests/battle-termination.test.ts`, `tests/count-up.test.ts`).
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.1 · 2026-12-23: battle 1's two signs (bible locks delegated by the owner, 2026-12-21).

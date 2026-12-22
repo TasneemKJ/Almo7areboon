@@ -269,7 +269,7 @@ test('invalid candidate never changes the baseline or either stored copy', async
 
 test('schema-4 settled ledger and receipt persist together through guarded import, conflict and temporary play', async () => {
   const { restoreBackupWithSave, exportBackup, importBackup } = await import('../src/game/backup.ts');
-  const { chargerHoldDue } = await import('../src/game/first-push.ts');
+  const { answerDue } = await import('../src/game/first-push.ts');
   const storage = new MemoryStorage(), locks = new ExclusiveLocks(), session = create({storage,locks});
   await session.acquire();
   try {
@@ -277,7 +277,7 @@ test('schema-4 settled ledger and receipt persist together through guarded impor
     for(let tick=0;tick<18000 && g.state.phase==='running';tick++) {
       if(g.state.time>=8)g.dispatch({type:'skill',skill:'food'});
       if(g.state.time>=10)g.dispatch({type:'spawn',kind:0});
-      if(!g.state.lateCharges&&chargerHoldDue(g.state))g.dispatch({type:'order',order:'hold'});
+      if(!g.state.lateCharges&&answerDue(g.state)) g.dispatch({ type: 'order', order: answerDue(g.state)! });
       if(g.state.time>=33&&g.state.units.filter(u=>u.side==='enemy'&&u.hp>0).length>=3)g.dispatch({type:'skill',skill:'meteor'});
       if(g.state.time>=44)g.dispatch({type:'skill',skill:'freeze'});
       g.step(1/60);

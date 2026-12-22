@@ -8,13 +8,11 @@ export interface MasteryAward { record: ChapterMasteryRecord; eligibleMask: numb
 export interface ChapterMasteryView { record: ChapterMasteryRecord; thirdTitle: string; thirdRequirement: string; remainingCoins: number; remainingGems: number; }
 export interface ObjectiveProgress { value: number; target: number; comparison: 'at-most' | 'at-least'; unit: 'seconds' | 'roles' | 'skills' | 'enemies' | 'deployments'; }
 export interface AdvanceStatus { allowed: boolean; reason: 'available' | 'running' | 'uncleared' | 'complete' | 'invalid'; target: 'battle' | 'timeline' | 'none'; nextBattle: number | null; }
-// The first battle's timed seal (2026-12-08). At 75 s every way of tapping guards earned it, so the first battle never
-// asked for anything. In the siege (the first battle's default) guard taps alone win in 42-49 s and guards with one Advance order in 36-41 s (40 seeds,
-// scripts/qa-gate/level1-sim.ts); the fastest guard tapping wins at 41-42 s (browser look 2026-12-08: 0:41), with
-// Advance 37-38.4 s at any tap pace. So 40 s makes the seal the first battle's lesson: issue an order. The other chronicle
+// The first battle's timed seal. Since 2026-12-23 the siege speaks in signs (first-push.ts), so every win has used orders;
+// the seal now asks for right answers at a steady pace. With the real players' hands (tests/two-signs-2026-12-23.test.ts)
+// a player who knows both signs wins in 42 s (steady) to 44 s (slow bursts) at the median: 48 s. The other chronicle
 // objectives keep 75 s: the courtyard watch lasts 75 s and earns the seal on time.
-// 2026-12-08: the charger (first-push.ts) moved guard-only wins to 39-47 s (median 41.9) and Advance to 36.7-45 (37.3): 39 s.
-export const FIRST_BATTLE_SEAL_SECONDS = 39, CHRONICLE_SEAL_SECONDS = 75;
+export const FIRST_BATTLE_SEAL_SECONDS = 48, CHRONICLE_SEAL_SECONDS = 75;
 type Objective = string | null;
 const sealSeconds = (objective: Objective) => objective && objective !== 'siege' ? CHRONICLE_SEAL_SECONDS : FIRST_BATTLE_SEAL_SECONDS;
 /** The chronicle objective the next battle will have (as chronicle-combat.ts picks it), or null for a plain battle. */

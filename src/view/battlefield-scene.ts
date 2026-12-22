@@ -23,6 +23,7 @@ import {tr} from '../game/locale.ts';
 import {createBattlefieldAtmosphere} from './battlefield-atmosphere.ts';
 import {paintBaseDamage,paintHealthBars,paintOrders} from './battlefield-overlays.ts';
 import {tint,xAt} from './battlefield-types.ts';
+import {SIGN_THROWER} from './battlefield-troop-paint.ts';
 import type {BattleState,GameEvent,GamePort,Side,Phase} from '../game/types';
 
 export interface SceneHost {
@@ -218,10 +219,14 @@ class Battlefield extends Phaser.Scene {
    }
    if(e.type==='charger'){
     // Battle 1's charger (game/first-push.ts): its run, the Hold that stops it, the blow on the gate.
-    if(e.outcome==='charging'){this.effects.floatText(xAt(Math.min(e.x??500,690)),y-58,tr('HE RUNS FOR YOUR GATE','يندفع نحو بوّابتك'),'#f0b98a',false);this.effects.ring(x,y-10,0xf0b98a,22);return;}
+    // A sign names the threat, never its answer; the thrower's words sit over the enemy gate.
+    const thrower=e.sign==='draw';
+    if(e.outcome==='charging'){this.effects.floatText(xAt(Math.min(e.x??500,690)),thrower?this.layout.groundY-174:y-66,thrower?tr('A THROWER ON THE GATE','رامٍ فوق البوّابة'):e.sign?tr('A RIDER GETS READY','فارسٌ يتأهّب'):tr('HE RUNS FOR YOUR GATE','يندفع نحو بوّابتك'),'#f0b98a',false);if(thrower)return;this.effects.ring(x,y-10,0xf0b98a,22);return;}
+    if(e.outcome==='stopped'&&thrower){this.effects.floatText(330,this.layout.groundY-118,tr('HE CLIMBS DOWN','نزل الرامي'),'#f0ce87',false);return;}
     if(e.outcome==='stopped'){this.effects.floatText(x,y-50,tr('STOPPED AT THE LINE','توقّف عند الصفّ'),'#a9dfdc',false);this.effects.ring(x,y-10,0xa9dfdc,26);this.effects.emit(x,y-12,12,0xa9dfdc,true,.5,e.lane??1);return;}
-    this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,true,'player',game.profile.age);
-    this.effects.floatText(x+40,this.layout.groundY-70,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
+    if(thrower&&!this.reduce)for(let i=0;i<3;i++)this.effects.pushBolt({from:{x:SIGN_THROWER.x-SIGN_THROWER.tip,y:this.layout.groundY-SIGN_THROWER.lift-SIGN_THROWER.tipUp},to:{x:58+i*13,y:this.layout.groundY-18-i*7},life:.42+i*.09,max:.42+i*.09,arc:64+i*8,age:0,kind:1,side:'enemy',heavy:i===0,damage:i===0?e.amount??0:0,targetBase:true,targetAge:game.profile.age});
+    else this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,true,'player',game.profile.age);
+    this.effects.floatText(x+62,this.layout.groundY-122,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
    }
    if(e.type==='win'||e.type==='lose')this.aftermath={phase:e.type==='win'?'won':'lost',at:this.clock};
    if(e.type==='win'||e.type==='lose')this.effects.addTrauma(.85);

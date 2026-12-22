@@ -1,4 +1,5 @@
-import { chargerAhead, chargerHoldDue } from '../game/first-push.ts';
+import { blowTold, chargerAhead, chargerHoldDue } from '../game/first-push.ts';
+import { signLesson } from './first-battle.ts';
 import { CAPTAINS, type MissionObjective } from '../game/chronicle.ts';
 import { ERAS, foodRate, foodUpgradeCost, unlockCost } from '../game/data.ts';
 import { compactNumber } from '../game/format.ts';
@@ -82,8 +83,10 @@ export function battleGuidance(profile: Profile, state: BattleState, preview?: W
   if (state.phase === 'won') return tr('Victory. Continue to the next battle when you are ready.', 'نصر. تابع إلى المعركة التالية متى كنت مستعدّاً.');
   if (state.phase === 'lost') return `${tr('Your coins are safe.','نقودك في أمان.')} ${masteryAdvice(profile,state)}`;
   if (state.paused) return tr('Battle paused. Resume to deploy your army.', 'المعركة متوقّفة. تابع لترسل جيشك.');
+  // Battle 1's signs (first-push.ts): the scene shows the threat; the order that answers it is named only after its blow.
+  const blow = blowTold(state); if (blow) return signLesson(blow);
   // A charger outranks the danger line: it names the cause and the fix (2026-12-09 critic: "a defeat I could not explain").
-  if (chargerAhead(state)) return chargerHoldDue(state)
+  if (!state.signs && chargerAhead(state)) return chargerHoldDue(state)
     ? tr('He nears your line. Tap Hold now to stop him.','يقترب من صفّك. انقر «اثبُت» الآن لتوقفه.')
     : tr('One enemy runs past your guards for the gate. Hold stops him at your line; on Advance the gate stands open.','عدوٌّ يتجاوز حرّاسك نحو البوّابة. «اثبُت» يوقفه عند صفّك، وفي «تقدّم» تبقى البوّابة مكشوفة.');
   if (state.playerHp / state.playerMaxHp <= 0.3) return `${GUIDE.danger()} ${tr('Deploy reinforcements or use a skill.','أرسل المدد أو استعمل مهارة.')}`;

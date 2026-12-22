@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
 import { battleGuidance } from '../src/ui/battle-hud.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { answerDue } from '../src/game/first-push.ts';
 
 function quietGap() {
   const profile=defaultProfile();profile.wins=1;
   const game=new Game(profile);game.dispatch({type:'start'});game.state.orders!.charge=60;
+  game.state.signs={sent:4,order:0,next:0,until:0}; // the waves alone: battle 1's signs (first-push.ts) fill this gap
   for(let tick=0;tick<1760;tick++) {
     if(game.state.stats.deployed<3&&game.deploymentStatus(0).allowed)game.dispatch({type:'spawn',kind:0});
-    if(chargerHoldDue(game.state))game.dispatch({type:'order',order:'hold'});
+    if(answerDue(game.state)) game.dispatch({ type: 'order', order: answerDue(game.state)! });
     game.step(1/60);
   }
   assert.equal(game.state.phase,'running');
@@ -55,7 +56,7 @@ test('prepared native teaching fixture has live and quiet windows across deploym
       if(game.state.stats.deployed<3&&game.state.time>=delay&&game.state.time-lastDeployment>.3&&game.deploymentStatus(0).allowed) {
         assert.equal(game.dispatch({type:'spawn',kind:0}),true);lastDeployment=game.state.time;
       }
-      if(chargerHoldDue(game.state))game.dispatch({type:'order',order:'hold'}); // the player follows the charger's Hold cue (first-push.ts)
+      if(answerDue(game.state)) game.dispatch({ type: 'order', order: answerDue(game.state)! }); // the player follows the charger's Hold cue (first-push.ts)
       const hint=battleGuidance(profile,game.state,game.waveStatus().preview);
       if(/Try a skill:.*Freeze.*Meteor/.test(hint)&&firstLive===null)firstLive=game.state.time;
       if(/^Try a skill: Food Drop\./.test(hint)){

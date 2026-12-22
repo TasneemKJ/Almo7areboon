@@ -11,7 +11,9 @@ test('pressure probe: watching beats idle, blind order spam does not', () => {
   assert.ok(r.firstThreat !== null && r.firstThreat <= 90, `first threat ${r.firstThreat}`);
   assert.ok(idle >= 0.15 * r.holding, `idle loss ${idle}`);
   assert.ok(attentive <= 0.5 * idle, `attentive ${attentive} vs idle ${idle}`);
-  assert.ok(spam >= 0.8 * idle, `spam ${spam} vs idle ${idle}`);
+  // Since 2026-12-23 a sign has two answers, so blind orders are right half the time: mashing is judged by what it costs.
+  assert.ok(spam >= 2 * attentive, `spam ${spam} vs attentive ${attentive}`);
+  assert.ok(seeds.filter((s) => probe('spam', s).firstStakeLost).length >= 3, 'mashing loses the first stake at least half the time');
   assert.equal(r.firstStakeLost, true, 'idle loses the first stake outright');
   assert.equal(probe('attentive', 1).firstStakeLost, false, 'attentive keeps the first stake');
   assert.ok(Math.min(...seeds.flatMap((s) => probe('idle', s).warn)) >= 2, 'every charger cue lasts 2 s or more');

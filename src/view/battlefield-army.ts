@@ -73,6 +73,7 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
    // The dusk raid: raiders show only inside lamplight (game/dusk-raid.ts); outside a raid every view is whole.
    for(const view of units.values())view.body.setAlpha(view.side==='enemy'?duskSight(host.game.state,view.x/.45):1);
    if(host.game.state.dusk)paintDuskLamps(g,h,host.game.state.dusk.lamps,groundY,host.clock(),host.reduce(),host.game.state.phase==='ready');
+   if(navigator.webdriver)host.canvas().dataset.sign=host.game.state.phase==='running'?host.game.state.signs?.now??'':'';
    if(navigator.webdriver)host.canvas().dataset.battlefieldEnemyViews=String([...units.values()].filter(view=>view.side==='enemy').length);
    paintIdleActors(g,idle,host.game.state,host.game.profile,groundY,host.clock(),host.reduce());
    layers.chronicleView.update(host.game.profile,host.game.state,groundY,host.layout().laneGap,host.reduce());

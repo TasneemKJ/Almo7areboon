@@ -144,7 +144,7 @@ export function createFieldController(root:HTMLElement){
     place(enemy,enemyGroupBox(s,target,typeof selected==='number',arena,w,h));enemy.dataset.enemyId=String(target.id);
    }
    if(!running||s.paused||(typeof selected==='number'&&!target)||(selected==='supplies'&&!game.canUseSkill('food'))||(selected==='cover'&&!coverTarget)||(typeof selected==='number'&&!game.canUseSkill('freeze')&&!game.canUseSkill('meteor')))clear();
-   const enemySelected=typeof selected==='number',enemyTeach=!enemySelected&&running&&!s.paused&&p.wins<2&&s.stats.skillsCast===0&&(game.canUseSkill('freeze')||game.canUseSkill('meteor'))&&s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1).length>=3;
+   const enemySelected=typeof selected==='number',enemyTeach=!enemySelected&&running&&!s.paused&&!s.signs&&p.wins<2&&s.stats.skillsCast===0&&(game.canUseSkill('freeze')||game.canUseSkill('meteor'))&&s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1).length>=3;
    enemy.dataset.teachSkill=String(enemyTeach);
    textIfChanged(enemy.querySelector<HTMLElement>('.world-target-name')!,enemySelected?tr('Choose Freeze or Meteor','اختر «التجميد» أو «النيزك»'):tr('Select enemy','اختر عدوّاً'));
    const nextKey=selected===null?'':typeof selected==='string'?selected:'enemy';

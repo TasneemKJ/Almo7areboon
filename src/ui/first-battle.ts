@@ -1,4 +1,4 @@
-import {chargerHoldDue} from '../game/first-push.ts';
+import {blowTold,type Sign} from '../game/first-push.ts';
 import type {Game} from '../game/simulation.ts';
 import type {BattleState,Profile} from '../game/types.ts';
 import {tr} from './i18n.ts';
@@ -22,11 +22,13 @@ export function isFirstBattle(p:Readonly<Profile>,s:Readonly<BattleState>):boole
 }
 
 /** The guide in the first battle: silent, except one short line after 8 s with nothing sent and a soldier affordable,
- * and one when the charger reaches the line while Hold can stop him. */
+ * and, once a sign's blow has landed, the order that answers it. */
+export const signLesson=(sign:Sign):string=>sign==='run'
+ ?tr('The rider struck your gate. Hold stops him at your line.','ضرب الفارس بوّابتك. «اثبُت» يوقفه عند صفّك.')
+ :tr('Stones from the thrower struck your gate. Advance drives him off his own.','أصابت حجارة الرامي بوّابتك. «تقدّم» يُنزله عن بوّابته.');
 export function quietGuidance(game:Game,idleSeconds:number):string {
  const s=game.state,threshold=s.stats.deployed>0?8:IDLE_LINE_SECONDS;
- // The one other line: the charger (game/first-push.ts) at the line while Hold can stop him.
- if(s.phase==='running'&&!s.paused&&chargerHoldDue(s))return tr('He nears your line. Tap Hold now to stop him.','يقترب من صفّك. انقر «اثبُت» الآن لتوقفه.');
+ const blow=blowTold(s);if(s.phase==='running'&&!s.paused&&blow)return signLesson(blow);
  if(s.phase!=='running'||s.paused||!(idleSeconds>=threshold)||!game.deploymentStatus(0).allowed)return '';
  return tr('Tap a troop card below to send a soldier.','اختر بطاقة مقاتل في الأسفل لترسل جندياً.');
 }
