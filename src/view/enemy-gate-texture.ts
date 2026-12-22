@@ -4,7 +4,7 @@ import type Phaser from 'phaser';
 const CANVAS_RENDERER=1;
 export type Tone='red'|'hit'|'ice';
 const TONES:Record<Tone,string>={red:'#ebad9e',hit:'#fff4d6',ice:'#91e5f0'};
-function paintedCopy(scene:Phaser.Scene,key:string,suffix:Tone,colour:string):string {
+function paintedCopy(scene:Phaser.Scene,key:string,suffix:Tone|'dark',colour:string):string {
   if(scene.renderer?.type!==CANVAS_RENDERER)return key;
   const red=`${key}-${suffix}`;
   if(scene.textures.exists(red))return red;
@@ -21,6 +21,9 @@ function paintedCopy(scene:Phaser.Scene,key:string,suffix:Tone,colour:string):st
 }
 /** The gate's red of docs/OBJECTS.md §2, and the troops' red of side-identity.ts. */
 export const enemyGateTexture=(scene:Phaser.Scene,key:string)=>paintedCopy(scene,key,'red','#df9f88');
+/** A fallen gate with its lamps out (docs/LIGHTS.md §4), from either side's gate; WebGL tints the plain picture instead. */
+export const DARK_GATE=0x566280;
+export const darkGateTexture=(scene:Phaser.Scene,key:string)=>paintedCopy(scene,key,'dark','#566280');
 export const enemyTroopTexture=(scene:Phaser.Scene,key:string)=>paintedCopy(scene,key,'red','#ebad9e');
 /** The canvas stand-in for a troop's tints: the white blow, the frozen blue, the enemy red, or none. */
 export function toneTroop(body:Phaser.GameObjects.Image,tone:Tone|null):void {

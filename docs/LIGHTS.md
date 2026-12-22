@@ -1,5 +1,5 @@
 # Almo7areboon lights bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 Where light comes from, its colour and how it is painted. Every concrete value names the file and the constant or
 function it comes from. Hidden `check:` tags hold exact text in that file. Shade and contact shadows are in
@@ -46,6 +46,10 @@ painted houses, cool air in the distance, and a vignette that keeps the lane bri
   128 (`POSTS`, `src/view/gate-lanterns.ts`), lit one by one from 0.4 s, 0.7 s apart, then breathing between 0.86 and
   1.0. Brass `#c7a773`, glass `#ffdc92`. Reduced motion shows them lit and still.
 <!-- check: src/view/gate-lanterns.ts :: const POSTS = [{ x: 18, lift: 58, scale: .9 }, { x: 64, lift: 74, scale: 1 }, { x: 128, lift: 62, scale: .85 }]; -->
+- **A fallen gate goes dark.** `gateDark` (`src/view/base-damage.ts`): when a gate falls a copy of its picture, painted
+  over in dusk blue `#566280` (`darkGateTexture`, `src/view/enemy-gate-texture.ts`), fades in over 0.8 s and its ground glow stops, on either side, in every chapter. Reduced motion shows it dark at once.
+  Recipe: no new art, one dark copy of the shipped gate; look with `scripts/look-signs.mjs` (`result.png`).
+<!-- check: src/view/enemy-gate-texture.ts :: paintedCopy(scene,key,'dark','#566280') -->
 - **Dusk raid lamps.** `paintDuskLamps` (same file): three halo rings (radius 76, 48, 24) on a staff where the player
   hung each lamp; the light on the raiders is the rule `duskSight` in `src/game/dusk-raid.ts`.
 - **Camp lamps (DOM).** The counselled place glows `drop-shadow(0 0 16px #ffd18ab3)` (`.camp-place-counsel`,
@@ -89,3 +93,4 @@ Gate: `npm test`; `node scripts/export-dusk-review.mjs` to view the graded plate
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.1 · 2026-12-23: a fallen gate's lamps go out (bible locks delegated by the owner, 2026-12-21).

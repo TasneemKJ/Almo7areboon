@@ -13,6 +13,8 @@ import {createBaseSprite,createTroopSprite} from './battlefield-sprites.ts';
 import {paintWaveSignal} from './battlefield-wave-signal.ts';
 import {paintFieldCamp} from './battlefield-camp.ts';
 import {paintDuskLamps} from './gate-lanterns.ts';
+import {gateDark} from './base-damage.ts';
+import {DARK_GATE,darkGateTexture} from './enemy-gate-texture.ts';
 import {duskSight} from '../game/dusk-raid.ts';
 import { paintIdleActors, updateTroopViews } from './battlefield-troop-paint.ts';
 import {SIDE_COLOURS} from './side-identity.ts';
@@ -49,6 +51,13 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
  let playerBase!:ImageOrFallback,enemyBase!:ImageOrFallback;
  const sprite=(age:number,kind:Unit['kind'],side:Side):ImageOrFallback=>createTroopSprite(host.scene,age,kind,side);
  const createBase=(age:number,side:Side):ImageOrFallback=>createBaseSprite(host.scene,age,side);
+ const dark:(Phaser.GameObjects.Image|undefined)[]=[];
+ /** Lays the dark copy of a fallen gate exactly over it; made only when a gate first falls. */
+ const showDark=(base:ImageOrFallback,i:0|1,alpha:number):void=>{
+  if(alpha<=0||!(base instanceof Phaser.GameObjects.Image)){dark[i]?.setVisible(false);return;}
+  const image=dark[i]??=host.scene.add.image(0,0,base.texture.key);if(!image.parentContainer)layers.armyLayer.add(image);
+  image.setTexture(darkGateTexture(host.scene,base.texture.key)).setOrigin(base.originX,base.originY).setScale(base.scaleX,base.scaleY).setFlipX(base.flipX).setPosition(base.x,base.y).setDepth(base.depth+.05).setTint(DARK_GATE).setAlpha(alpha).setVisible(true);
+ };
  function draw(dt=1/60):void {
    const g=layers.shadows,h=layers.halos;g.clear();h.clear();
    const {groundY}=host.layout();
@@ -62,10 +71,12 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
    g.fillEllipse(380,groundY+15,134,21);
    g.lineStyle(1.4,SIDE_COLOURS.player,.38);g.strokeEllipse(70,groundY+15,134,21);
    g.lineStyle(1.4,SIDE_COLOURS.enemy,.42);g.strokeEllipse(380,groundY+15,134,21);
-   h.fillStyle(0xffd18a,.07*breathe);h.fillCircle(70,groundY-2,28);
-   h.fillStyle(0xff8a5b,.07*breathe);h.fillCircle(380,groundY-2,28);
+   const {playerHp,enemyHp}=host.game.state;
+   if(playerHp>0){h.fillStyle(0xffd18a,.07*breathe);h.fillCircle(70,groundY-2,28);}
+   if(enemyHp>0){h.fillStyle(0xff8a5b,.07*breathe);h.fillCircle(380,groundY-2,28);}
    playerBase.setPosition(70,groundY+15).setDepth(groundY+12);
    enemyBase.setPosition(380,groundY+15).setDepth(groundY+12);
+   showDark(playerBase,0,gateDark(playerHp,aftermathElapsed,host.reduce()));showDark(enemyBase,1,gateDark(enemyHp,aftermathElapsed,host.reduce()));
    paintWaveSignal(host,layers.arrivalSignal,groundY,h,effects);
    layers.baseDamage.setDepth(groundY+12.1);
    for(let lane=0;lane<3;lane++)layers.groundFx[lane].clear().setDepth(groundEffectDepth(groundY,lane,host.layout().laneGap));
@@ -96,6 +107,6 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
   /** A replacement battle: drop every troop sprite. */
   clearUnits():void {for(const view of units.values())view.body.destroy();units.clear();},
   /** Scene shutdown: forget sprites without destroying them (Phaser owns them). */
-  forget():void {units.clear();idle=[];campActors=[];},
+  forget():void {units.clear();dark.length=0;idle=[];campActors=[];},
  };
 }

@@ -8,7 +8,8 @@ Ordered tasks. Tick a task when it is done and never delete finished tasks. This
 - [x] Battle 1 can be lost and learned: two signs with opposite answers (Hold stops the rider, Advance drives the thrower off), first blow never fatal, an order always ready for a sign. Before: 1 of 26 counted first battles won. Tests: `tests/two-signs-2026-12-23.test.ts`.
 - [x] Freeze during a sign no longer spends the right answer (found while testing).
 - [ ] The studio pressure probe reports FAIL on its mashing mark (39% of idle's loss, wants 80%): with two answers a blind order is right half the time. The game's test holds what matters: mashing loses the first battle at least half the time and costs twice what watching does.
-- [ ] Loss and victory cards: half the words, on the game's own material (Gemini: "app").
+- [x] The end of a battle is told on the field's own wooden board: what happened, what was earned, why, one main button (a loss went from 70 words to under 32). The reason now survives an offered camp upgrade. A fallen gate's lamps go out. Tests: `tests/result-on-the-board-2026-12-23.test.ts`; shots `studio/play/evidence/2026-12-23-endings.jpg`.
+- [ ] Notebook, company screen and camp bottom bar still read as an app (outside judge, before sheet frames 5 to 7).
 - [ ] Carry the signs into chapters 2 to 6 once blind players confirm them.
 - [ ] Cards come from a draw paid in gems: say so on the card screen; store page draft for the owner.
 

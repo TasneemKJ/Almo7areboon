@@ -43,6 +43,11 @@ export function baseDamagePalette(age:number):BaseDamagePalette {
   return BASE_DAMAGE_PALETTES[Number.isInteger(age)&&age>=0&&age<BASE_DAMAGE_PALETTES.length?age:0];
 }
 
+/** A fallen gate's lamps go out: how much of its dark copy (enemy-gate-texture.ts) shows, 0 to 1 over 0.8 s. */
+export function gateDark(hp:number,elapsed:number,reduced:boolean):number {
+  return hp>0?0:reduced?1:clamp(elapsed/.8,0,1);
+}
+
 export function baseDamageStage(hp:number,maxHp:number):BaseDamageStage {
   if(!Number.isFinite(hp)||!Number.isFinite(maxHp)||maxHp<=0)return 'intact';
   const ratio=clamp(hp/maxHp,0,1);

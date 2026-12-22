@@ -15,13 +15,14 @@ try{
  await setup.evaluate(({profile,a,b,k,lang})=>{localStorage.setItem(a,JSON.stringify(profile));localStorage.setItem(b,JSON.stringify(profile));localStorage.setItem(k,lang);},{profile,a:SAVE_KEY,b:BACKUP_KEY,k:LANGUAGE_KEY,lang});
  const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(origin,{waitUntil:'networkidle'});await page.waitForTimeout(1500);
  await page.getByRole('button',{name:/^(Play|العب|ابدأ)$/}).click();const t0=Date.now(),sec=()=>(Date.now()-t0)/1000;let tap=0,shot=6,n=0,last='',due=0;
- while(sec()<46&&n<36){
+ while(sec()<130&&!(await page.locator('.compact-result').count())){
   if(sec()-tap>1.1){await page.locator('.unit-card[data-unit="0"]').click({timeout:300}).catch(()=>{});tap=sec();}
   const sign=await page.evaluate(()=>document.querySelector('canvas')?.dataset.sign??'');
   if(sign!==last){last=sign;due=sign?sec()+1.5:0;}
   if(mode!=='none'&&due&&sec()>=due){const right=sign==='run'?'hold':'advance',order=mode==='right'?right:right==='hold'?'advance':'hold';await page.locator(`#order-banner [data-order="${order}"]`).click({timeout:400}).catch(()=>{});due=0;}
-  if(sec()>=shot){await page.screenshot({path:`${out}/${String(n++).padStart(2,'0')}.png`});shot+=1;}
+  if(sec()>=shot&&n<36){await page.screenshot({path:`${out}/${String(n++).padStart(2,'0')}.png`});shot+=1;}
   await page.waitForTimeout(40);
  }
- console.log(JSON.stringify({errors,n}));
+ await page.waitForTimeout(2500);await page.screenshot({path:`${out}/result.png`}); // how the battle ended
+ console.log(JSON.stringify({errors,n,ended:Math.round(sec())}));
 }finally{await browser.close();server.kill();}

@@ -44,20 +44,11 @@ export function worldTeaching(game:Game,idleSeconds:number):WorldTeaching {
  return {foodReady,ripple,dust:stronger,horn:stronger?preview!.number:null};
 }
 
-/** The storyteller's chronicle of the first battle: two or three lines naming the troops and the village, never the
- * player (no gendered address in Arabic). They carry what the guide used to say during the battle. */
+/** The storyteller's line after the first victory, and the banner's lesson when no order was given. A loss says only
+ * why (results-screen.ts). He names the troops and the village, never the player (no gendered address in Arabic). */
 export function firstBattleTale(p:Readonly<Profile>,s:Readonly<BattleState>):string[] {
- if(!isFirstBattle(p,s)||(s.phase!=='won'&&s.phase!=='lost'))return [];
- const won=s.phase==='won',sent=s.stats.deployed;
- const lines=[won
-  ?(sent>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
-   :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.'))
-  :tr('The village will have a gate again by morning; it has done this before.','ستقوم للقرية بوّابةٌ أخرى قبل الصباح، فقد فعلت ذلك من قبل.')];
- const lessons:string[]=[];
- if(!won||sent<6)lessons.push(tr('Each time provisions glow in the sack, one more Pathkeeper can go out.','كلّما توهّجت المؤونة في الكيس، أمكن أن يخرج حارسٌ آخر.'));
- if(!((s.stats.ordersCast??0)>0))lessons.push(tr('When the banner fills, Advance urges the company forward and Hold braces the gate.','حين يكتمل زخم الراية، يدفع «تقدّم» السريّة إلى الأمام، ويثبّت «اثبُت» البوّابة.'));
- if(!s.skillsUsed.includes('food'))lessons.push(tr('The supplies by the gate hold one handful of provisions for each battle.','عند البوّابة مؤن فيها حفنة زادٍ لكلّ معركة.'));
- if(!s.skillsUsed.includes('freeze'))lessons.push(tr('When the horn sounds and the road crowds, the frost holds the rivals for a few breaths.','حين يدوّي البوق ويزدحم الطريق، يوقف الصقيع الخصوم بضعة أنفاس.'));
- lessons.push(tr('When the dust rose on the road, the Pathkeepers who walked together held the longest.','حين ارتفع الغبار على الطريق، كان أطولَ الحرّاس صموداً من ساروا معاً.'));
- return [...lines,...lessons.slice(0,2)];
+ if(!isFirstBattle(p,s)||s.phase!=='won')return [];
+ const line=s.stats.deployed>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
+  :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.');
+ return (s.stats.ordersCast??0)>0?[line]:[line,tr('When the banner fills, an order is ready: Advance or Hold.','حين يكتمل زخم الراية يجهز أمر: «تقدّم» أو «اثبُت».')];
 }
