@@ -4,7 +4,7 @@ import { Game } from '../src/game/simulation.ts';
 import { defaultProfile, loadProfile } from '../src/game/save.ts';
 import { activeBattleOrder, createBattleOrders, earnMomentum } from '../src/game/battle-orders.ts';
 import type { Unit } from '../src/game/types.ts';
-const fresh=()=>{const p=defaultProfile();p.chronicle!.enabled=false;const g=new Game(p);g.dispatch({type:'start'});g.state.food=99;return g;};
+const fresh=()=>{const p=defaultProfile();p.chronicle!.enabled=false;p.wins=1;/* before a first win the clock waits at a sign */const g=new Game(p);g.dispatch({type:'start'});g.state.food=99;return g;};
 const enemy=(x=160):Unit=>({id:99,side:'enemy',kind:0,age:0,x,lane:0,hp:1000,maxHp:1000,attackTimer:0,attacking:false,hitFlash:0});
 const armed=(order:'advance'|'hold')=>{const g=fresh();g.state.orders!.charge=60;assert.equal(g.dispatch({type:'order',order}),true);return g;};
 

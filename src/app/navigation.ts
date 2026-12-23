@@ -32,6 +32,7 @@ import { startCountUp } from '../ui/count-up.ts';
 import { legacyCurrentHtml, prestigeDetailsHtml, prestigeDialogHtml } from '../ui/prestige-presentation.ts';
 import { compactNumber } from '../ui/battle-hud.ts';
 import { battleSelectionHtml } from '../ui/progression-screen.ts';
+import { battleRoadHtml } from '../ui/road-screen.ts';
 import { modalFocusables } from '../ui/accessibility.ts';
 import { clockTime, tr } from '../ui/i18n.ts';
 import { textIfChanged, htmlIfChanged } from '../ui/dom-state.ts';
@@ -240,6 +241,12 @@ export function createNavigation(deps: NavigationDeps) {
       if(focusNotice){focusNotice.hidden=!message;textIfChanged(focusNotice,message);}
     }
   }
+  /** The road (game/ui road-screen.ts): the next battle is chosen on the valley; the sign's go button is the existing data-battle path. */
+  function openRoad(){
+    if(!navState.campOwner||!ports.guardAction()||!canOwnCamp(ports.sessionState.game.profile,ports.sessionState.game.state)||navState.modal==='session')return;
+    const p=ports.sessionState.game.profile;
+    showModal('battles',battleRoadHtml(p,ports.sessionState.game.state),`road-pick-${p.enemyAge}`);
+  }
   function showCampFocus(focus:CampFocus,focusCommand?:string){
     if(!navState.campOwner||!ports.guardAction()||!canOwnCamp(ports.sessionState.game.profile,ports.sessionState.game.state)||navState.modal==='session')return;
     const returnTarget=typeof focus==='object'?'company':focus;
@@ -270,7 +277,7 @@ export function createNavigation(deps: NavigationDeps) {
   }
   function returnToCamp(){
     if(!navState.campOwner||!ports.guardAction()||!canOwnCamp(ports.sessionState.game.profile,ports.sessionState.game.state)||navState.modal==='session')return;
-    if(navState.campOwner.kind==='focus'&&typeof navState.campOwner.focus==='object'){showCampFocus('company');return;}
+    if(navState.campOwner.kind==='focus'&&typeof navState.campOwner.focus==='object'&&!navState.campOwner.focus.fromCamp){showCampFocus('company');return;}
     const target=navState.campOwner.kind==='root'?'journal':navState.campOwner.returnTarget;
     closeModal(false);if(!ports.playable()||navState.modal==='session')return;
     navState.campOwner={kind:'root'};switchTab('battle');syncCamp();
@@ -283,7 +290,11 @@ export function createNavigation(deps: NavigationDeps) {
     if(!ports.guardAction()||!canOwnCamp(ports.sessionState.game.profile,ports.sessionState.game.state))return true;
     if(navState.campOwner.kind==='advanced')return !navState.modal&&!button.closest('#secondary-screen');
     if(navState.campOwner.kind==='root'){
+      // The journal place is the road: the chapter's battles on the valley, opened straight from the camp.
+      if(button.dataset.campStation==='journal'){openRoad();return true;}
       if(isCampStation(button.dataset.campStation)){showCampFocus(button.dataset.campStation);return true;}
+      // A troop in the line: its sign opens with that troop forward.
+      if(/^[0-2]$/.test(button.dataset.campRecruit??'')){showCampFocus({recruit:Number(button.dataset.campRecruit) as UnitKind,fromCamp:true});return true;}
       if(command==='camp-home'){showHome();return true;}
       if(command==='camp-counsel-act'){buyCounsel();return true;}
       if(command==='lamplighter')return false;
@@ -298,7 +309,7 @@ export function createNavigation(deps: NavigationDeps) {
     if(navState.modal!=='camp-focus')return true;
     const focus=navState.campOwner.focus;
     if(command==='camp-back'){returnToCamp();return true;}
-    if(focus==='company'&&/^[0-2]$/.test(button.dataset.campRecruit??'')){showCampFocus({recruit:Number(button.dataset.campRecruit) as UnitKind});return true;}
+    if((focus==='company'||typeof focus==='object')&&/^[0-2]$/.test(button.dataset.campRecruit??'')){showCampFocus({recruit:Number(button.dataset.campRecruit) as UnitKind,fromCamp:typeof focus==='object'&&focus.fromCamp});return true;}
     const local=campActionFromData(focus,button.dataset);
     if(local){
       const accepted=ports.action(local);

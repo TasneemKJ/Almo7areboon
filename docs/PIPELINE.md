@@ -30,7 +30,7 @@ both enforced by `tests/architecture.test.ts`.
 <!-- check: .github/workflows/verify.yml ::         run: npm run test:fast -->
 - Offline: the Vite plugin `complete-offline-installation` fills `INSTALL_ASSETS` in `public/sw.js` at build
   (`vite.config.ts`).
-- Vercel: git deployments are off except `main` (`vercel.json`); `preview.yml` makes a manual preview with
+- Since 2026-12-23 (owner): no game is published to Vercel. Git deployments are off (`vercel.json`); `preview.yml` makes a manual preview with
   `vercel deploy --prebuilt`. `AGENTS.md` rule 7: no Vercel tool calls from sessions.
 
 ## 4. Art

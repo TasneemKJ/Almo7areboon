@@ -15,7 +15,7 @@ function fight(g:Game,deploy=true) {
     if(deploy) {
       if(g.state.time>=8)g.dispatch({type:'skill',skill:'food'});
       const enemies=g.state.units.filter(u=>u.side==='enemy'&&u.hp>0);
-      if(g.profile.enemyAge!==2&&enemies.length>=3) {g.dispatch({type:'skill',skill:'freeze'});g.dispatch({type:'skill',skill:'meteor'});}
+      if(g.profile.enemyAge!==2&&!g.state.signs?.now&&enemies.length>=3) {g.dispatch({type:'skill',skill:'freeze'});g.dispatch({type:'skill',skill:'meteor'});}
       const reserve=(g.profile.enemyAge===3||g.profile.enemyAge===4)?!g.state.skillsUsed.includes('freeze'):g.profile.enemyAge===5?false:g.state.time<10;
       if(!reserve&&g.dispatch({type:'spawn',kind:([0,1,2] as const)[cycle%3]}))cycle++;
     }

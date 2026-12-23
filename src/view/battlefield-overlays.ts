@@ -58,7 +58,9 @@ export function paintHealthBars(bars:Phaser.GameObjects.Graphics,baseText:Phaser
     const ratio=Math.max(0,Math.min(1,hp/Math.max(1,max)));
     if(ratio>ghostBaseRatio[i])ghostBaseRatio[i]=ratio;else if(decay>0)ghostBaseRatio[i]+=(ratio-ghostBaseRatio[i])*decay;
     const roofLift=([94,102,98,108,100,102] as const)[age]??98;
-    const y=storybookArt(age)?Math.max(46,layout.groundY-roofLift):layout.groundY-85,fill=65*ratio,ghostFill=65*ghostBaseRatio[i];
+    // While a sign's thrower stands on the enemy gate its bar clears his head, or sits under the gate on a low sky.
+    const up=i===1&&s.signs?.now==='draw',high=layout.groundY-roofLift-56;
+    const y=up?(high<46?layout.groundY+24:high):storybookArt(age)?Math.max(46,layout.groundY-roofLift):layout.groundY-85,fill=65*ratio,ghostFill=65*ghostBaseRatio[i];
     g.fillStyle(0x12232f,.92);g.fillRoundedRect(x-38,y-6,76,22,7);
     g.lineStyle(1.15,ratio<.3?0xf19d75:0xd8b46c,.78);g.strokeRoundedRect(x-38,y-6,76,22,7);
     g.fillStyle(0x283e47,1);g.fillRoundedRect(x-33,y+8,66,5,2);

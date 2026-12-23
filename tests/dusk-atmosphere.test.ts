@@ -70,7 +70,7 @@ test('drawing is bounded, does not mutate source data and never reaches the batt
 });
 test('runtime draws dusk within the existing atmosphere layer before bases and troops (source contract)',()=>{
  const source=battlefieldSource();
- assert.match(source,/paintDuskAtmosphere\(g,duskAtmosphereFrame\(host.game.profile.age,host.clock\(\),host.reduce\(\)\),landscapePlacement\(450,host.layout\(\).height,host.layout\(\).groundY\)\)/);
+ assert.match(source,/paintDuskAtmosphere\(g,duskAtmosphereFrame\(placeAge\(host.game.profile\),host.clock\(\),host.reduce\(\)\),landscapePlacement\(450,host.layout\(\).height,host.layout\(\).groundY\)\)/);
  assert.ok(source.indexOf('this.world.add(this.ambience)')<source.indexOf('this.world.add(this.armyLayer)'));
  assert.match(source,/if\(!game.state.paused&&!this.reduce\)this.clock\+=dt/);
 });

@@ -48,9 +48,9 @@ test('Arabic battle guidance, its physical cue and its announcement keep their d
  // Freeze teaching: the physical cue still recognises the canonical line in Arabic.
  s.food=10;s.time=30;s.stats.deployed=3;s.units=enemies(3);
  const freeze=battleGuidance(p,s);lines.push(freeze);
- assert.equal(physicalSkillCue(freeze),'اختر عدوّاً، ثم «التجميد» لتوقف المجموعة.');
+ assert.equal(physicalSkillCue(freeze),'الأعداء يتجمّعون. انقر على «التجميد» فوقهم.');
  s.skillsUsed.push('freeze');s.stats.skillsCast=1;
- const meteor=battleGuidance(p,s);lines.push(meteor);assert.equal(physicalSkillCue(meteor),'اختر عدوّاً، ثم «النيزك» لتضرب المجموعة.');
+ const meteor=battleGuidance(p,s);lines.push(meteor);assert.equal(physicalSkillCue(meteor),'الأعداء متلاصقون. انقر على «النيزك» فوقهم.');
  s.skillsUsed=[];s.stats.skillsCast=0;s.units=[];s.food=0;s.time=1;
  const drop=battleGuidance(p,s);lines.push(drop);
  const physicalDrop=physicalSkillCue(drop);lines.push(physicalDrop);assert.match(physicalDrop,/^انقر على المؤن لإمداد المؤونة/);

@@ -98,7 +98,7 @@ test('Chronicle countdown announces the task once while the visible remaining se
 test('compact Regroup keeps its three choices and includes the supported next-attempt fact',()=>{
  const h=harness();h.game.state.phase='lost';
  const html=compactResultsHtml(h.game.profile,h.game.state),advice=masteryAdvice(h.game.profile,h.game.state);
- assert.ok(html.includes(advice));assert.equal((html.match(/<button\b/g)||[]).length,3);assert.match(html,/Your earned coins stay/);
+ assert.ok(html.includes(advice));assert.equal((html.match(/<button\b/g)||[]).length,3);
 });
 
 test('the generic captain lesson reaches Supplies while canonical imminent wave counters still take priority',()=>{

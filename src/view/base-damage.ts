@@ -1,3 +1,4 @@
+import {rivalGate} from './storybook-art.ts';
 import type {Side} from '../game/types.ts';
 
 export type BaseDamageStage='intact'|'worn'|'critical';
@@ -30,17 +31,24 @@ type CrackAttachment=readonly [x:number,y:number,size:number,angle:number];
 // Attach to opaque masonry in each painted shelter, with room for the 2.2px
 // outline on both teams. These replace the rectangular legacy facade assumption.
 const PAINTED_CRACKS:readonly (readonly CrackAttachment[])[]=[
-  [[0,-45,9,.58],[28,-26,7,-.72],[-26,-11,8,-.4],[-12,-33,8,.78],[23,-9,9,-.48],[-28,-24,7,.34]],
+  [[-17,-61,6,.9],[-1,-42,6,.9],[24,-21,7,1.1],[-31,-31,6,1.2],[24,-34,5,.7],[23,-9,5,1.2]],
   [[-15,-43,9,-.72],[11,-35,10,.58],[-5,-15,8,-.4],[-16,-57,8,.78],[25,-20,8,-.48],[-26,-27,7,.34]],
   [[-17,-43,9,-.72],[9,-39,10,.58],[-5,-25,8,-.4],[-14,-59,7,.78],[25,-20,8,-.48],[-25,-28,7,.34]],
   [[-17,-52,10,-.72],[9,-39,10,.58],[-5,-25,8,-.4],[14,-48,8,.78],[-27,-35,9,-.48],[25,-18,7,.34]],
   [[-21,-52,7,-.72],[26,-23,7,-.4],[-22,-23,7,.78],[17,-44,7,-.48],[27,-9,7,.34],[6,-39,7,.18]],
   [[-6,-49,6,-.4],[-16,-23,5,1.25],[19,-17,5,1.3],[12,-47,6,.58],[0,-38,6,-.1],[-33,-7,5,.34]],
 ];
+/** Chapter 1's rival gate (rival-gate.webp) is its own painting, never mirrored; written for the mirrored side like the rest. */
+const RIVAL_CRACKS:readonly CrackAttachment[]=[[23,-39,7,-1.1],[-22,-33,9,-.7],[33,-31,8,-1],[-14,-15,6,-1.2],[23,-17,7,-1.3],[-30,-28,6,.6]];
 const LEGACY_CRACKS:readonly CrackAttachment[]=[[-17,-52,12,-.72],[9,-39,10,.58],[-5,-25,8,-.4],[23,-61,14,.78],[-27,-35,11,-.48],[19,-18,9,.34]];
 
 export function baseDamagePalette(age:number):BaseDamagePalette {
   return BASE_DAMAGE_PALETTES[Number.isInteger(age)&&age>=0&&age<BASE_DAMAGE_PALETTES.length?age:0];
+}
+
+/** A fallen gate's lamps go out: how much of its dark copy (enemy-gate-texture.ts) shows, 0 to 1 over 0.8 s. */
+export function gateDark(hp:number,elapsed:number,reduced:boolean):number {
+  return hp>0?0:reduced?1:clamp(elapsed/.8,0,1);
 }
 
 export function baseDamageStage(hp:number,maxHp:number):BaseDamageStage {
@@ -63,7 +71,7 @@ export function baseDamageFrame(age:number,side:Side,hp:number,maxHp:number,time
   const marks:BaseDamageMark[]=[];
   const add=(kind:BaseDamageKind,x:number,y:number,size:number,alpha:number,color:number,angle:number)=>marks.push({kind,x:clamp(x,-42,42),y:clamp(y,-82,8),size:clamp(size,.5,16),alpha:clamp(alpha,0,.82),color,angle:Number.isFinite(angle)?angle:0});
 
-  const cracks=PAINTED_CRACKS[actualAge]??LEGACY_CRACKS;
+  const cracks=side==='enemy'&&rivalGate(actualAge)?RIVAL_CRACKS:PAINTED_CRACKS[actualAge]??LEGACY_CRACKS;
   for(let i=0;i<3;i++){const [x,y,size,angle]=cracks[i];add('crack',x*sign,y,size,.65,palette.crack,angle*sign);}
   const rubble=[[-23,-2,6,-.34],[15,1,5,.26]] as const;
   for(const [x,y,size,angle] of rubble)add('rubble',x*sign,y,size,.7,palette.debris,angle*sign);

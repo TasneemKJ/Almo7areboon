@@ -1,5 +1,5 @@
 # Almo7areboon style bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 How the game looks, as one rule set. Every concrete value names the file and the constant or function it comes
 from. Hidden `check:` tags hold the exact text in that file; they were checked against HEAD with a tag checker when
@@ -51,9 +51,17 @@ short limbs, crooked Levantine limestone architecture, warm lanterns against une
   chapter and role) in `levantine-wardrobe.ts`.
 - **The lantern colours** shared by scenery, Camp lamp, gate lanterns and smithy: ink hanger, brass `#c7a773`, warm
   glass `#ffdc92` (`src/view/gate-lanterns.ts` header; `src/view/smithy-art.ts` `BRASS`). LIGHTS.md owns the glow.
-- A measured palette gate (the studio kit's `palette_check.py`): not installed in this repo.
+- The measured colours of the cast are in `art/palette.json`; `tests/style-lock.test.ts` holds every strip to them.
 
 ## 4. Shape and line
+- **The one style, locked by the owner on 2026-12-23: chubby, inky, storybook Levantine.** The anchor is the chapter 1
+  rider (`art-source/storybook/rider.webp`), the painting the owner chose. Its traits: a thick, slightly wobbly
+  black-brown ink contour; opaque gouache with ink speckle; warm cream, teal, rust and leather; big heads, round bellies,
+  short legs, big boots; big round eyes and big rosy noses on every troop alike. No smooth shading, no shine, no thin line.
+- **Measured** (`scripts/style-lock.py` writes `art/palette.json` from the 18 shipped strips): dark ink on 52 to 82% of the
+  outer edge, colour strength 35 to 62%, grain 10.5 to 15, shine at most 3%. A new painting is made by editing the
+  nearest shipped one, never from words alone, and is measured before it is wired.
+<!-- check: scripts/style-lock.py :: BAND={'ink':[52,82],'grain':[10.5,15],'shine':[0,3],'colour':[35,62]} -->
 - Painted art: "fewer, plumper cottages, broader opaque paint shapes, stronger imperfect ink outlines and more
   exaggerated crooked architecture" (`art-source/storybook/README.md`).
 - Interface icons: one ink-and-gouache atlas, "rounded silhouettes, warm brass, muted jade, rust, indigo and
@@ -103,3 +111,4 @@ Gate: `npm test`, then `npm run review:contrast` and `npm run review:home` (4.5:
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.1 · 2026-12-23: the one style, chosen by the owner and measured (tests/style-lock.test.ts).

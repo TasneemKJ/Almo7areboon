@@ -1,4 +1,4 @@
-import {chargerHoldDue} from '../game/first-push.ts';
+import {blowTold,signWaiting,type Sign} from '../game/first-push.ts';
 import type {Game} from '../game/simulation.ts';
 import type {BattleState,Profile} from '../game/types.ts';
 import {tr} from './i18n.ts';
@@ -22,11 +22,20 @@ export function isFirstBattle(p:Readonly<Profile>,s:Readonly<BattleState>):boole
 }
 
 /** The guide in the first battle: silent, except one short line after 8 s with nothing sent and a soldier affordable,
- * and one when the charger reaches the line while Hold can stop him. */
+ * and, once a sign's blow has landed, the order that answers it. */
+export const signLesson=(sign:Sign):string=>sign==='run'
+ ?tr('The rider struck your gate. Hold stops him at your line.','ضرب الفارس بوّابتك. «اثبُت» يوقفه عند صفّك.')
+ :tr('Stones from the thrower struck your gate. Advance drives him off his own.','أصابت حجارة الرامي بوّابتك. «تقدّم» يُنزله عن بوّابته.');
+/** Before the blow, while the field waits: what is about to happen, never the order. The player works that out. */
+export const signThreat=(sign:Sign):string=>sign==='run'
+ ?tr('A rider is about to charge through your line.','فارسٌ يتأهّب ليخترق صفّك.')
+ :tr('A thrower stands on his gate, out of your guards\u2019 reach.','رامٍ فوق بوّابته، لا يصل إليه حرّاسك من مكانهم.');
+/** While the field waits: the threat, then that it waits and the two ways to answer. Which one is for the player. */
+export const signWaitingLine=(sign:Sign):string=>`${signThreat(sign)} ${tr('The field waits for you: tap your gate, or theirs.','الساحة تنتظر أمرك: انقر بوّابتك أو بوّابتهم.')}`;
 export function quietGuidance(game:Game,idleSeconds:number):string {
  const s=game.state,threshold=s.stats.deployed>0?8:IDLE_LINE_SECONDS;
- // The one other line: the charger (game/first-push.ts) at the line while Hold can stop him.
- if(s.phase==='running'&&!s.paused&&chargerHoldDue(s))return tr('He nears your line. Tap Hold now to stop him.','يقترب من صفّك. انقر «اثبُت» الآن لتوقفه.');
+ const waiting=s.phase==='running'&&!s.paused?signWaiting(s):null;if(waiting)return signWaitingLine(waiting);
+ const blow=blowTold(s);if(s.phase==='running'&&!s.paused&&blow)return signLesson(blow);
  if(s.phase!=='running'||s.paused||!(idleSeconds>=threshold)||!game.deploymentStatus(0).allowed)return '';
  return tr('Tap a troop card below to send a soldier.','اختر بطاقة مقاتل في الأسفل لترسل جندياً.');
 }
@@ -42,20 +51,11 @@ export function worldTeaching(game:Game,idleSeconds:number):WorldTeaching {
  return {foodReady,ripple,dust:stronger,horn:stronger?preview!.number:null};
 }
 
-/** The storyteller's chronicle of the first battle: two or three lines naming the troops and the village, never the
- * player (no gendered address in Arabic). They carry what the guide used to say during the battle. */
+/** The storyteller's line after the first victory, and the banner's lesson when no order was given. A loss says only
+ * why (results-screen.ts). He names the troops and the village, never the player (no gendered address in Arabic). */
 export function firstBattleTale(p:Readonly<Profile>,s:Readonly<BattleState>):string[] {
- if(!isFirstBattle(p,s)||(s.phase!=='won'&&s.phase!=='lost'))return [];
- const won=s.phase==='won',sent=s.stats.deployed;
- const lines=[won
-  ?(sent>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
-   :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.'))
-  :tr('The village will have a gate again by morning; it has done this before.','ستقوم للقرية بوّابةٌ أخرى قبل الصباح، فقد فعلت ذلك من قبل.')];
- const lessons:string[]=[];
- if(!won||sent<6)lessons.push(tr('Each time provisions glow in the sack, one more Pathkeeper can go out.','كلّما توهّجت المؤونة في الكيس، أمكن أن يخرج حارسٌ آخر.'));
- if(!((s.stats.ordersCast??0)>0))lessons.push(tr('When the banner fills, Advance urges the company forward and Hold braces the gate.','حين يكتمل زخم الراية، يدفع «تقدّم» السريّة إلى الأمام، ويثبّت «اثبُت» البوّابة.'));
- if(!s.skillsUsed.includes('food'))lessons.push(tr('The supplies by the gate hold one handful of provisions for each battle.','عند البوّابة مؤن فيها حفنة زادٍ لكلّ معركة.'));
- if(!s.skillsUsed.includes('freeze'))lessons.push(tr('When the horn sounds and the road crowds, the frost holds the rivals for a few breaths.','حين يدوّي البوق ويزدحم الطريق، يوقف الصقيع الخصوم بضعة أنفاس.'));
- lessons.push(tr('When the dust rose on the road, the Pathkeepers who walked together held the longest.','حين ارتفع الغبار على الطريق، كان أطولَ الحرّاس صموداً من ساروا معاً.'));
- return [...lines,...lessons.slice(0,2)];
+ if(!isFirstBattle(p,s)||s.phase!=='won')return [];
+ const line=s.stats.deployed>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
+  :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.');
+ return (s.stats.ordersCast??0)>0?[line]:[line,tr('When the banner fills, an order is ready: Advance or Hold.','حين يكتمل زخم الراية يجهز أمر: «تقدّم» أو «اثبُت».')];
 }

@@ -18,10 +18,11 @@ export function activeBattleOrder(state: Readonly<BattleState>, time: number): B
 }
 export function canIssueOrder(state: Readonly<BattleState>, order: unknown): order is BattleOrder {
   return (order === 'advance' || order === 'hold') && state.phase === 'running' && !state.paused &&
-    !!state.orders && state.orders.charge >= ORDER_COST && activeBattleOrder(state, state.time) === null;
+    !!state.orders && state.orders.charge >= ORDER_COST && (state.signs?.now ? !state.signs.answered : activeBattleOrder(state, state.time) === null);
 }
 export function issueBattleOrder(state: BattleState, order: unknown): boolean {
   if (!canIssueOrder(state, order)) return false;
+  if (state.signs?.now) state.signs.answered = true; // one answer to a sign (first-push.ts)
   state.orders!.charge -= ORDER_COST;
   state.orders!.active = order;
   state.orders!.until = state.time + orderDuration(order);

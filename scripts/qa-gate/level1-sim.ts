@@ -12,7 +12,7 @@
 import { pathToFileURL } from 'node:url';
 import { Game } from '../../src/game/simulation.ts';
 import { canIssueOrder } from '../../src/game/battle-orders.ts';
-import { chargerHoldDue } from '../../src/game/first-push.ts';
+import { answerDue } from '../../src/game/first-push.ts';
 import { unlockCost } from '../../src/game/data.ts';
 import type { UnitKind } from '../../src/game/types.ts';
 
@@ -42,11 +42,11 @@ export function playLevel1(strategy: Strategy, seed: number): Result {
     if (strategy === 'guard+advance' && canIssueOrder(s, 'advance')) {
       if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
-    // Hold timed for the charger: the game's own cue (first-push.ts chargerHoldDue), the moment the battle hint names.
-    if ((strategy === 'guard+hold' || strategy === 'hold+advance') && chargerHoldDue(s)) {
-      if (game.dispatch({ type: 'order', order: 'hold' })) ordersCast++;
+    // Hold timed for the charger: each sign answered as the field shows it (first-push.ts answerDue).
+    if ((strategy === 'guard+hold' || strategy === 'hold+advance') && answerDue(s)) {
+      if (game.dispatch({ type: 'order', order: answerDue(s)! })) ordersCast++;
     }
-    if (strategy === 'hold+advance' && s.stats.ordersCast && canIssueOrder(s, 'advance')) {
+    if (strategy === 'hold+advance' && s.stats.ordersCast && !s.signs?.now && canIssueOrder(s, 'advance')) {
       if (game.dispatch({ type: 'order', order: 'advance' })) ordersCast++;
     }
     if (s.time >= nextTap) {

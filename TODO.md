@@ -4,6 +4,16 @@
 
 Ordered tasks. Tick a task when it is done and never delete finished tasks. This file replaces `docs/TODO.md` (its content is the Standing goals below).
 
+## Turn 1, paid-game pass (2026-12-23, studio/play/turn-1-2026-12-23.md)
+- [x] Battle 1 can be lost and learned: two signs with opposite answers (Hold stops the rider, Advance drives the thrower off), first blow never fatal, an order always ready for a sign. Before: 1 of 26 counted first battles won. Tests: `tests/two-signs-2026-12-23.test.ts`.
+- [x] Freeze during a sign no longer spends the right answer (found while testing).
+- [ ] The studio pressure probe reports FAIL on its mashing mark (39% of idle's loss, wants 80%): with two answers a blind order is right half the time. The game's test holds what matters: mashing loses the first battle at least half the time and costs twice what watching does.
+- [x] The end of a battle is told on the field's own wooden board: what happened, what was earned, why, one main button (a loss went from 70 words to under 32). The reason now survives an offered camp upgrade. A fallen gate's lamps go out. Tests: `tests/result-on-the-board-2026-12-23.test.ts`; shots `studio/play/evidence/2026-12-23-endings.jpg`.
+- [ ] **Style (owner, 2026-12-23: "chubby inkish storybook levantine style"): round 2's main change.** The line-up (`studio/play/evidence/2026-12-23-troop-lineup.jpg`) shows 17 of 18 troops already so; the Pathkeeper, replaced 2026-12-19, is the odd one. Paint chapter 1 first (3 troops, both gates), warm and never mocking. (Changed 2026-12-23: the owner chose the first paintings, big round eyes and big rosy noses stay; lock in docs/STYLE.md §4.) Then notebook and company in the same ink and paper. Other chapters only if the outside judge gives chapter 1 a 7. Lock, bible, recipe and palette in the same commit (W13).
+- [ ] Notebook, company screen and camp bottom bar still read as an app (outside judge, before sheet frames 5 to 7).
+- [ ] Carry the signs into chapters 2 to 6 once blind players confirm them.
+- [ ] Cards come from a draw paid in gems: say so on the card screen; store page draft for the owner.
+
 ## Standing goals (from the former docs/TODO.md)
 - Continue increasing direct battlefield agency without creating a second balance or reward path.
 - Keep village life and command reactions tied to real simulation events and current authored storybook art.
@@ -417,3 +427,34 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 - [ ] 2026-12-09 economy measure (free-path-sim 12 seeds, counsel, mix): baseline wins each chapter in 1-2 battles (ch3 2, ch4 1.3, ch5-6 1). Temporary sweep of battle pay x1/.5/.33/.25, and pay+evolve cost x.5/.33/.25 together: still 1-2 battles a chapter, no walls, spent/earned stays ~30%. Verdict: coin supply is NOT the lever for "too easy"; exponential prices (1.42-1.45^L) absorb any income change. Next: measure fight margin (own base HP left at the win, per chapter) and tune enemy strength per chapter, the battle itself, not pay. Knobs reverted, no code changed.
   - /better: pro = find which variable controls difficulty before tuning; raw = sim per-chapter output; method = one-factor sweep; proof = sim battles per chapter + 3 blind critics' Challenge.
   - Retro: the first sweep was void (zsh did not split "0.5 0.5", NaN pay); lesson = pass each env value on its own, and check that a sweep changes the output before reading it.
+
+## Every screen, looked at (owner, 2026-12-23: "have you checked all the screens and all the scenes")
+`node --experimental-strip-types scripts/look-all.mjs <out> [ar|en] [WxH]` photographs 29 jobs (six battlefields, camps, dusk raid, win, loss,
+pause, film, store cards, every settings page) and names any it missed. Sheets: `studio/play/evidence/2026-12-23-every-screen-*.jpg`.
+- [x] Menus, buttons, settings, Road, cards, story, store cards and results on one material: paper, wood, cloth.
+- [x] Buttons drawn blank in WebKit when their picture came through a CSS variable (14 of 18 shots); gate in `tests/paper-material.test.ts`.
+- [x] The film's cover showed English words in the Arabic game: now a cover with no words.
+- [x] The company is people standing in the camp and the road is the painted valley (`evidence/2026-12-23-camp-is-the-menu.jpg`; 320, 393,
+  iPad, landscape). Fixed on the way: raid lamps lay over the goal line on small and sideways phones; "64 أضعاف" is now "×64".
+- [ ] After it, still open: the results screen keeps the old battle list; road places are numbered linen on posts (no gate, well or tower
+  drawn); on a sideways phone the raid's label touches the home gate.
+- [x] Outside judge, same nine menus after the camp: 4 of 10 again, 7 of 9 "app". The company turned from app to game ("painted by one hand");
+  the road stayed an app because it was a picture inside a page, so it now fills the screen.
+- [ ] Phone 320 wide: the status line is cut ("Enemy 1957/1...") and a two-line chapter name runs under it.
+- [ ] The status line touches the pause and food buttons in chapters 5 and 6 at 393 wide.
+- [ ] Landscape camp: the next-goal line runs under the lamp rail.
+- [ ] Battlefield signs (food, pause, Gather, Supplies, status, camp labels) are still flat green pills.
+- [ ] The company on the field: identical guards, and the rival wears our clothes in red.
+- [ ] Not photographed yet: the five story routes in battle, new timeline, import, damaged save, expedition result, a finished chapter 6.
+- [x] Outside judge on the same nine menu screens, same words: 4 of 10 before the second pass, 4 of 10 after; "app" for 8 of 9, then 7 of 9.
+      Stopped: loop, because two repaints gained nothing (W14). Cause: the material changed, the shape did not. They are still lists, forms and
+      paragraphs on a page; only the title, where the player stands in a place, reads as a game.
+- [ ] **Next, the bigger step: the camp is the menu.** The things in the camp do the work where they stand: the storehouse fills when it is
+      improved, the company stands in line and a troop steps forward to be hired, the road is walked on the painted valley, a card is drawn from a
+      chest. A page opens only for the story and the settings. Prove it on two places (company, road) and judge those before building the rest;
+      go on only at 6 of 10 or more and "game" for both.
+- [x] 2026-12-23 blind player (round 2): a soldier's sign had no close mark and nothing outside it answered (a shipped trap, from the camp change). Fixed: a close mark, back to where
+  the player came from; a test holds every camp window to one way back; the photo script fails if the mark is covered.
+- [ ] Same player: the fight stands still for an order and nothing says it is waiting; camp troops are giants cut by the bottom bar; guards are copies; battle 1 is won with one card.
+
+- [x] 2026-12-23 Round 2, three blind players: the held field was silent (the line now says it waits and points at both gates, never naming an order) and one tap on a locked card mid-fight spent 400 coins (now two taps). Open from the same round: fighters small and identical, menus read as forms, level 2 looks like level 1, no reason for the war, Ease of use 3-5.

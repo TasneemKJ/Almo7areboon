@@ -133,7 +133,7 @@ test('paintDuskLamps draws ready-state placement cues only while lamps remain to
 
 test('createBaseSprite applies warm terracotta rival tint to enemy storybook base only', () => {
   const src = readFileSync(new URL('../src/view/battlefield-sprites.ts', import.meta.url), 'utf8');
-  assert.match(src, /storybookArt\(age\)&&side==='enemy'\)image\.setTint\(0xdf9f88\)/);
+  assert.match(src, /mirrored=!!storybookArt\(age\)&&side==='enemy'&&!rivalGate\(age\);[\s\S]*if\(mirrored\)image\.setTint\(0xdf9f88\)/);
 });
 
 test('dusk-veil keeps atmospheric midnight opacity instead of crushed near-black', () => {

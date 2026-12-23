@@ -5,8 +5,8 @@ export function physicalSkillCue(canonical:string,supportName=GUIDE.foodDropName
  if(canonical.startsWith(GUIDE.danger()))return canonical;
  if(canonical.startsWith(GUIDE.foodDrop()))return canonical.replace(GUIDE.foodDrop(),tr('Tap Supplies for Food Drop: add','انقر على المؤن لإمداد المؤونة: يضيف'));
  if(canonical.startsWith(GUIDE.piling()))return canonical;
- if(canonical.includes(GUIDE.tapFreeze()))return tr('Select an enemy, then Freeze to hold the group.','اختر عدوّاً، ثم «التجميد» لتوقف المجموعة.');
- if(canonical.includes(GUIDE.tapMeteor()))return tr('Select an enemy, then Meteor to strike the group.','اختر عدوّاً، ثم «النيزك» لتضرب المجموعة.');
+ if(canonical.includes(GUIDE.tapFreeze()))return tr('They are gathering. Tap Freeze over them.','الأعداء يتجمّعون. انقر على «التجميد» فوقهم.');
+ if(canonical.includes(GUIDE.tapMeteor()))return tr('They are bunched up. Tap Meteor over them.','الأعداء متلاصقون. انقر على «النيزك» فوقهم.');
  if(canonical.startsWith(GUIDE.trySkill())&&canonical.includes(supportName))return tr(`Select supplies, then ${supportName}. Each skill works once per battle.`,`اختر المؤن، ثم ${supportName}. كلّ مهارة تعمل مرّةً في المعركة.`);
  if(canonical.startsWith(GUIDE.affordable()))return `${GUIDE.affordable()} ${tr('Tap their glowing card below or visit Company in Camp to unlock them.','انقر على بطاقتهم المضيئة أدناه أو زُر «سريّتك» في المخيّم لتفتحهم.')}`;
  return canonical;

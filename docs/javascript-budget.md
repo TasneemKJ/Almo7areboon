@@ -66,3 +66,5 @@ The contract covers the common cap, aggregate chunks, engines/workers, duplicate
 paths, mixed and inline-only HTML, inert blocks, source-map exclusion, empty or
 missing output, and production-command wiring. No browser, network access,
 engine runtime, or additional dependency is needed for these budget checks.
+
+**Since 2026-12-23 (owner):** over the limit is a warning, not a failed build. The limit is raised when a game earns the growth. On iPhone, launch time and frame rate are what count.

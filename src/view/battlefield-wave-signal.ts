@@ -6,18 +6,12 @@ import {tr} from '../game/locale.ts';
 
 const announcedWave=new WeakMap<object,number>();
 
-/** The road omen for the next wave, plus its intent beacon, callout and review evidence line. */
-export function paintWaveSignal(host:ArmyHost,arrivalSignal:Phaser.GameObjects.Graphics,groundY:number,halos?:Phaser.GameObjects.Graphics,effects?:ReturnType<typeof createBattlefieldEffects>):void {
+/** The road omen for the next wave, plus its callout and review evidence line. */
+export function paintWaveSignal(host:ArmyHost,arrivalSignal:Phaser.GameObjects.Graphics,groundY:number,effects?:ReturnType<typeof createBattlefieldEffects>):void {
    const graphics=arrivalSignal.clear();delete host.canvas().dataset.waveArrival;
   const frame=host.waveArrival();if(!frame)return;
   const plan=waveArrivalRenderPlan(groundY),report=paintWaveArrival(graphics,frame,plan);
   graphics.setDepth(plan.depth);
-  if(halos){
-   const beaconColor=frame.intent==='volley'?0xffcb6b:frame.intent==='bulwark'?0x88d4e8:0xff7a52;
-   const alpha=host.reduce()?.24:.18+.14*frame.progress;
-   halos.fillStyle(beaconColor,alpha);
-   halos.fillCircle(plan.x,plan.y-64,18+10*frame.progress);
-  }
   if(effects&&frame.number>=2&&frame.nextIn<=2.5&&!host.game.state.paused&&announcedWave.get(host.game.state)!==frame.number){
    announcedWave.set(host.game.state,frame.number);
    const label=frame.intent==='volley'?tr('VOLLEY','وابل رماية'):frame.intent==='bulwark'?tr('BULWARK','طليعة ثقيلة'):tr('RUSH','غارة سريعة');

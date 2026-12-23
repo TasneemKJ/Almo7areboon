@@ -1,0 +1,148 @@
+/* Words sit on things from the tale (docs/UI.md "Paper, wood and cloth"): a page of the company's ledger, a wooden sign for the act,
+   linen for the other ways, teal cloth for a choice made in the world. All five are painted; the edges are stretched, never the corners. */
+.dialog:not(.film-dialog):not(:has(>.compact-result)) {
+ --paper:#f6e6cb; --paper-edge:#a98a62; --ink:#33241a; --muted:#5b4433;
+ color:var(--ink); background:none; border:1px solid transparent; border-radius:0; box-shadow:none;
+ border-image:url('/art/storybook/interface/ledger-page.webp') 120 58 120 74 fill/64px 31px 64px 40px/0 stretch;
+ padding-inline:30px 46px;
+}
+[dir="rtl"] .dialog:not(.film-dialog):not(:has(>.compact-result)) { padding-inline:46px 30px; }
+.dialog h2,.dialog h3 { color:var(--ink); }
+/* The close mark keeps its place while the page is read; no band of flat colour runs over the painted edge. */
+.dialog>.dialog-dismiss { background:none; border:0; pointer-events:none; margin-bottom:-6px; }
+.dialog>.dialog-dismiss::before { display:none; }
+.dialog>.dialog-dismiss>.close-button { pointer-events:auto; background:var(--paper); border-radius:50%; }
+
+/* The picture is named here and never through a variable: WebKit then often leaves it undrawn for good (14 of 18 shots, 2026-12-23). */
+#app .big-button {
+ --under:#cfc3ae;
+ background:linear-gradient(var(--under),var(--under)) center/calc(100% - 18px) calc(100% - 14px) no-repeat; border:1px solid transparent; border-radius:0; box-shadow:none; text-shadow:none; color:#2e1f14;
+ border-image:url('/art/storybook/interface/sign-linen.webp') 40 64 40 64 fill/13px 21px 13px 21px/0 stretch; padding-inline:24px;
+}
+#app .big-button.green { border-image-source:url('/art/storybook/interface/sign-wood.webp'); --under:#c98a3e; color:#2a1809; }
+#app .big-button.blue { border-image-source:url('/art/storybook/interface/sign-teal.webp'); --under:#24696a; color:#fff6e0; }
+#app .big-button.green:active { border-image-source:url('/art/storybook/interface/sign-wood-pressed.webp'); --under:#8a5526; color:#ffeccb; }
+#app .big-button:active { transform:translateY(2px); }
+#app .big-button:disabled { opacity:.62; color:#2e1f14; }
+
+/* The notebook: a drawing pasted in, three things the company counts, tally strokes instead of bars. */
+.journey-landscape { min-height:112px; border:2.5px solid #2a1a10; border-radius:5px 8px 4px 9px/8px 4px 9px 5px; transform:rotate(-.7deg); background:#2a1a10; }
+.journey-landscape::after { background:linear-gradient(transparent 20%,#1d120bd9); }
+.dialog>.journey-next { border:0; padding:0; margin:14px 0 6px; font-size:16px; line-height:1.6; text-align:start; }
+.journey-goals { gap:0; }
+.journey-goal { border-bottom:1.5px dashed #a98a6299; padding:9px 0; text-align:start; }
+.journey-goal strong { font-size:15px; }
+.journey-goal .buy-button { background:none; border:0; box-shadow:none; color:var(--ink); min-height:44px; font-size:16px; font-weight:800; }
+.journey-goal .buy-button:disabled { color:#6b5240; opacity:1; }
+.journey-goal .buy-button:not(:disabled) { border-image:url('/art/storybook/interface/sign-wood.webp') 40 64 fill/11px 18px/0 stretch; border:1px solid transparent; padding-inline:16px; }
+.tally { display:flex; flex-wrap:wrap; gap:3px 9px; min-height:16px; align-items:center; font-size:14px; font-weight:800; }
+.tally b { display:block; width:23px; height:15px; background:repeating-linear-gradient(94deg,#33241a 0 2.4px,transparent 2.4px 6px); background-size:22px 100%; background-repeat:no-repeat; position:relative; }
+.tally b[data-n="1"] { width:3px } .tally b[data-n="2"] { width:9px } .tally b[data-n="3"] { width:15px } .tally b[data-n="4"] { width:21px }
+.tally b[data-n="5"]::after { content:''; position:absolute; inset:6px -3px auto; height:2.4px; background:#33241a; transform:rotate(-24deg); }
+
+/* The company stands on the page, on one ground line, as large as three can be. */
+.camp-company-figures { align-items:end; border-bottom:2.5px solid #2a1a10; border-radius:0 0 50% 50%/0 0 5px 5px; padding-bottom:0; }
+.camp-dialog .camp-recruit { background:none; border:0; box-shadow:none; }
+.camp-dialog .camp-recruit img { width:100%; max-width:118px; height:auto; }
+.camp-skill-reading { text-align:start; margin-top:12px; }
+.camp-skill-reading p { display:flex; align-items:center; gap:9px; margin:7px 0; font-size:15px; line-height:1.5; }
+.camp-skill-reading .icon { width:28px; height:28px; flex-shrink:0; }
+
+/* The title's other ways and the two orders in battle hang from the same hand: dark wood, and cloth while an order can be given. */
+#app .entry-actions .entry-settings { background:none; border:1px solid transparent; border-radius:0; box-shadow:none; color:#ffeccb; border-image:url('/art/storybook/interface/sign-wood-pressed.webp') 40 64 fill/12px 20px/0 stretch; }
+#app .order-banner button { border:1px solid transparent; border-radius:0; box-shadow:none; background:none; border-image:url('/art/storybook/interface/sign-wood-pressed.webp') 40 64 fill/10px 13px/0 stretch; }
+#app .order-banner button:not(:disabled) { border-image-source:url('/art/storybook/interface/sign-teal.webp'); color:#fff6e0; }
+#app .order-banner button[aria-pressed=true] { border-image-source:url('/art/storybook/interface/sign-wood.webp'); color:#2a1809; }
+#app .order-banner button[aria-pressed=true] span { color:#4a2c10; }
+
+/* The long screens (the Road, the cards) are the same plank wall the battle's end stands on; what hangs there has an inked edge, no panel. */
+.secondary-screen { background:linear-gradient(180deg,#0b1a1466 0,transparent 22%),repeating-linear-gradient(90deg,#0000 0 19px,#2a1a1022 19px 21px,#0000 21px 47px,#f3d9a60c 47px 49px),linear-gradient(180deg,#4b311d,#3a2514 60%,#2c1b0e); }
+.era-row { border:2.5px solid #1d120b; border-radius:7px 10px 6px 11px; box-shadow:none; }
+.era-row.selected { border:2.5px solid #f0ce87; box-shadow:0 0 0 2.5px #1d120b; }
+.screen-bottom,.secondary-screen .legacy-preparation,.secondary-screen .chapter-scouting { background:none; border:0; border-bottom:2px dashed #d8b98055; border-radius:0; box-shadow:none; }
+#app .camp-advanced-return { background:none!important; border-color:transparent!important; box-shadow:none!important; color:#2e1f14!important; }
+.camp-advanced-return::before { display:none; }
+
+/* Choosing a battle is a list written on the page. */
+.dialog .battle-option { background:none; border:0; border-bottom:1.5px dashed #a98a6299; border-radius:0; box-shadow:none; color:var(--ink); }
+.dialog .battle-option[aria-current=true] { background:#e9c98a66; border:2.5px solid #2a1a10; border-radius:6px 10px 5px 9px; }
+.dialog .battle-option:disabled { background:none; color:#6b5240; }
+.dialog .battle-option small { color:#5b4433; font-size:12px; }
+.dialog .chapter-scouting { border:0; border-bottom:1.5px dashed #a98a6299; border-radius:0; }
+.dialog input { accent-color:#1f6b68; }
+.camp-dialog .camp-company-figures { flex-wrap:nowrap; gap:2px; margin-inline:-8px; }
+.camp-dialog .camp-recruit { flex:1 1 0; min-width:0; padding-inline:0; }
+#app .camp-focus-actions>.big-button { display:block; padding-block:12px; }
+.summon-panel { background:none; border:0; border-block:2px dashed #d8b98055; border-radius:0; box-shadow:none; }
+.secondary-screen select { background:#2c1b0e; color:#ffeccb; border:2px solid #1d120b; border-radius:6px 9px 5px 8px; }
+.collection-card { border-width:2.5px; border-radius:7px 10px 6px 11px; }
+
+/* The story's page: the same ledger; each road is an entry, the chosen one ringed in ink. */
+.dialog.chronicle-dialog { background:none!important; border:1px solid transparent!important; border-image:url('/art/storybook/interface/ledger-page.webp') 120 58 120 74 fill/64px 31px 64px 40px/0 stretch!important; border-radius:0!important; padding:14px 46px 26px 30px!important; --story-ink:#33241a; }
+[dir="rtl"] .dialog.chronicle-dialog { padding:14px 46px 26px 30px!important; }
+.chronicle-dialog>.close-button { background:var(--paper); color:var(--ink); border-radius:50%; margin-inline-end:0; }
+.chronicle-book { background:none; padding:8px 0 14px; }
+.chronicle-book :is(h2,h3,summary),.story-heading p,.story-opponent,.story-consequence { color:var(--ink); }
+.story-chapters button { background:none; border:0; border-bottom:2.5px solid #2a1a1055; border-radius:0; color:var(--ink); }
+.story-chapters button[aria-pressed="true"] { background:#e9c98a66; border:2.5px solid #2a1a10; border-radius:6px 10px 5px 9px; color:var(--ink); }
+.story-map { border:0; border-radius:0; overflow:visible; }
+.story-illustration { height:150px; border:2.5px solid #2a1a10; border-radius:5px 8px 4px 9px; transform:rotate(.5deg); }
+.story-roads { padding:12px 0 6px; gap:4px 14px; }
+.story-route { background:none; border:2.5px solid transparent; border-bottom:1.5px dashed #a98a62; border-radius:0; box-shadow:none; color:var(--ink); min-height:0; }
+.story-route.selected { background:#e9c98a66; border:2.5px solid #2a1a10; border-radius:6px 10px 5px 9px; color:var(--ink); }
+.story-route small { font-size:12px; } .story-route:disabled { opacity:.72; }
+.story-choices button,.story-house { background:none; border:0; border-bottom:1.5px dashed #a98a62; border-radius:0; color:var(--ink); }
+.story-choices .chosen,.story-provisions .chosen { background:#e9c98a66; border:2.5px solid #2a1a10; border-radius:6px 10px 5px 9px; color:var(--ink); }
+.quest-record-meter { display:none; }
+.quest-record h3,.quest-records .quest-record-count,.quest-record-reward strong { color:var(--ink); }
+.quest-records select,.preference-select select { border:2.5px solid #2a1a10; border-radius:6px 10px 5px 9px; background:none; }
+.bonus-strip { background:none!important; border:0!important; box-shadow:none!important; }
+/* The smallest phone: a narrower margin, and a word never breaks in the middle. */
+.preference-check,.preference-check span { overflow-wrap:normal; word-break:normal; hyphens:none; }
+@media(max-width:360px) {
+ .dialog:not(.film-dialog):not(:has(>.compact-result)) { padding-inline:22px 38px; }
+ [dir="rtl"] .dialog:not(.film-dialog):not(:has(>.compact-result)) { padding-inline:38px 22px; }
+ .dialog .preference-check { font-size:12.5px; gap:6px; }
+}
+
+/* One material on every screen (outside judge, 2026-12-23: the dark Road and cards looked made by another hand). */
+.secondary-screen { --ink:#33241a; --muted:#5b4433; background:none; border:1px solid transparent; border-image:url('/art/storybook/interface/ledger-page.webp') 120 58 120 74 fill/64px 31px 64px 40px/0 stretch; color:var(--ink); padding-inline:30px 46px; }
+[dir="rtl"] .secondary-screen { padding-inline:46px 30px; }
+.secondary-screen :is(h2,h3,h4,p,span,strong,small,summary,label,li,dt,dd,b):not(.era-row *,.collection-card *,.big-button *) { color:var(--ink); text-shadow:none; }
+.secondary-screen .screen-heading h2::after { display:none; }
+.secondary-screen select { background:none; color:var(--ink); border:2.5px solid #2a1a10; }
+.screen-bottom,.secondary-screen .legacy-preparation,.secondary-screen .chapter-scouting,.summon-panel { border-color:#a98a62; }
+/* The close mark is a pen cross on the page, not a badge. */
+.dialog>.dialog-dismiss>.close-button,.chronicle-dialog>.close-button { background:radial-gradient(circle,#f6e6cb 52%,#f6e6cb00 72%); box-shadow:none; border:0; border-radius:0; color:var(--ink); }
+/* Settings drawn with the same pen: an ink box and tick, a cord and a wooden bead. */
+.preference-check input { appearance:none; -webkit-appearance:none; flex-basis:26px; width:26px; height:26px; border:2.5px solid #2a1a10; border-radius:5px 8px 4px 7px; background:none; display:grid; place-items:center; }
+.preference-check input:checked::after { content:""; width:7px; height:14px; margin-top:-4px; border:solid #2a1a10; border-width:0 3.5px 3.5px 0; transform:rotate(42deg); }
+.audio-volume input[type="range"] { appearance:none; -webkit-appearance:none; width:100%; height:44px; margin:0; background:linear-gradient(#2a1a10,#2a1a10) center/100% 3px no-repeat; }
+.audio-volume input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; border:2.5px solid #2a1a10; border-radius:52% 48% 50% 47%; background:#d99a45; }
+.audio-volume input[type="range"]::-moz-range-thumb { width:24px; height:24px; border:2.5px solid #2a1a10; border-radius:50%; background:#d99a45; }
+.preference-select select { appearance:none; -webkit-appearance:none; }
+.preference-check,.preference-select,.audio-volume-label { font-size:16px; }
+.dialog p,.secondary-screen p { font-size:max(1em,14px); }
+@media(forced-colors:active) { .preference-check input { appearance:auto; -webkit-appearance:auto; } .audio-volume input[type="range"] { appearance:auto; -webkit-appearance:auto; } }
+/* A collectible is a picture pasted on the page: its rarity is the colour of its ink rule. */
+.secondary-screen .collection-card { background:#f0ddb8; border:2.5px solid #2a1a10; box-shadow:none; color:#33241a; }
+.secondary-screen .collection-card *:not(.rarity) { color:#33241a; text-shadow:none; }
+.secondary-screen .rarity { background:none; border-bottom:4px solid var(--rarity-edge); color:#33241a; text-shadow:none; }
+.secondary-screen .collection-card .card-level { background:none; border-top:1.5px dashed #a98a62; color:#33241a; }
+.preference-help summary { min-height:44px; display:flex; align-items:center; font-weight:700; cursor:pointer; color:var(--ink); }
+/* The painted surfaces stay in memory from the first frame, so no button or page ever shows as bare text while its picture loads. */
+body::after { content:url('/art/storybook/interface/ledger-page.webp') url('/art/storybook/interface/sign-wood.webp') url('/art/storybook/interface/sign-wood-pressed.webp') url('/art/storybook/interface/sign-linen.webp') url('/art/storybook/interface/sign-teal.webp'); position:absolute; width:0; height:0; overflow:hidden; visibility:hidden; }
+/* An act that cannot be undone is linen written in red ink. */
+#app .big-button.danger { color:#8c1f17; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px; }
+.result-back::before { display:none; }
+.summon-results article { background:none; border:0; border-bottom:1.5px dashed #a98a62; border-radius:0; box-shadow:none!important; }
+.film-header h2 { color:var(--paper)!important; }
+.camp-footer { background:repeating-linear-gradient(90deg,#0000 0 19px,#2a1a1022 19px 21px,#0000 21px 47px,#f3d9a60c 47px 49px),linear-gradient(180deg,#4b311d,#2c1b0e); border-top:2.5px solid #1d120b; }
+.film-actions { background:none; border:0; text-shadow:0 1px 4px #071922,0 0 10px #071922; }
+/* Under each painted surface lies its plain colour, a little smaller, so words can be read before (or without) the picture. */
+.dialog:not(.film-dialog):not(:has(>.compact-result)),.secondary-screen { background:linear-gradient(#f6e6cb,#f6e6cb) center/calc(100% - 34px) calc(100% - 34px) no-repeat!important; }
+.dialog :is(.reward,.evolution-warning) { background:none; border:0; border-block:1.5px dashed #a98a62; border-radius:0; box-shadow:none; color:var(--ink); }
+.dialog .evolution-warning * { color:var(--ink); }
+#modal-layer .result-dialog:not(:has(>.compact-result)) h2 { color:var(--ink); }
+.dialog .result-landscape { display:none; }
+.film-actions { top:auto; bottom:9%; transform:none; }

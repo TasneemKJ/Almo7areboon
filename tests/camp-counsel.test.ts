@@ -4,7 +4,7 @@ import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
 import { baseUpgradeCost, foodUpgradeCost } from '../src/game/data.ts';
 import { campCounsel, followCounsel } from '../src/game/counsel.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { answerDue } from '../src/game/first-push.ts';
 import type { UnitKind } from '../src/game/types.ts';
 
 const profileWith = (fields: Record<string, unknown>) => Object.assign(defaultProfile(), fields);
@@ -48,7 +48,7 @@ function fight(game: Game, seed: number): boolean {
       if (game.state.food < 3) game.dispatch({ type: 'skill', skill: 'food' });
       next += gap * (0.8 + rnd() * 0.4);
     }
-    if (!game.state.lateCharges && chargerHoldDue(game.state)) game.dispatch({ type: 'order', order: 'hold' });
+    if (!game.state.lateCharges && answerDue(game.state)) game.dispatch({ type: 'order', order: answerDue(game.state)! });
     game.step(0.1); game.drainEvents();
   }
   return game.state.phase === 'won';

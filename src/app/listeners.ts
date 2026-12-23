@@ -24,13 +24,14 @@ import { importBackup, restoreBackupWithSave } from '../game/backup.ts';
 import type { Skill, UnitKind } from '../game/types.ts';
 import { chapterPresentation } from '../ui/chapter-presentation.ts';
 import { unlockAudio, suspendAudio, updateAudioMix } from '../view/audio.ts';
-import { troopShortMessage, troopUnlockMessage } from '../ui/army-screen.ts';
+import { troopShortMessage, troopUnlockMessage, unlockAsks } from '../ui/army-screen.ts';
 import { cardPackPreview, summonedCardsHtml, type CardQuantity } from '../ui/cards-screen.ts';
 import { expeditionChoiceHtml } from '../ui/results-screen.ts';
 import { claimableWeek, syncWeekly, weekId } from '../game/weekly.ts';
 import { earlierChapter } from '../ui/regroup-learning.ts';
 import { waveInspectionHtml } from '../ui/wave-inspection.ts';
 import { battleSelectionHtml, evolutionDialogHtml } from '../ui/progression-screen.ts';
+import { battleRoadHtml } from '../ui/road-screen.ts';
 import { modalFocusables, nextFocusIndex, isEditingTarget } from '../ui/accessibility.ts';
 import { saveAtmosphere, normalizeAudioMix, saveAudioMix } from '../ui/audio-preferences.ts';
 import { n, saveLanguage, tr } from '../ui/i18n.ts';
@@ -200,7 +201,7 @@ export function installListeners(deps: ListenersDeps): void {
     'close':()=>{if(!ports.handleStoreCommand('close'))ports.dismissModal();},
   };
   function routeDataAction(button:HTMLButtonElement,command:string|undefined):boolean {
-    if(button.dataset.unit!==undefined){const kind=Number(button.dataset.unit) as UnitKind;if(!ports.sessionState.game.profile.unlocked[kind]){if(ports.action({type:'unlock',kind})&&ports.playable()&&!ports.sessionState.savedWarning)ports.toast(troopUnlockMessage(ports.sessionState.game.profile,ports.sessionState.game.state.phase,kind,ports.sessionState.game.deploymentStatus(kind)),7000);}else if(!ports.action({type:'spawn',kind})){button.classList?.remove('short');void button.offsetWidth;button.classList?.add('short');ports.toast(troopShortMessage(ports.sessionState.game.profile,kind,ports.sessionState.game.deploymentStatus(kind)),2600);}return true;}
+    if(button.dataset.unit!==undefined){const kind=Number(button.dataset.unit) as UnitKind;if(!ports.sessionState.game.profile.unlocked[kind]){const ask=unlockAsks(ports.sessionState.game,kind);if(ask){ports.toast(ask,5000);return true;}if(ports.action({type:'unlock',kind})&&ports.playable()&&!ports.sessionState.savedWarning)ports.toast(troopUnlockMessage(ports.sessionState.game.profile,ports.sessionState.game.state.phase,kind,ports.sessionState.game.deploymentStatus(kind)),7000);}else if(!ports.action({type:'spawn',kind})){button.classList?.remove('short');void button.offsetWidth;button.classList?.add('short');ports.toast(troopShortMessage(ports.sessionState.game.profile,kind,ports.sessionState.game.deploymentStatus(kind)),2600);}return true;}
     if(button.dataset.skill){if(ports.action({type:'skill',skill:button.dataset.skill as Skill}))fieldControls.clear();return true;}
     if(command==='quest-claim'){ports.claimQuestRecord(button);return true;}
     // More from Tas: the sheet opens over Preferences; a row opens Apple's store sheet (the App Store page on the web).
@@ -214,6 +215,8 @@ export function installListeners(deps: ListenersDeps): void {
     }
     if(button.dataset.daily){if(ports.action({type:'daily',day:Number(button.dataset.daily)}))ports.showQuests();return true;}
     if(button.dataset.claim){const fromJourney=ports.navState.modal==='journey';if(ports.action({type:'claim',id:button.dataset.claim})){if(fromJourney&&ports.playable()&&ports.navState.modal!=='session')ports.showModal('journey',journeyScreenHtml(ports.sessionState.game.profile,ports.sessionState.game.state));else ports.showQuests();}return true;}
+    // A place on the road: a tap plants its sign (the same modal, re-rendered with that battle picked; focus stays on the place).
+    if(button.dataset.roadPick!==undefined){const pick=Number(button.dataset.roadPick);if(ports.navState.modal==='battles'&&Number.isInteger(pick)&&pick>=0&&pick<=5)ports.showModal('battles',battleRoadHtml(ports.sessionState.game.profile,ports.sessionState.game.state,pick),`road-pick-${pick}`);return true;}
     if(button.dataset.battle!==undefined){if(ports.gateBattle(Number(button.dataset.battle)))return true;if(ports.action({type:'select-battle',battle:Number(button.dataset.battle)}))ports.closeModal();return true;}
     if(button.dataset.pack!==undefined){
       if(ports.navState.activeTab!=='cards'||ports.navState.modal||!button.closest('#secondary-screen')||button.dataset.pack!==String(ports.navState.cardQuantity))return true;
@@ -304,7 +307,7 @@ export function installListeners(deps: ListenersDeps): void {
       if(command==='field-resume'){if(ports.navState.modal==='field-pause'){ports.sessionState.manualPaused=false;ports.closeModal();}return;}
       if(command==='field-dismiss'){fieldControls.clear();return;}
       if(command==='blade-carry'){if(ports.action({type:'blade-carry',id:Number(button.dataset.blade)}))button.classList.add('carried');return;}
-      if(button.dataset.fieldContext){fieldControls.select(button.dataset.fieldContext,ports.sessionState.game);return;}
+      if(button.dataset.fieldContext&&!button.dataset.skill){fieldControls.select(button.dataset.fieldContext,ports.sessionState.game);return;}
       if(button.closest('#field-targets'))fieldControls.clear();
       if(command==='result-details'){ports.showResultDetails();return;}
       if(command==='result-back'){if(ports.navState.modal==='result'||ports.navState.modal==='result-expedition')ports.showResult('result-details');return;}

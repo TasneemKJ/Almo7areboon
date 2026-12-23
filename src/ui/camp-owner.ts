@@ -1,6 +1,6 @@
 import type {Action,BattleState,Profile,UnitKind} from '../game/types.ts';
 export type CampStation='storehouse'|'gate'|'company'|'journal';
-export type CampFocus=CampStation|{readonly recruit:UnitKind};
+export type CampFocus=CampStation|{readonly recruit:UnitKind;readonly fromCamp?:boolean};
 export type CampOwner={kind:'root'}|{kind:'focus';focus:CampFocus;returnTarget:CampStation}|{kind:'advanced';returnTarget:CampStation};
 /** Presentation admission is deliberately narrower than canonical transactions. */
 export function canOwnCamp(profile:Readonly<Profile>,state:Readonly<BattleState>):boolean {

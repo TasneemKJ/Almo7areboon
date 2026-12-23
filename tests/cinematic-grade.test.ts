@@ -1,3 +1,4 @@
+import {storybookArt} from '../src/view/storybook-art.ts';
 import test from 'node:test';
 import { mainSource } from './helpers/main-source.ts';
 import { battlefieldSource } from './helpers/battlefield-source.ts';
@@ -109,19 +110,9 @@ test('baked pixel grade matches the matrix and leaves transparency alone',()=>{
  assert.equal(data[11],128,'alpha is never graded');
 });
 
-test('battlefield bakes the grade into static art instead of paying a per-frame post pass',()=>{
- const source=battlefieldSource();
- assert.doesNotMatch(source,/postFX|addBloom/,'full-screen post passes cost ~20% frame rate on software GL');
- assert.match(source,/gradePixels\(pixels\.data,matrix\)/);
- assert.match(source,/catch\{\/\* keep the ungraded/,'a tainted canvas must fall back, not crash');
- assert.match(source,/bakeGrade\(this,this\.graded,this\.layout,p\.age\);bakeGrade\(this,this\.graded,this\.layout,p\.enemyAge\)/);
- assert.match(source,/globalCompositeOperation='source-atop'/,'baked vignette must not paint into transparent foreground pixels');
- assert.match(source,/keyLightRays\(age,groundY,0,true\)/,'baked rays use the still, reduced-motion composition');
- assert.doesNotMatch(source,/this\.vignette|this\.rays/,'no full-screen blended layers per frame');
- for(const layer of ['halos','glow'])assert.match(source,new RegExp(`this\\.${layer}=this\\.add\\.graphics\\(\\)\\.setBlendMode\\(Phaser\\.BlendModes\\.ADD\\)`));
- assert.ok(source.indexOf('this.glow=this.add.graphics()')<source.indexOf('this.bars=this.add.graphics()'),'health bars must draw above glow');
- assert.match(source,/function flare\([^)]*\):void \{\n\s+if\(host\.reduce\(\)\)return;/,'reduced motion must not flash');
- assert.match(source,/if\(!this\.reduce\)\{this\.effects\.cameraKick\(100,\.0015,4\);this\.cameras\.main\.flash/);
+test('no colour pass runs over the painted chapters: each is lit in its own picture',()=>{
+ for(let age=0;age<6;age++)assert.ok(storybookArt(age),`chapter ${age} is a painting`);
+ assert.doesNotMatch(readFileSync(new URL('../src/view/battlefield-scene.ts',import.meta.url),'utf8'),/bakeGrade/);
 });
 
 test('bright chapters keep a dimmer road pool so troops stay darker than the lane',()=>{

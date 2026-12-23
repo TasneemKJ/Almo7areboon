@@ -1,5 +1,5 @@
 # Almo7areboon interface bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.2 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 The screens, the controls and their CSS, as one rule set. Hidden `check:` tags hold the exact text in the cited file.
 The interaction contract is the root `UX-CONTRACT.md` and the design rules `DESIGN_RULES.md`; this page describes the
@@ -42,7 +42,13 @@ code. Colours are owned by [STYLE.md](STYLE.md) §3; words by [LANGUAGE.md](LANG
   catalogue in `src/vendor/more-games/catalog.json`).
 
 ## 3. Materials
-- Dialogs are paper pages: paper surface, brass rule, serif display title (`DESIGN.md` "UI/UX principles").
+- **Paper, wood and cloth** (`src/ui/paper.css`, 2026-12-23). Words sit on things from the tale, never on a card, tile or panel:
+  a page of the company's ledger (dialogs), a honey-wood sign (the one act), undyed linen (the other ways, back), teal cloth (an act
+  that changes the company), dark wood (the title's quiet ways, an order not ready). A choice made is ringed in ink; a list is
+  separated by a dashed pen line; a count is pen strokes in fives, never a bar.
+<!-- check: src/ui/paper.css ::  border-image:url('/art/storybook/interface/ledger-page.webp') 120 58 120 74 fill/64px 31px 64px 40px/0 stretch; -->
+- The long screens (the Road, the cards) are pages of the same ledger. Settings are drawn with the same pen: an ink box and tick,
+  a cord and a wooden bead. The close mark is a pen cross, never a badge. A collectible's rarity is the colour of its ink rule.
 - Brass controls: dark foot, thin brass seam, small inner highlight (`src/ui/material-language.css`;
   `.order-banner button` in `src/ui/battle-banner.css`).
 - Type: Latin body on the system stack (`src/style.css` `:root`), display headings in Georgia
@@ -78,6 +84,14 @@ Gate: `npm test`, then `npm run review:clip`, `npm run review:overlap` and `npm 
 3. Keep the tablet sizes in `tablet.css` in step.
 Gate: `npm test` (`tests/world-first-hud.test.ts` and the layout tests), then `npm run review:overlap` at 320x568 and 844x390.
 
+### Recipe: Paint a surface for words
+1. Give Gemini one of the game's own painted objects of the same material (the ledger came from `public/art/storybook/camp/journal.webp`)
+   on flat #FF00FF and ask for the new surface by the same hand: seen flat from the front, thick wobbly ink edge, details near the
+   edges, **the middle calm, empty and even**, no text, no shadow.
+2. `python3 scripts/pack-paper.py <page sheet> <signs sheet>`: keys, despills, crops; sources in `art-source/storybook/paper/`.
+3. Use it as a `border-image` with `fill`: slices keep the corners and the edge, only the calm middle stretches.
+Gate: `npm test` (`tests/paper-material.test.ts`), then `node --experimental-strip-types scripts/look-paper.mjs <out> ar` and `en` and look.
+
 ## Contradictions found
 - `DESIGN.md` "Flat Preferences" lists seven fields; the code has eight (Language is the first).
 - `UX-CONTRACT.md` opens with "no real-money transactions or backend calls"; the iPhone app sells Chapters 4 to 6
@@ -89,6 +103,19 @@ Gate: `npm test` (`tests/world-first-hud.test.ts` and the layout tests), then `n
 - Settings shows the version from `package.json` (1.1.0, through `__GAME_VERSION__` in `vite.config.ts`); the store
   sells 1.7 (PIPELINE.md).
 
+## The camp is the menu (v1.2)
+The company stands in the camp as people, the front row and the biggest thing on the screen; a tap on one plants a sign with
+their trade, their price and one button. The road is the chapter's own painted valley: a won battle has a lit lamp, the next one
+glows, later ones stand in mist. The road fills the screen; its battles keep a strip of ground that the sign never covers. Nobody and nothing here is a card, a tile or a list. On an iPad the camp grows with the picture.
+Recipe: `troopLineHtml()` in `src/ui/camp-screen.ts`, `battleRoadHtml()` in `src/ui/road-screen.ts`, `src/ui/camp-menu.css`; portraits
+are the shipped unit portraits, shown by height because the figure fills only the middle half of its picture. No new colours: paper,
+wood and cloth as in v1.1. Look with `scripts/look-all.mjs <out> ar 393x852 80,81,82,83`.
+<!-- check: src/ui/camp-menu.css :: .camp-places .camp-place-company{grid-area:2/1/3/6; -->
+<!-- check: src/ui/camp-screen.ts :: export function troopLineHtml(p:Readonly<Profile>,forward?:UnitKind):string { -->
+<!-- check: src/ui/road-screen.ts :: export function battleRoadHtml( -->
+
 ## Changelog
+- v1.2 · 2026-12-23: the company and the road are places in the camp, not lists (bible locks delegated by the owner, 2026-12-21).
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.1 · 2026-12-23: paper, wood and cloth replace the cream cards and enamel buttons (bible locks delegated by the owner, 2026-12-21).

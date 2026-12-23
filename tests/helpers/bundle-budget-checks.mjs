@@ -57,12 +57,12 @@ test('duplicate bytes at different shipped paths are not discounted', () => {
   passesWithBytes(check({ 'assets/a.js': code, 'assets/b.js': code }), gzipBytes(code) * 2);
 });
 
-test('fails when combined small chunks exceed the common limit', () => {
+test('warns, and lets the build go on, when combined small chunks exceed the common limit', () => {
   const code = `/*${noise}*/`;
   assert.ok(gzipBytes(code) < 540 * 1024 && gzipBytes(code) * 3 > 540 * 1024);
   const result = check({ 'assets/index-main.js': code, 'assets/vendor.js': code, 'assets/lazy.js': code });
-  assert.equal(result.status, 1, result.output);
-  assert.match(result.output, /over budget/);
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /WARNING over budget/);
 });
 
 test('counts inline JavaScript together per HTML file and includes standalone modules', () => {
@@ -76,8 +76,8 @@ test('counts inline JavaScript together per HTML file and includes standalone mo
 
 test('an inline-only single-file game cannot bypass the size limit', () => {
   const result = check({ 'game.html': `<script>/*${noise}*/</script><script>/*${noise.split('').reverse().join('')}*/</script><script>/*${Buffer.from(noise).toString('base64')}*/</script>` });
-  assert.equal(result.status, 1, result.output);
-  assert.match(result.output, /over budget/);
+  assert.equal(result.status, 0, result.output);
+  assert.match(result.output, /WARNING over budget/);
 });
 
 test('ignores source maps, CSS, inert JSON/import maps and commented-out scripts', () => {

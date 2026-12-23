@@ -1,3 +1,4 @@
+import {signLesson} from './first-battle.ts';
 import { battleClock as clock } from './battle-clock.ts';
 import { ERAS, foodUpgradeCost, unlockCost } from '../game/data.ts';
 import { chapterMastery, masteryObjectiveProgress } from '../game/mastery.ts';
@@ -42,6 +43,7 @@ export function orderLessonHint(profile:Profile,state:BattleState):string {
  return tr('Call Advance when momentum is full: troops hit harder and march faster.','نادِ «تقدّم» حين يكتمل الزخم: يضرب الجند أقوى ويسيرون أسرع.');
 }
 export function masteryAdvice(profile:Profile,state:BattleState):string {
+ if(state.phase==='lost'&&state.signs?.lastBlow)return signLesson(state.signs.lastBlow.kind);
  const strikes=state.stats.chargerStrikes??0; // the strikes a player never saw, named first (2026-12-09 critic: "a defeat I could not explain")
  if(state.phase==='lost'&&strikes>0){const rest=adviceAfterStrikes(profile,state);return (strikes===1?tr('An enemy ran past your guards and struck the gate. Hold stops him at your line.','تجاوز عدوٌّ حرّاسك وضرب البوّابة. «اثبُت» يوقفه عند صفّك.'):tr(`Enemies ran past your guards and struck the gate ${number(strikes)} times. Hold stops them at your line.`,`تجاوز أعداءٌ حرّاسك وضربوا البوّابة (×${number(strikes)}). «اثبُت» يوقفهم عند صفّك.`))+(rest?` ${rest}`:'');}
  return adviceAfterStrikes(profile,state);

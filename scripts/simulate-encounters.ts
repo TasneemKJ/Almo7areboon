@@ -1,7 +1,7 @@
 import { pathToFileURL } from 'node:url';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
-import { chargerHoldDue } from '../src/game/first-push.ts';
+import { answerDue } from '../src/game/first-push.ts';
 import { eraEconomyScale } from '../src/game/data.ts';
 import type { UnitKind } from '../src/game/types.ts';
 
@@ -25,7 +25,7 @@ export function runEncounter(age: number, timeline: number, upgrades: 0 | 2, pol
       if(policy==='threat-aware'&&(preview?.number??6)!==previewNumber){previewNumber=preview?.number??6;sequenceIndex=0;}
       const sequence=policy==='threat-aware'?counters[preview?.intent??'final']:sequences[policy];
       if((policy==='immediate-melee'||policy==='threat-aware'||game.state.time>10)&&game.dispatch({type:'spawn',kind:sequence[sequenceIndex%sequence.length]}))sequenceIndex++;
-      if(!game.state.lateCharges&&chargerHoldDue(game.state))game.dispatch({type:'order',order:'hold'});
+      if(!game.state.lateCharges&&answerDue(game.state)) game.dispatch({ type: 'order', order: answerDue(game.state)! });
     }
     game.step(1/60);game.drainEvents();
     maxPlayerArmy=Math.max(maxPlayerArmy,game.state.units.filter(u=>u.side==='player').length);maxEnemyArmy=Math.max(maxEnemyArmy,game.state.units.filter(u=>u.side==='enemy').length);

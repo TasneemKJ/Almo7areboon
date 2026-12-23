@@ -1,5 +1,5 @@
 # Almo7areboon character bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 Who lives in the tale, what each one is in code, and how each is drawn. Hidden `check:` tags hold the exact text in the
 cited file. How figures move is [ANIMATION.md](ANIMATION.md) and [MOTION.md](MOTION.md); the look is
@@ -60,7 +60,7 @@ reach the screen (`DESIGN.md` "names that belong to this tale").
   cut from a museum Syrian damir coat, and the trim is "not a copied Palestinian embroidery pattern"
   (`levantine-wardrobe.ts` header).
 <!-- check: src/view/levantine-wardrobe.ts :: // Fictional chapter costumes, not historical reconstructions. The fourth chapter's -->
-- **Pose.** `troopPose` (`src/view/visual-theme.ts`) picks the frame: a ping-pong walk `WALK_SEQ = [0,1,2,3,2,1]`,
+- **Pose.** `troopPose` (`src/view/visual-theme.ts`) picks the frame: the walk `WALK_SEQ = [1,2,3,2]`,
   attack frames 4 and 5, frame 0 when still or under reduced motion. ANIMATION.md owns the timing.
 
 ## 5. Dignity and the trope check (studio rule)
@@ -69,17 +69,19 @@ reach the screen (`DESIGN.md` "names that belong to this tale").
 - On 2026-11-24 the owner made a trope call: no troop sprites on Home, "the round-nosed figures stay off the first
   screen", and `npm run review:home` fails if one is drawn (`DESIGN.md` "Home scene and tablets").
 <!-- check: DESIGN.md :: No troop sprites on Home (owner trope call, 2026-11-24: the round-nosed figures stay off the first screen; review:home fails if one is drawn) -->
-- **Finding (not fixed here).** The same painted portraits and strips are still the troops in battle, on the field
-  tray and in Camp. A look at `public/art/storybook/pathkeeper-portrait.webp` and
-  `public/art/storybook/olive/fieldhand-portrait.webp` at HEAD shows large, red, bulbous noses on chubby figures. Under
-  the studio rule (no ethnic caricature, no round-nose trope) this is open for the owner. No pose shows an attack on
+- **Decided by the owner, 2026-12-23** (closes the open question on noses): the original chapter 1 rider, with big round
+  eyes, a big rosy nose, curls, a chubby body and speckled paint, is the look they prefer, shown beside a version with a
+  smaller nose and calmer eyes. The first paintings of all 18 troops are that hand: keep their faces as they are. The
+  smoother Pathkeeper with a staff (2026-12-19) was another hand; the first one is back. Dignity still holds: every
+  troop, on both sides, is drawn the same warm way, and nobody is mocked for how they look.
+- No pose shows an attack on
   people beyond the lane fight, and there is no blood (`listing.json` `ageRating.note`).
 
 ## Recipes
 
 ### Recipe: Add or redraw a troop
-1. Write the brief from §4 and STYLE.md §1, and add the dignity terms: natural nose and face proportions, upright
-   posture, accurate everyday dress for the chapter, no ethnic exaggeration.
+1. Write the brief from §4 and STYLE.md §1. Give the painter the chapter 1 rider (`art-source/storybook/rider.webp`) as
+   the paint and face reference, with upright posture and accurate everyday dress for the chapter.
 2. Generate a six-pose sheet, put it in `art-source/storybook/<chapter>/`, pack it with
    `scripts/prepare-storybook-art.cjs --<chapter>` (feet on `BASELINE`).
 3. Add its shown name to both tables in `chapter-presentation.ts`; never rename the internal `data.ts` name (saves and
@@ -108,3 +110,4 @@ Gate: `npm test`; the studio Arabic lint's masc count must not grow (LANGUAGE.md
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.1 · 2026-12-23: the owner chose the first paintings' faces; the first Pathkeeper is back; new walk poses.

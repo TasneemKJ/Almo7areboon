@@ -63,14 +63,14 @@ test('after the first battle the storyteller tells it: a few lines naming the tr
         if (outcome === 'won') g.state.enemyHp = 0; else g.state.playerHp = 0;
         g.step(1 / 60);
         const lines = firstBattleTale(g.profile, g.state);
-        assert.ok(lines.length >= 2 && lines.length <= 3, `${lang} ${outcome}: ${lines.length} lines`);
+        assert.equal(lines.length, outcome === 'won' ? 2 : 0, `${lang} ${outcome}: a loss says only why (2026-12-23)`);
         for (const l of lines) {
           assert.doesNotMatch(l, /!|لمس|birth|born|ولادة|ميلاد|مولود/);
           if (lang === 'ar') assert.doesNotMatch(l, SECOND_PERSON, `no gendered address: ${l}`);
           else assert.doesNotMatch(l, /\byou\b|\byour\b/i, l);
         }
         const html = compactResultsHtml(g.profile, g.state, false, true);
-        assert.match(html, /class="result-tale"/); for (const l of lines) assert.ok(html.includes(l));
+        assert.equal(/class="result-tale"/.test(html), outcome === 'won'); for (const l of lines) assert.ok(html.includes(l));
       }
     } finally { setLang('en'); }
   }

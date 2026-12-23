@@ -71,24 +71,35 @@
 html:has(#modal-layer:not([hidden])),body:has(#modal-layer:not([hidden])),
 #app:has(#modal-layer:not([hidden])){height:100dvh;min-height:0;overflow:hidden}
 .game-shell:has(#modal-layer:not([hidden])){height:100dvh;min-height:0;max-height:none}
-.dialog:has(>.compact-result){max-width:390px;padding:24px 20px;overflow:auto}
-.compact-result>.eyebrow{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted)}
-.result-dialog .compact-result h2{font-size:34px;line-height:1.1;margin:10px 0 14px}
-.compact-result[data-outcome="lost"] h2{color:#51697c}
-.compact-result-reward{font-size:18px;font-weight:800;margin:0 0 4px;color:var(--ink)}
-.compact-result-settled{font-size:11px;margin:0;color:var(--muted)}
-.compact-result-next{font-size:13px;line-height:1.45;margin:14px 0 18px}
-.compact-result-actions{display:grid;gap:9px}
-.compact-result-actions>.big-button{width:100%;min-height:46px;padding:10px 12px;font-size:14px;line-height:1.3;white-space:normal}
+/* The end of a battle stands on the field's own wooden board (field-board.css), rising from the bottom edge: the gate that
+   stood or fell stays in sight above it. No paper card, no second picture of the place. */
+.modal-layer:has(.compact-result){place-items:end center;padding:0;background:linear-gradient(180deg,#0b293b00 30%,#0b1a14b3 100%);backdrop-filter:none}
+.dialog:has(>.compact-result){max-width:none;border:0;border-radius:0;color:#fff1d0;overflow:auto;
+ padding:18px max(20px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+ background:linear-gradient(180deg,#e9cf9466 0,#e9cf9466 1px,#2a1a10 1px,#2a1a10 3px,transparent 3px),
+  repeating-linear-gradient(90deg,#0000 0 19px,#2a1a1014 19px 21px,#0000 21px 47px,#f3d9a60c 47px 49px),
+  linear-gradient(180deg,#5a3b23 0,#452c19 60%,#38230f 100%);
+ box-shadow:0 -6px 14px #0b1a1466,inset 0 2px 0 #f6dca81f}
+.compact-result{max-width:420px;margin-inline:auto}
+.compact-result>.eyebrow{display:block;font-size:12px;color:#e6cfa0}
+.result-dialog .compact-result h2,.result-dialog .compact-result[data-outcome="lost"] h2{font-size:32px;line-height:1.2;margin:0 0 6px;color:#ffe9ad}
+.compact-result-reward{display:flex;justify-content:center;gap:20px;font-size:24px;font-weight:800;margin:0;color:#fff1d0}
+.compact-result-reward>span{display:inline-flex;align-items:center;gap:7px}
+.compact-result-reward .icon{width:28px;height:28px}
+.compact-result p:not(.compact-result-reward){font-size:15px;line-height:1.6;margin:8px 0 0;color:#fbeccb}
+.compact-result-actions{display:grid;gap:6px;margin-top:14px}
+.compact-result-actions>.big-button{width:100%;min-height:50px;padding:10px 12px;font-size:16px;line-height:1.3;white-space:normal}
+.result-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:22px}
+.result-links>button,.result-journey{min-height:44px;padding:8px 10px;border:0;background:none;color:#f3dcae;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
 .result-back{position:sticky;top:0;z-index:3;width:100%;margin-bottom:16px}
 .result-back::before{content:"";position:absolute;inset:-28px 0 -8px;z-index:-1;background:var(--paper);box-shadow:-24px 0 0 var(--paper),24px 0 0 var(--paper);pointer-events:none}
 @media(max-height:440px) and (orientation:landscape){
- .dialog:has(>.compact-result){max-width:650px;padding:18px 22px}
- .compact-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.9fr);column-gap:24px;align-items:center;text-align:start}
- .compact-result-actions{grid-column:2;grid-row:1/span 5}
- .compact-result>.eyebrow,.compact-result>h2,.compact-result>p{grid-column:1}
- .result-dialog .compact-result h2{font-size:30px;margin:6px 0 10px}
- .compact-result-next{margin:10px 0 0}
+ .dialog:has(>.compact-result){padding-block:12px 8px}
+ .compact-result{max-width:680px;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.8fr);column-gap:24px;align-items:center;text-align:start}
+ .compact-result-actions{grid-column:2;grid-row:1/span 5;margin:0}
+ .compact-result>:not(.compact-result-actions){grid-column:1}
+ .compact-result-reward{justify-content:start}
+ .result-dialog .compact-result h2{font-size:26px}
 }
 /* The journey path under the chapter name: six lamps, the current one lit; a locked stretch is dimmed and opens Full Journey. */
 #entry-path{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:10px}
@@ -99,16 +110,7 @@ html:has(#modal-layer:not([hidden])),body:has(#modal-layer:not([hidden])),
 .entry-path .path-locked{border-style:dashed;opacity:.55}
 .entry-path-note{font:inherit;font-size:12.5px;color:#f3e3bb;background:none;border:0;padding:0 6px;min-height:28px}
 button.entry-path-note{min-height:44px;margin-top:4px;padding:6px 14px;border:1px solid #d5ab6666;border-radius:999px;background:rgba(12,30,29,.68);backdrop-filter:blur(4px);text-decoration:none;cursor:pointer;box-shadow:0 2px 10px #06141466}
-/* The postcard home: a quiet brass-edged line under the result, not a fourth big choice. */
-.result-postcard{display:block;margin:2px auto 10px;min-height:44px;padding:8px 18px;border:1px solid #c7a773;border-radius:22px;background:#c7a7731f;color:inherit;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;touch-action:manipulation}
-.result-postcard::before{content:"";display:inline-block;width:.55em;height:.8em;margin-inline-end:.5em;vertical-align:-.05em;border-radius:2px 2px 3px 3px;background:#ffdc92;box-shadow:0 0 8px #ffd18a,0 0 0 2px #c7a773}
-.result-journey{display:block;margin:0 auto 8px;min-height:44px;padding:8px 16px;border:0;background:none;color:inherit;font:inherit;font-size:.9rem;font-weight:700;text-decoration:underline;text-decoration-color:#c7a773;text-underline-offset:4px;cursor:pointer;touch-action:manipulation}
-/* The storyteller's chronicle of the first battle (results-screen.ts, DESIGN.md #79): his voice, set apart, quiet. */
-.result-tale{margin:0 0 18px;padding:10px 14px;border-inline-start:3px solid #b7955f;background:#efe3c4;border-radius:2px 10px 10px 2px;text-align:start}
-.result-tale p{margin:0;font:italic 13px/1.5 Georgia,serif;color:#3d3222}
-.result-tale p+p{margin-top:6px}
-:root[lang="ar"] .result-tale p{font-style:normal;line-height:1.75}
-@media(max-height:440px) and (orientation:landscape){.compact-result>.result-tale{grid-column:1}}
+.result-journey{display:block;margin:0 auto;text-decoration:underline;text-decoration-color:#c7a773;text-underline-offset:4px}
 
 /* 2026-12-10 Antigravity animation audit (studio/art-review/2026-12-10-anim/verdict.md): a dialog popped in one frame after the dim.
    A newly opened dialog settles in; a re-render of the same one does not replay it; the film is a cut; reduced motion stops it (continuation.css). */

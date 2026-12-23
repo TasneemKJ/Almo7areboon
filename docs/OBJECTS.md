@@ -1,5 +1,5 @@
 # Almo7areboon objects bible
-Locked: v1.0 · 2026-12-04 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 The things in the world that are not people: gates, the banner, the sack, projectiles, blades, lanterns, cards and
 icons. Every concrete value names the file and the constant or function it comes from. Hidden `check:` tags hold
@@ -18,7 +18,11 @@ Which one an object uses is decided per object; there is no single rule in code.
 - Each chapter has a painted `shelter.webp` (and `shelter-hd.webp`) in its folder (`chapters`,
   `src/view/storybook-art.ts`). Drawn 148 units wide; the enemy copy is mirrored and tinted `0xdf9f88`
   (`createBaseSprite`, `src/view/battlefield-sprites.ts`).
-<!-- check: src/view/battlefield-sprites.ts ::     if(storybookArt(age)&&side==='enemy')image.setTint(0xdf9f88); -->
+- **Chapter 1 has two gates** (owner's style decision, 2026-12-23): the home gate (`shelter.webp`: cream plaster, tiles,
+  vine, a teal cloth with a cream diamond, a lit lantern) and the rival's own (`rival-gate.webp`: one low block of
+  rust-brown stone, flat roof, torn red cloth, brazier, throwing stones), neither mirrored nor tinted (`rivalGate`).
+<!-- check: src/view/storybook-art.ts :: export const rivalGate=(age:number):boolean=>age===0; -->
+<!-- check: src/view/battlefield-sprites.ts ::     if(mirrored)image.setTint(0xdf9f88); -->
 - A code-drawn fallback exists per chapter: `stone-shelter`, `terrace-store`, `quay-gate`, `workshop-gate`,
   `hill-station`, `courtyard-station` (`names`, `src/view/levantine-bases.ts`). "Gameplay outposts are fictional and
   are not religious or identifiable civilian monuments."
@@ -73,6 +77,15 @@ A size scale shared by all props, a rule for when an object is raster or code, a
 
 ## Recipes
 
+### Recipe: Paint a building in the game's own hand
+1. Never describe the style from nothing: words alone gave thin ink (12% dark edge against 55%, 2026-12-23). Put the
+   nearest shipped painting from `art-source/storybook/` on flat #FF00FF and ask Gemini to **edit** it: list what stays
+   (ink contour, speckled gouache, chunky stones, colour, view), then what changes, then what is removed.
+2. Cut it with `scripts/key-magenta.py`, save the cut-out in `art-source/storybook/`, pack with `scripts/pack-gates.py`.
+3. Measure with `scripts/style-measure.py`: ink edge 37 to 59%, colour strength 53 to 60% (the older houses).
+4. Place its cracks on stone (`base-damage.ts`), refresh `tests/fixtures/storybook-shelter-alpha.json`.
+Gate: `npm test`, a blind line-up with the outside judge, then `node scripts/look-signs.mjs <out> 0 none ar`.
+
 ### Recipe: Add a field object
 1. Decide raster or code. Raster: add the source to `art-source/storybook/`, pack it with the scripts, list it in
    `src/view/visual-assets.ts`. Code: an SVG or Graphics painter in `src/view/` in the scenery's ink and brass.
@@ -100,3 +113,4 @@ Gate: `npm test` (`tests/combat-feedback.test.ts`); `node scripts/export-art-rev
 ## Changelog
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
+- v1.1 · 2026-12-23: chapter 1's rival has a gate of its own (bible locks delegated by the owner, 2026-12-21).

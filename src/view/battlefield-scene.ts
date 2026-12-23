@@ -10,12 +10,11 @@ import {ensureVillageLight,villageOrderHudChanged,type VillageViewport} from './
 import {type VillageMoodSnapshot} from './village-mood.ts';
 import {createVillageMuster,rememberVillageMuster,villageMusterFrame} from './village-muster.ts';
 import {lanePresentation,projectileLift} from './lane-perspective.ts';
-import {foregroundTexture,landscapeTexture,PROP_ASSETS,propTexture,visualAssets} from './visual-assets.ts';
+import {foregroundTexture,landscapeTexture,PROP_ASSETS,propTexture,visualAssets,placeAge} from './visual-assets.ts';
 import {waveArrivalForPort,type WaveArrivalFrame} from './wave-arrival.ts';
 import {battlefieldMemoryIntentForHit,type BattlefieldMemoryInput} from './battlefield-memory.ts';
 import {compactNumber} from '../game/format.ts';
 import {createHudMeasure} from './battlefield-hud.ts';
-import {bakeGrade} from './battlefield-grade.ts';
 import {createBattlefieldMarks} from './battlefield-marks.ts';
 import {createBattlefieldEffects} from './battlefield-effects.ts';
 import {createBattlefieldArmy} from './battlefield-army.ts';
@@ -23,6 +22,7 @@ import {tr} from '../game/locale.ts';
 import {createBattlefieldAtmosphere} from './battlefield-atmosphere.ts';
 import {paintBaseDamage,paintHealthBars,paintOrders} from './battlefield-overlays.ts';
 import {tint,xAt} from './battlefield-types.ts';
+import {SIGN_THROWER} from './battlefield-troop-paint.ts';
 import type {BattleState,GameEvent,GamePort,Side,Phase} from '../game/types';
 
 export interface SceneHost {
@@ -77,7 +77,6 @@ class Battlefield extends Phaser.Scene {
   private clouds!:Phaser.GameObjects.Container;
   private stars!:Phaser.GameObjects.Container;
   private streak!:Phaser.GameObjects.Graphics;
-  private graded=new Set<string>();
   private baseText:Phaser.GameObjects.Text[]=[];
   private campProps!:Phaser.GameObjects.Graphics;
   private layout=arenaLayout(450,430);
@@ -115,14 +114,14 @@ class Battlefield extends Phaser.Scene {
     for(let frame=0;frame<asset.frames;frame++)texture.add(String(frame),0,frame*frameWidth,0,frameWidth,asset.height);
    }
    this.world=this.add.container();
-   this.sky=this.add.image(0,0,this.textures.exists(landscapeTexture(game.profile.age))?landscapeTexture(game.profile.age):'__WHITE').setOrigin(0);
+   this.sky=this.add.image(0,0,this.textures.exists(landscapeTexture(placeAge(game.profile)))?landscapeTexture(placeAge(game.profile)):'__WHITE').setOrigin(0);
    this.world.add(this.sky);
    this.stars=this.add.container();this.world.add(this.stars);
    this.streak=this.add.graphics().setBlendMode(Phaser.BlendModes.ADD);this.world.add(this.streak);
    this.clouds=this.add.container();this.world.add(this.clouds);
    this.ambience=this.add.graphics();this.world.add(this.ambience);
    this.stageLight=this.add.container();this.world.add(this.stageLight);
-   if(storybookArt(game.profile.age))this.initVillageLights();
+   if(storybookArt(placeAge(game.profile)))this.initVillageLights();
    this.shadows=this.add.graphics();this.world.add(this.shadows);
    this.halos=this.add.graphics().setBlendMode(Phaser.BlendModes.ADD);this.world.add(this.halos);
    // The Lamplighter's lanterns (app subscription): behind the gate and the army, never in front of a troop.
@@ -135,7 +134,7 @@ class Battlefield extends Phaser.Scene {
    this.baseDamage=this.add.graphics();this.armyLayer.add(this.baseDamage);
    // Fixed pools share the actor sort; no masks or per-particle game objects.
    for(let lane=0;lane<3;lane++){const g=this.add.graphics();this.armyLayer.add(g);this.groundFx.push(g);}
-   this.foreground=this.add.image(0,0,this.textures.exists(foregroundTexture(game.profile.age))?foregroundTexture(game.profile.age):'__WHITE').setOrigin(0);
+   this.foreground=this.add.image(0,0,this.textures.exists(foregroundTexture(placeAge(game.profile)))?foregroundTexture(placeAge(game.profile)):'__WHITE').setOrigin(0);
    if(this.foreground.texture.key==='__WHITE')this.foreground.setVisible(false);
    this.world.add(this.foreground);
    this.mist=this.add.container();this.world.add(this.mist);
@@ -165,9 +164,9 @@ class Battlefield extends Phaser.Scene {
   }
   private cacheVillageViewport():void {
    const host=this.ctx,{game}=host;
-   const viewport=this.hud.viewport(game.profile.age);
+   const viewport=this.hud.viewport(placeAge(game.profile));
    this.villageViewport=viewport;
-   this.storybookDepth=cacheStorybookDepth(game.profile.age,viewport);
+   this.storybookDepth=cacheStorybookDepth(placeAge(game.profile),viewport);
    this.villageHudPaused=game.state.paused;
    this.marks.setHudBounds(this.hud.regions());
   }
@@ -196,12 +195,11 @@ class Battlefield extends Phaser.Scene {
    const host=this.ctx,{game,element}=host;
    const p=game.profile,key=`${p.age}:${p.enemyAge}`;
    if(this.ages===key)return;this.ages=key;
-   bakeGrade(this,this.graded,this.layout,p.age);bakeGrade(this,this.graded,this.layout,p.enemyAge);
-   const backdrop=landscapeTexture(p.age),foreground=foregroundTexture(p.age);
-   if(this.textures.exists(backdrop))this.sky.setTexture(backdrop).clearTint();else this.sky.setTexture('__WHITE').setTint(tint(visualEra(p.age).ground));
+   const backdrop=landscapeTexture(placeAge(p)),foreground=foregroundTexture(placeAge(p));
+   if(this.textures.exists(backdrop))this.sky.setTexture(backdrop).clearTint();else this.sky.setTexture('__WHITE').setTint(tint(visualEra(placeAge(p)).ground));
    if(this.textures.exists(foreground))this.foreground.setTexture(foreground).setVisible(true).clearTint();else this.foreground.setVisible(false);
    this.placeLandscape();this.placeForeground();
-   if(storybookArt(p.age))this.initVillageLights();
+   if(storybookArt(placeAge(p)))this.initVillageLights();
    this.cacheVillageViewport();
    this.army.syncActors(p);
    const shell=element.closest<HTMLElement>('.game-shell');
@@ -218,10 +216,14 @@ class Battlefield extends Phaser.Scene {
    }
    if(e.type==='charger'){
     // Battle 1's charger (game/first-push.ts): its run, the Hold that stops it, the blow on the gate.
-    if(e.outcome==='charging'){this.effects.floatText(xAt(Math.min(e.x??500,690)),y-58,tr('HE RUNS FOR YOUR GATE','يندفع نحو بوّابتك'),'#f0b98a',false);this.effects.ring(x,y-10,0xf0b98a,22);return;}
+    // A sign names the threat, never its answer; the thrower's words sit over the enemy gate.
+    const thrower=e.sign==='draw';
+    if(e.outcome==='charging'){this.effects.floatText(xAt(Math.min(e.x??500,690)),thrower?this.layout.groundY-174:y-66,thrower?tr('A THROWER ON THE GATE','رامٍ فوق البوّابة'):e.sign?tr('A RIDER GETS READY','فارسٌ يتأهّب'):tr('HE RUNS FOR YOUR GATE','يندفع نحو بوّابتك'),'#f0b98a',false);if(thrower)return;this.effects.ring(x,y-10,0xf0b98a,22);return;}
+    if(e.outcome==='stopped'&&thrower){this.effects.floatText(330,this.layout.groundY-118,tr('HE CLIMBS DOWN','نزل الرامي'),'#f0ce87',false);return;}
     if(e.outcome==='stopped'){this.effects.floatText(x,y-50,tr('STOPPED AT THE LINE','توقّف عند الصفّ'),'#a9dfdc',false);this.effects.ring(x,y-10,0xa9dfdc,26);this.effects.emit(x,y-12,12,0xa9dfdc,true,.5,e.lane??1);return;}
-    this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,true,'player',game.profile.age);
-    this.effects.floatText(x+40,this.layout.groundY-70,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
+    if(thrower&&!this.reduce)for(let i=0;i<3;i++)this.effects.pushBolt({from:{x:SIGN_THROWER.x-SIGN_THROWER.tip,y:this.layout.groundY-SIGN_THROWER.lift-SIGN_THROWER.tipUp},to:{x:58+i*13,y:this.layout.groundY-18-i*7},life:.42+i*.09,max:.42+i*.09,arc:64+i*8,age:0,kind:1,side:'enemy',heavy:i===0,damage:i===0?e.amount??0:0,targetBase:true,targetAge:game.profile.age});
+    else this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,true,'player',game.profile.age);
+    this.effects.floatText(x+62,this.layout.groundY-122,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
    }
    if(e.type==='win'||e.type==='lose')this.aftermath={phase:e.type==='win'?'won':'lost',at:this.clock};
    if(e.type==='win'||e.type==='lose')this.effects.addTrauma(.85);

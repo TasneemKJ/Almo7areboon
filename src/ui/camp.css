@@ -38,7 +38,7 @@
 .camp-storehouse{display:block;position:relative;width:100%;height:100%}.camp-storehouse-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}.camp-stock-food{position:absolute;right:17%;bottom:4%;width:24%;height:24%;object-fit:contain;filter:drop-shadow(0 2px 2px #102a2966)}
 /* Next journal goal (read-only) under the destination, on the same dark plate as the place names so both read over any painted ground. */
 .camp-heading>p:not(.eyebrow){font-size:.75rem;line-height:1.45;margin:0}
-.camp-heading>.camp-goal{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#102c29c7;color:#ffe6a6;font-weight:700}
+.camp-heading>.camp-goal{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#102c29c7;color:#ffe6a6;font:inherit;font-size:.75rem;line-height:1.45;font-weight:700;min-height:44px;border:0;cursor:pointer;touch-action:manipulation}
 /* Counsel: the one place worth a visit carries the village lantern; the other places step back but stay tappable. */
 .camp-places[data-counsel] .camp-place:not(.camp-place-counsel){opacity:.84;filter:saturate(.88)}
 .camp-place-counsel .camp-place-art{filter:drop-shadow(0 3px 3px #102f2b80) drop-shadow(0 0 16px #ffd18ab3);animation:camp-counsel-pulse 3.2s ease-in-out infinite}

@@ -1,7 +1,7 @@
 name: Preview
 
-# Vercel builds only main automatically (vercel.json git.deploymentEnabled).
-# Previews of any other branch are manual: Actions -> Preview -> Run workflow,
+# Since 2026-12-23 (owner): no game is published to Vercel. Vercel builds nothing by itself
+# (vercel.json git.deploymentEnabled false). This preview runs only by hand: Actions -> Preview -> Run workflow,
 # pick a ref. Each run spends one Vercel deployment and never touches production.
 on:
   workflow_dispatch:

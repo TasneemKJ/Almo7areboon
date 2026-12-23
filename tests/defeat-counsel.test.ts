@@ -13,11 +13,11 @@ test('a defeat with coins to spend sends the player to the one lit Camp place in
   setLang('en');
   const g = lostAtChapter2(560), before = JSON.stringify([g.profile, g.state]);
   const html = compactResultsHtml(g.profile, g.state);
-  assert.equal(controls(html), 3);
+  assert.equal(controls(html), 4);
   assert.match(html, /data-command="result-counsel" data-counsel="storehouse"/);
   assert.match(html, />To the storehouse</);
   assert.match(html, /bread/);
-  assert.doesNotMatch(html, /data-command="retry"/);
+  assert.doesNotMatch(html, /data-command="retry"[^>]*data-primary/, 'fighting again is the quiet link, never the main button (2026-12-23)');
   assert.equal(JSON.stringify([g.profile, g.state]), before, 'reading the counsel spends nothing');
 });
 

@@ -16,7 +16,7 @@ function fight(g:Game, deploy=true, chunk=1, pacing:1|2=1) {
     if(deploy) {
       if(g.state.time>=8)g.dispatch({type:'skill',skill:'food'});
       const enemies=g.state.units.filter(u=>u.side==='enemy'&&u.hp>0);
-      if(g.profile.enemyAge!==2 && enemies.length>=3)g.dispatch({type:'skill',skill:'freeze'});
+      if(g.profile.enemyAge!==2 && !g.state.signs?.now&&enemies.length>=3)g.dispatch({type:'skill',skill:'freeze'});
       if(g.profile.enemyAge!==2 && enemies.length>=3)g.dispatch({type:'skill',skill:'meteor'});
       const roles=([0,1,2] as const).filter(kind=>g.profile.unlocked[kind]); const kind=roles[cycle%roles.length];
       const reserve = (g.profile.enemyAge===3 || g.profile.enemyAge===4) ? !g.state.skillsUsed.includes('freeze') : g.profile.enemyAge===5 ? false : g.state.time<10;
@@ -104,8 +104,8 @@ test('fresh mixed timeline remains viable with common-only paid draws and honest
  assert.ok(trace.totalSeconds<=720,'competent path exceeds the approximate upper pacing target');
  assert.ok(trace.evolutionPurchases.length>=4);assert.ok(trace.evolutionPurchases.every(p=>Number(p.wins)<=1&&Number(p.losses)<=2));
  const evolves=trace.transitions.filter(t=>t.kind==='evolve');assert.ok(evolves.every(t=>t.enemyBefore===t.enemyAfter&&t.frontierBefore===t.frontierAfter));
- const first=trace.attempts[0];// 2026-12-08: Hold stands the line, so a first run that holds at the charger earns Clear and Gate Unbroken (mask 3), not the 40 s seal (scripts/qa-gate/level1-sim.ts).
- assert.equal((first.settlement as {eligibleMask:number}).eligibleMask,3);assert.equal(first.earned,460);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
+ const first=trace.attempts[0]; // 2026-12-23: the first run answers the signs (first-push.ts) with the gate whole, slower than the 48 s seal: Clear and Gate Unbroken (mask 3).
+ assert.equal((first.settlement as {eligibleMask:number}).eligibleMask,3);assert.equal(first.earned,490);assert.equal((first.settlement as {masteryCoins:number}).masteryCoins,200);
  // Optional calendar reward is claimed explicitly once; no future-day farming.
  const daily=simulateMastery('mixed',true);assert.equal(daily.completed,true);assert.equal(daily.dailyGems,30);assert.equal(daily.actions.filter(a=>a.action.type==='daily').length,1);
 });

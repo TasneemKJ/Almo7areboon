@@ -1,6 +1,7 @@
 import './app/language-boot.ts';
 import './ui/quest-records.css';
 import './ui/camp.css';
+import './ui/camp-menu.css';
 import './ui/world-play.css';
 import './ui/chronicle.css';
 import './style.css';
@@ -21,6 +22,7 @@ import './ui/field-tray.css';
 import './ui/intro.css';
 import './ui/company-film.css';
 import './ui/field-board.css';
+import './ui/paper.css';
 import './ui/tablet.css';
 import './ui/landscape-rail.css';
 import { createBattlefieldPort } from './game/battlefield-port.ts';

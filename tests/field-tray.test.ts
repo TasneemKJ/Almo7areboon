@@ -9,7 +9,7 @@ const css = readFileSync(new URL('../src/ui/field-tray.css', import.meta.url), '
 test('in battle the deployment tray is shown under the field, and the invisible gate and recruit hit areas are gone', () => {
   assert.match(css, /#app\[data-field-mode="field"\]\[data-entry="play"\] \.battle-view\{display:grid!important;grid-template-rows:minmax\(0,1fr\) auto/);
   assert.match(css, /\.battle-view>\.deployment\{display:block!important/);
-  assert.match(css, /#app\[data-field-mode="field"\] \.recruit-hit,#app\[data-field-mode="field"\] \.gate-hit\{display:none!important\}/);
+  assert.match(css, /#app\[data-field-mode="field"\] \.recruit-hit,#app\[data-field-mode="field"\] \.gate-hit:not\(\.asked\)\{display:none!important\}/);
   assert.match(css, /\.unit-card\{[^}]*min-height:56px/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /\.enemy-hit::before\{/, 'the select-enemy target draws a visible ring');
