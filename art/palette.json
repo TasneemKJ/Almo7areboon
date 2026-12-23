@@ -1,0 +1,199 @@
+{
+ "anchor": "public/art/storybook/rider-strip.webp",
+ "band": {
+  "ink": [
+   52,
+   82
+  ],
+  "grain": [
+   10.5,
+   15
+  ],
+  "shine": [
+   0,
+   3
+  ],
+  "colour": [
+   35,
+   62
+  ]
+ },
+ "colours": [
+  {
+   "hex": "#180a04",
+   "share": 0.141
+  },
+  {
+   "hex": "#282720",
+   "share": 0.104
+  },
+  {
+   "hex": "#4b2a17",
+   "share": 0.097
+  },
+  {
+   "hex": "#754626",
+   "share": 0.095
+  },
+  {
+   "hex": "#8e663e",
+   "share": 0.088
+  },
+  {
+   "hex": "#53412e",
+   "share": 0.083
+  },
+  {
+   "hex": "#605f4b",
+   "share": 0.081
+  },
+  {
+   "hex": "#f7e0b7",
+   "share": 0.073
+  },
+  {
+   "hex": "#eaa367",
+   "share": 0.069
+  },
+  {
+   "hex": "#e7c598",
+   "share": 0.059
+  },
+  {
+   "hex": "#ae7041",
+   "share": 0.056
+  },
+  {
+   "hex": "#b3976f",
+   "share": 0.054
+  }
+ ],
+ "troops": {
+  "public/art/storybook/pathkeeper-strip.webp": {
+   "sha256": "3a3d10d9b143ed15d136388e59fad6db8e9346b17e137dad74ecb89efb46ce6b",
+   "ink": 70.2,
+   "grain": 11.3,
+   "shine": 0.6,
+   "colour": 36.3
+  },
+  "public/art/storybook/thrower-strip.webp": {
+   "sha256": "7c9c0ed5d80fd9d563f10a4a6c1c60ca221e626c5dd919cf3467b95138da7874",
+   "ink": 66.7,
+   "grain": 12.6,
+   "shine": 0.3,
+   "colour": 58.8
+  },
+  "public/art/storybook/rider-strip.webp": {
+   "sha256": "22bd4e2dff5ff1782f3d2f9f0bf73eb74dea1d216e806dcf6ecea65da1315fae",
+   "ink": 59.6,
+   "grain": 11.7,
+   "shine": 1.2,
+   "colour": 38.5
+  },
+  "public/art/storybook/olive/fieldhand-strip.webp": {
+   "sha256": "29b5a750940c033349d73fcd16d56719a4527c6fb79dcce3e63c1f6008505b78",
+   "ink": 54.5,
+   "grain": 11.6,
+   "shine": 0.8,
+   "colour": 53.2
+  },
+  "public/art/storybook/olive/slinger-strip.webp": {
+   "sha256": "e37a90ed20a6d75d07593680ba63b46b35c67b3b062c29d63ab88c384dd0f650",
+   "ink": 62.6,
+   "grain": 13.1,
+   "shine": 1.2,
+   "colour": 43.4
+  },
+  "public/art/storybook/olive/harvester-strip.webp": {
+   "sha256": "1a45f406821a1bfe548433af363cfecbb591e780368203842ce19ab3bc87245b",
+   "ink": 53.2,
+   "grain": 11.7,
+   "shine": 1.2,
+   "colour": 53.5
+  },
+  "public/art/storybook/harbor/quay-guard-strip.webp": {
+   "sha256": "8343cbd37e4e0a087af84e81cf366ce6e9b7dffb253f8eb99d7232acfb1504df",
+   "ink": 63.3,
+   "grain": 11.0,
+   "shine": 2.5,
+   "colour": 51.7
+  },
+  "public/art/storybook/harbor/archer-strip.webp": {
+   "sha256": "241e428d18bc3cc4c4f263d5038007429bdfb84a143ffa84213f30142b6ef8ca",
+   "ink": 62.8,
+   "grain": 11.1,
+   "shine": 1.8,
+   "colour": 53.7
+  },
+  "public/art/storybook/harbor/quay-rider-strip.webp": {
+   "sha256": "ee2efc77750ef8b3281299caaeb4e0da38b431600f29ddfbb6f976a9b85ed568",
+   "ink": 81.2,
+   "grain": 11.5,
+   "shine": 1.7,
+   "colour": 54.9
+  },
+  "public/art/storybook/lantern/gatekeeper-strip.webp": {
+   "sha256": "8928e526955254fe5d6e398b82ac56c663ff9bd84a169682342f305ba5816eb0",
+   "ink": 69.1,
+   "grain": 10.7,
+   "shine": 0.4,
+   "colour": 45.2
+  },
+  "public/art/storybook/lantern/musketeer-strip.webp": {
+   "sha256": "f1e5eff9a9a5a2ad76424ab20f9253d39c842b836cdebd8e987632367e0f389a",
+   "ink": 66.1,
+   "grain": 12.9,
+   "shine": 1.0,
+   "colour": 54.7
+  },
+  "public/art/storybook/lantern/cannon-strip.webp": {
+   "sha256": "5c14aca6e007be6bfd5b8a1e2c8abfbfc02164e52543cf1a2cedf2c7f727449e",
+   "ink": 64.7,
+   "grain": 11.3,
+   "shine": 1.1,
+   "colour": 55.1
+  },
+  "public/art/storybook/hillside/sentinel-strip.webp": {
+   "sha256": "2bb5702ffeeee806cb79d86adc86323e21e9cd677fa0319539c1757ae8d1b346",
+   "ink": 58.8,
+   "grain": 14.0,
+   "shine": 0.8,
+   "colour": 51.5
+  },
+  "public/art/storybook/hillside/scout-strip.webp": {
+   "sha256": "17be5f83adec3e72d5d30e130f2b4f9a0cb86be6d4d8e95f3d3072aa5b87a13f",
+   "ink": 75.5,
+   "grain": 11.9,
+   "shine": 2.1,
+   "colour": 52.5
+  },
+  "public/art/storybook/hillside/tank-strip.webp": {
+   "sha256": "da79ea9781237709f0f09788549ad1ab7143f589da3680b50881d7b08edd7c7b",
+   "ink": 69.3,
+   "grain": 12.9,
+   "shine": 0.2,
+   "colour": 56.8
+  },
+  "public/art/storybook/courtyards/light-guard-strip.webp": {
+   "sha256": "d41fd316baba43f10cccbf5f8808226ae908d7daaeb57639a3e1e5e2753b6aa1",
+   "ink": 63.0,
+   "grain": 11.3,
+   "shine": 1.3,
+   "colour": 35.3
+  },
+  "public/art/storybook/courtyards/trooper-strip.webp": {
+   "sha256": "6d3fb6892d9438bda5bc5f718b7d0833cf9b16ce9c0d1ef2844dc19300715960",
+   "ink": 60.1,
+   "grain": 13.2,
+   "shine": 1.3,
+   "colour": 40.1
+  },
+  "public/art/storybook/courtyards/sky-skimmer-strip.webp": {
+   "sha256": "73dae9fa872fbceaa772ffa699b16c34876a08d393aaadf8f1f45d5b178a73f2",
+   "ink": 61.1,
+   "grain": 10.9,
+   "shine": 0.5,
+   "colour": 55.3
+  }
+ }
+}

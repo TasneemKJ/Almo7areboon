@@ -1,5 +1,5 @@
 # Almo7areboon animation bible
-Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.2 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 How things move frame by frame, and how long each moment lasts. Every concrete value names the file and the
 constant or function it comes from. Hidden `check:` tags hold exact text in that file. Game feel (hit-stop, camera
@@ -20,11 +20,11 @@ simulation: recoil, lift and lean are view-only (`src/view/combat-choreography.t
 - Both sides share one strip; mirroring and halos tell the sides apart (`src/view/storybook-art.ts` comment).
 - `troopPose` (`src/view/visual-theme.ts`) picks the frame:
   - standing: frame 0;
-  - walking: `WALK_SEQ = [0,1,2,3,2,1]`, a ping-pong stride at 7.8 fps (front line), 7.2 (ranged), 6 (heavy), with a
-    small lift and lean;
+  - walking: `WALK_SEQ = [1,2,3,2]`: far foot forward, feet pass, near foot forward, feet pass, at 4.8 poses a second
+    (front line), 4.4 (ranged), 4 (heavy), with a small lift as the feet pass and a small lean. Two poses are one step;
   - attacking with a known progress: frame 5 for the wind-up (first 28%), frame 0 at contact, frame 4 for the follow
     through after 62%.
-<!-- check: src/view/visual-theme.ts :: const WALK_SEQ=[0,1,2,3,2,1] as const; -->
+<!-- check: src/view/visual-theme.ts :: const WALK_SEQ=[1,2,3,2] as const; -->
 - While paused the frame is not advanced (`poseTroop`, `src/view/battlefield-troop-paint.ts`).
 - A fallback vector troop exists for a missing texture (`drawBodyAndHead`, `drawWeapon`, `src/view/art.ts`).
 
@@ -72,6 +72,16 @@ animation for a standing troop (it holds frame 0): not decided in code.
 
 ## Recipes
 
+### Recipe: Redraw a walk
+1. Put the troop's stride (cell 1 of `art-source/storybook/<chapter>/<troop>.webp`) three times in a row on flat #FF00FF.
+2. Ask Gemini to **edit** it into three key poses: stride (kept as it is), feet passing (standing leg straight, the other
+   boot lifted and overlapping, body slightly higher), opposite stride (near leg in front, far leg behind, heel raised,
+   a little darker). List what must not change: face, clothes, what the hands hold, ink, paint, ground line.
+3. `python3 -I scripts/pack-walk.py "$(python3 -m site --user-site)" <chapter or .> <troop> <sheet>`: cells 1 to 3 only,
+   the body matched to the stride so only the legs move, body rise at most 4%, the far leg shaded alike in both strides. Then `python3 scripts/style-lock.py`.
+Gate: `npm test` (`tests/style-lock.test.ts`), then `node scripts/look-walk.mjs <out> <chapter> <troop>` and look: the legs
+open, close and open again, and no boot is pale or missing.
+
 ### Recipe: Add a new timed effect
 1. Write a pure frame function with a named length constant (`export const X_FOR = …`) and a `reduced` argument, as in
    `recruitArrivalFrame`. Return the neutral pose when reduced, finished or given bad input.
@@ -98,3 +108,4 @@ Gate: `npm test` (`tests/battle-termination.test.ts`, `tests/count-up.test.ts`).
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
 - v1.1 · 2026-12-23: battle 1's two signs (bible locks delegated by the owner, 2026-12-21).
+- v1.2 · 2026-12-23: a real walk for the 16 troops with legs, asked for by the owner.

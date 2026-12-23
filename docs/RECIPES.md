@@ -3,7 +3,7 @@ Locked: v1.0 · 2026-12-04 · changes need the owner
 
 Every recipe in Almo7areboon's docs, found by the job you want to do. A recipe lives in exactly one doc (its steps and
 its gate); this page only points to it. Read that doc's rules before following its recipe. The names below were taken
-from the `### Recipe:` headings when this was written: 29 recipes in 14 docs. The older notes in `docs/`
+from the `### Recipe:` headings when this was written: 30 recipes in 14 docs. The older notes in `docs/`
 (`i18n.md`, `storybook-interface.md`, the audits) have no recipe headings; `docs/i18n.md` "Mechanics" works as a
 how-to for strings and is linked from LANGUAGE.md. Verified by : every recipe added to a bible must stay indexed here.
 The test command is `npm test` (1704 tests at HEAD).
@@ -19,6 +19,7 @@ The test command is `npm test` (1704 tests at HEAD).
 - [Change a chapter's place](WORLD.md)
 
 **People**
+- [Redraw a walk](ANIMATION.md)
 - [Add or redraw a troop](CHARACTERS.md) · [Give a named person a line](CHARACTERS.md)
 
 **Look**

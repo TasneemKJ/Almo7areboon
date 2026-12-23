@@ -58,7 +58,7 @@ export function foregroundPlacement(width:number,height:number,groundY?:number) 
     height:FOREGROUND_SOURCE_HEIGHT*world.scale,
   };
 }
-const WALK_SEQ=[0,1,2,3,2,1] as const;
+const WALK_SEQ=[1,2,3,2] as const;
 
 /** All world actors and illustrated scenery preserve their authored proportions. */
 export function troopPose(time:number,moving:boolean,attacking:boolean,reduced:boolean,attackProgress?:number,kind?:number) {
@@ -73,10 +73,10 @@ export function troopPose(time:number,moving:boolean,attacking:boolean,reduced:b
    }
    return {frame:4+Math.floor(t*6)%2,lift:0,angle:Math.sin(t*Math.PI*3)*1.1};
   }
-  // Ping-pong stride weighted by troop role keeps feet grounded without snapping back to neutral idle.
-  const fps=kind===2?6:kind===1?7.2:7.8;
+  // Stride, feet pass, the other foot's stride, feet pass; the body is highest as the feet pass (docs/ANIMATION.md §2).
+  const fps=kind===2?4:kind===1?4.4:4.8;
   const stride=Math.sin(t*Math.PI*(fps/2));
-  return {frame:WALK_SEQ[Math.floor(t*fps)%6],lift:Math.abs(stride)*(kind===2?.55:.85),angle:stride*(kind===2?.55:.9)};
+  return {frame:WALK_SEQ[Math.floor(t*fps)%4],lift:Math.abs(stride)*(kind===2?.55:.85),angle:stride*(kind===2?.55:.9)};
 }
 export function projectilePoint(from:{x:number;y:number},to:{x:number;y:number},progress:number,arc=0) {
  const t=Number.isFinite(progress)?Math.min(1,Math.max(0,progress)):0;
