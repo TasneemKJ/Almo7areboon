@@ -1,3 +1,4 @@
+import {placeAge} from './visual-assets.ts';
 import Phaser from 'phaser';
 import {storybookArt} from './storybook-art.ts';
 import {cloudFrame,shootingStar,starFrame} from './living-sky.ts';
@@ -24,7 +25,7 @@ export function createStageLight(host:AtmosphereHost,layers:AtmosphereLayers):()
    });
   }
  function drawStageLight():void {
-   const s=host.game.state,age=host.game.profile.age,st=layers.streak;st.clear();
+   const s=host.game.state,age=placeAge(host.game.profile),st=layers.streak;st.clear();
    // Painted plates already contain sky, lamps and foreground shading. Procedural
    // clouds cannot be masked by their baked rooftops and would float over the walls.
    if(storybookArt(age)){

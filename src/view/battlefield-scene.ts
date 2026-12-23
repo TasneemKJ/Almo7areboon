@@ -10,7 +10,7 @@ import {ensureVillageLight,villageOrderHudChanged,type VillageViewport} from './
 import {type VillageMoodSnapshot} from './village-mood.ts';
 import {createVillageMuster,rememberVillageMuster,villageMusterFrame} from './village-muster.ts';
 import {lanePresentation,projectileLift} from './lane-perspective.ts';
-import {foregroundTexture,landscapeTexture,PROP_ASSETS,propTexture,visualAssets} from './visual-assets.ts';
+import {foregroundTexture,landscapeTexture,PROP_ASSETS,propTexture,visualAssets,placeAge} from './visual-assets.ts';
 import {waveArrivalForPort,type WaveArrivalFrame} from './wave-arrival.ts';
 import {battlefieldMemoryIntentForHit,type BattlefieldMemoryInput} from './battlefield-memory.ts';
 import {compactNumber} from '../game/format.ts';
@@ -116,14 +116,14 @@ class Battlefield extends Phaser.Scene {
     for(let frame=0;frame<asset.frames;frame++)texture.add(String(frame),0,frame*frameWidth,0,frameWidth,asset.height);
    }
    this.world=this.add.container();
-   this.sky=this.add.image(0,0,this.textures.exists(landscapeTexture(game.profile.age))?landscapeTexture(game.profile.age):'__WHITE').setOrigin(0);
+   this.sky=this.add.image(0,0,this.textures.exists(landscapeTexture(placeAge(game.profile)))?landscapeTexture(placeAge(game.profile)):'__WHITE').setOrigin(0);
    this.world.add(this.sky);
    this.stars=this.add.container();this.world.add(this.stars);
    this.streak=this.add.graphics().setBlendMode(Phaser.BlendModes.ADD);this.world.add(this.streak);
    this.clouds=this.add.container();this.world.add(this.clouds);
    this.ambience=this.add.graphics();this.world.add(this.ambience);
    this.stageLight=this.add.container();this.world.add(this.stageLight);
-   if(storybookArt(game.profile.age))this.initVillageLights();
+   if(storybookArt(placeAge(game.profile)))this.initVillageLights();
    this.shadows=this.add.graphics();this.world.add(this.shadows);
    this.halos=this.add.graphics().setBlendMode(Phaser.BlendModes.ADD);this.world.add(this.halos);
    // The Lamplighter's lanterns (app subscription): behind the gate and the army, never in front of a troop.
@@ -136,7 +136,7 @@ class Battlefield extends Phaser.Scene {
    this.baseDamage=this.add.graphics();this.armyLayer.add(this.baseDamage);
    // Fixed pools share the actor sort; no masks or per-particle game objects.
    for(let lane=0;lane<3;lane++){const g=this.add.graphics();this.armyLayer.add(g);this.groundFx.push(g);}
-   this.foreground=this.add.image(0,0,this.textures.exists(foregroundTexture(game.profile.age))?foregroundTexture(game.profile.age):'__WHITE').setOrigin(0);
+   this.foreground=this.add.image(0,0,this.textures.exists(foregroundTexture(placeAge(game.profile)))?foregroundTexture(placeAge(game.profile)):'__WHITE').setOrigin(0);
    if(this.foreground.texture.key==='__WHITE')this.foreground.setVisible(false);
    this.world.add(this.foreground);
    this.mist=this.add.container();this.world.add(this.mist);
@@ -166,9 +166,9 @@ class Battlefield extends Phaser.Scene {
   }
   private cacheVillageViewport():void {
    const host=this.ctx,{game}=host;
-   const viewport=this.hud.viewport(game.profile.age);
+   const viewport=this.hud.viewport(placeAge(game.profile));
    this.villageViewport=viewport;
-   this.storybookDepth=cacheStorybookDepth(game.profile.age,viewport);
+   this.storybookDepth=cacheStorybookDepth(placeAge(game.profile),viewport);
    this.villageHudPaused=game.state.paused;
    this.marks.setHudBounds(this.hud.regions());
   }
@@ -198,11 +198,11 @@ class Battlefield extends Phaser.Scene {
    const p=game.profile,key=`${p.age}:${p.enemyAge}`;
    if(this.ages===key)return;this.ages=key;
    bakeGrade(this,this.graded,this.layout,p.age);bakeGrade(this,this.graded,this.layout,p.enemyAge);
-   const backdrop=landscapeTexture(p.age),foreground=foregroundTexture(p.age);
-   if(this.textures.exists(backdrop))this.sky.setTexture(backdrop).clearTint();else this.sky.setTexture('__WHITE').setTint(tint(visualEra(p.age).ground));
+   const backdrop=landscapeTexture(placeAge(p)),foreground=foregroundTexture(placeAge(p));
+   if(this.textures.exists(backdrop))this.sky.setTexture(backdrop).clearTint();else this.sky.setTexture('__WHITE').setTint(tint(visualEra(placeAge(p)).ground));
    if(this.textures.exists(foreground))this.foreground.setTexture(foreground).setVisible(true).clearTint();else this.foreground.setVisible(false);
    this.placeLandscape();this.placeForeground();
-   if(storybookArt(p.age))this.initVillageLights();
+   if(storybookArt(placeAge(p)))this.initVillageLights();
    this.cacheVillageViewport();
    this.army.syncActors(p);
    const shell=element.closest<HTMLElement>('.game-shell');

@@ -74,6 +74,6 @@ test('production painter stays bounded and does not mutate source marks',async()
 
 test('battlefield paints hierarchy through existing ambience before bases and troops',()=>{
  const source=battlefieldSource();
- assert.match(source,/paintLightingHierarchy\(g,lightingHierarchyFrame\(host\.game\.profile\.age,host\.clock\(\),host\.reduce\(\)\),landscapePlacement\(450,host\.layout\(\)\.height,host\.layout\(\)\.groundY\)\)/);
+ assert.match(source,/paintLightingHierarchy\(g,lightingHierarchyFrame\(placeAge\(host\.game\.profile\),host\.clock\(\),host\.reduce\(\)\),landscapePlacement\(450,host\.layout\(\)\.height,host\.layout\(\)\.groundY\)\)/);
  assert.ok(source.indexOf('this.world.add(this.ambience)')<source.indexOf('this.world.add(this.armyLayer)'));
 });

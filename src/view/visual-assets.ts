@@ -8,6 +8,8 @@ import {baseSvg,foregroundSvg,landscapeSvg} from './world-illustrations.ts';
 export const unitTexture=(age:number,kind:UnitKind,side:Side)=>`army-${age}-${kind}-${storybookArt(age)?'player':side}`;
 export const baseTexture=(age:number,side:Side)=>`base-${age}-${storybookArt(age)&&!rivalGate(age)?'player':side}`;
 export const landscapeTexture=(age:number)=>`landscape-${age}`;
+/** The place on screen is the chapter being fought in; the player's own camp (`age`) only dresses their gate and troops. */
+export const placeAge=(p:{readonly age:number;readonly enemyAge:number}):number=>p.enemyAge;
 export const foregroundTexture=(age:number)=>`foreground-${age}`;
 export const propTexture=(name:string)=>`prop-${name}`;
 export const PROP_ASSETS:readonly [string,string][]=[
