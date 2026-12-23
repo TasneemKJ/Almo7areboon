@@ -440,5 +440,11 @@ pause, film, store cards, every settings page) and names any it missed. Sheets: 
 - [ ] Battlefield signs (food, pause, Gather, Supplies, status, camp labels) are still flat green pills.
 - [ ] The company on the field: identical guards, and the rival wears our clothes in red.
 - [ ] Not photographed yet: the five story routes in battle, new timeline, import, damaged save, expedition result, a finished chapter 6.
-- [ ] Outside judge on the menus, before the second pass: 4 of 10, "app" for 8 of 9. After: see the turn sheet.
+- [x] Outside judge on the same nine menu screens, same words: 4 of 10 before the second pass, 4 of 10 after; "app" for 8 of 9, then 7 of 9.
+      Stopped: loop, because two repaints gained nothing (W14). Cause: the material changed, the shape did not. They are still lists, forms and
+      paragraphs on a page; only the title, where the player stands in a place, reads as a game.
+- [ ] **Next, the bigger step: the camp is the menu.** The things in the camp do the work where they stand: the storehouse fills when it is
+      improved, the company stands in line and a troop steps forward to be hired, the road is walked on the painted valley, a card is drawn from a
+      chest. A page opens only for the story and the settings. Prove it on two places (company, road) and judge those before building the rest;
+      go on only at 6 of 10 or more and "game" for both.
 
