@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
-import { quietGuidance, signLesson, signThreat } from '../src/ui/first-battle.ts';
+import { quietGuidance, signLesson, signThreat, signWaitingLine } from '../src/ui/first-battle.ts';
 import { blowTold, signShown, signWaiting } from '../src/game/first-push.ts';
 
 const N = 200;
@@ -126,9 +126,19 @@ test('while the field waits it tells the threat, never the order, and the figure
     const p = defaultProfile(); p.lossStreak = tries; const g = new Game(p); g.dispatch({ type: 'start' });
     while (!signWaiting(g.state)) { g.step(0.1); g.drainEvents(); }
     const kind = signWaiting(g.state)!, line = quietGuidance(g, 0), before = g.state.signs!.waited!; seen.add(kind);
-    assert.equal(line, signThreat(kind)); assert.notEqual(line, signLesson(kind)); assert.doesNotMatch(line, /Hold|Advance|اثبُت|تقدّم/);
+    assert.equal(line, signWaitingLine(kind)); assert.notEqual(line, signLesson(kind)); assert.doesNotMatch(line, /Hold|Advance|اثبُت|تقدّم/);
     g.step(0.1); assert.ok(g.state.signs!.waited! > before, 'the waited clock runs on');
     g.dispatch({ type: 'order', order: 'hold' } as never); assert.equal(signWaiting(g.state), null, 'an order ends the wait');
   }
   assert.equal(seen.size, 2);
+});
+
+// Three blind players, 2026-12-23: the field stood still for an order and nothing said it was waiting or how to answer.
+test('while the field waits, the line says so and names both ways to answer, without choosing', () => {
+ for (const sign of ['run', 'draw'] as const) {
+  const line = signWaitingLine(sign);
+  assert.match(line, /waits/); assert.match(line, /your gate, or theirs/);
+    assert.doesNotMatch(line, /Hold|Advance|اثبُت|تقدّم/);
+  assert.ok(line.startsWith(signThreat(sign)), 'the threat comes first');
+ }
 });

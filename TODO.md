@@ -457,3 +457,4 @@ pause, film, store cards, every settings page) and names any it missed. Sheets: 
   the player came from; a test holds every camp window to one way back; the photo script fails if the mark is covered.
 - [ ] Same player: the fight stands still for an order and nothing says it is waiting; camp troops are giants cut by the bottom bar; guards are copies; battle 1 is won with one card.
 
+- [x] 2026-12-23 Round 2, three blind players: the held field was silent (the line now says it waits and points at both gates, never naming an order) and one tap on a locked card mid-fight spent 400 coins (now two taps). Open from the same round: fighters small and identical, menus read as forms, level 2 looks like level 1, no reason for the war, Ease of use 3-5.

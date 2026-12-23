@@ -43,6 +43,16 @@ export function troopShortMessage(profile: Readonly<Profile>, kind: UnitKind, st
   const cost = ERAS[profile.age].units[kind].cost, wait = Math.max(1, Math.ceil(status.waitSeconds));
   return tr(`Needs ${cost} food; wait ${wait}s.`, `يحتاج ${cost} من المؤونة؛ انتظر ${wait} ث.`);
 }
+/** A purchase in the middle of a fight takes two taps: the first names the price, the second (within five seconds) buys. */
+const asked={kind:-1,at:0,game:null as object|null};
+export function unlockAsks(game:{state:{phase:Phase;time:number};profile:Profile},kind:UnitKind):string {
+  const {state,profile}=game,cost=unlockCost(kind,profile);
+  if(state.phase!=='running'||profile.coins<cost)return '';
+  if(asked.game===game&&asked.kind===kind&&state.time-asked.at>=0&&state.time-asked.at<5){asked.kind=-1;return '';}
+  Object.assign(asked,{kind,at:state.time,game});
+  const name=unitPresentationName(profile.age,kind),price=cost.toLocaleString('en-US');
+  return tr(`Tap again to unlock ${name} for ${price} coins.`,`انقر مرة أخرى لتفتح ${name} بـ${price} من النقود.`);
+}
 export function troopUnlockMessage(profile: Readonly<Profile>, phase: Phase, kind: UnitKind, status: Readonly<DeploymentStatus>): string {
   const cost = ERAS[profile.age].units[kind].cost;
   const wait = Math.ceil(status.waitSeconds), name = unitPresentationName(profile.age, kind);

@@ -39,7 +39,7 @@ import { isLegacyChoice, legacyEffects, prestigePreview } from '../src/game/pres
 import { legacyCurrentHtml, prestigeDetailsHtml, prestigeDialogHtml } from '../src/ui/prestige-presentation.ts';
 import { evolutionScreenHtml } from '../src/ui/evolution-screen.ts';
 import { skillCue } from '../src/ui/skill-cues.ts';
-import { troopUnlockMessage, troopShortMessage } from '../src/ui/army-screen.ts';
+import { unlockAsks, troopUnlockMessage, troopShortMessage } from '../src/ui/army-screen.ts';
 import { waveInspectionHtml } from '../src/ui/wave-inspection.ts';
 import { nextGoalLabel } from '../src/ui/next-goal.ts';
 import { createModalTapGuard } from '../src/ui/modal-tap-guard.ts';
@@ -88,7 +88,7 @@ function harness(motion = 'full') {
     window:{cancelAnimationFrame(){}},requestAnimationFrame(){return 0;},performance: { now: () => now }, document: { documentElement: { dataset: { motion } } },
     cardPackPreview,cardsScreenHtml,summonedCardsHtml,isEditingTarget,campRootHtml,campFocusHtml,campGoalText,canOwnCamp,isCampStation,campActionFromData,campCounsel,counselAction,litCounsel,BLADE_HOLD_MS,BLADE_LAST_MS,fieldBlades,wonClimax,onStoreChange:()=>()=>{},pressFeedback(){},lamplighterWalks:()=>false,ownsFullJourney:()=>true,almoApp:{inApp:false},fieldControls:{update(){},clear(){},select(){}},blockModalTap:createModalTapGuard(),startCountUp,welcomeBackLine,restoreBackupWithSave,startOverProfile,syncWeekly,weekId,weeklyStatus,foodIsPiling,Date:class extends Date{static now(){return 1_800_000_000_000;}},journeyScreenHtml,updateOrderBanner,entryCopy,hasPriorPlay,entrySecondary,entryStageHtml,preferencesHtml,saveRecoveryHtml,moreGamesHtml,openMoreGame:(key:string)=>{context.moreGameOpened.push(key);return 'page';},moreGameOpened:[],chapterLandscape,
     $: (id: string) => { if (!elements.has(id)) {const element:any=['quest-goal','card-quantity'].includes(id)?new BoundarySelect(id,id==='card-quantity'?'1':''):node();if(id==='battlefield')element.dataset={renderer:'ready'};elements.set(id,element);} return elements.get(id); },
-    chronicleScreenHtml,chronicleActionFromData,chronicleGuidance,CAPTAINS,routeDefinition,advanceStatus, battleSelectionHtml, battleRoadHtml, evolutionDialogHtml, ERAS, QUESTS, foodRate, unlockCost, dailyReward, localDay, battleGuidance, baseHealthDisplay, compactNumber, waveLabel, waveAccessibleLabel, chapterPresentation, unitPresentationName, compactResultsHtml, expeditionChoiceHtml, resultsHtml,isLegacyChoice,legacyEffects,prestigePreview,prestigeDetailsHtml,prestigeDialogHtml,legacyCurrentHtml,evolutionScreenHtml,saveSessionDialogHtml,temporarySessionNotice,temporarySessionText,savingUnavailableText,skillCue,troopUnlockMessage, troopShortMessage,nextGoalLabel, waveInspectionHtml,
+    chronicleScreenHtml,chronicleActionFromData,chronicleGuidance,CAPTAINS,routeDefinition,advanceStatus, battleSelectionHtml, battleRoadHtml, evolutionDialogHtml, ERAS, QUESTS, foodRate, unlockCost, dailyReward, localDay, battleGuidance, baseHealthDisplay, compactNumber, waveLabel, waveAccessibleLabel, chapterPresentation, unitPresentationName, compactResultsHtml, expeditionChoiceHtml, resultsHtml,isLegacyChoice,legacyEffects,prestigePreview,prestigeDetailsHtml,prestigeDialogHtml,legacyCurrentHtml,evolutionScreenHtml,saveSessionDialogHtml,temporarySessionNotice,temporarySessionText,savingUnavailableText,skillCue,unlockAsks,troopUnlockMessage, troopShortMessage,nextGoalLabel, waveInspectionHtml,
     earlierChapter,storybookArt: () => false, money: String, coin: String, icon:()=>'',textIfChanged(target:any,value:string){target.textContent=value;},htmlIfChanged(target:any,value:string){target.innerHTML=value;},unlockAudio() {}, suspendAudio() {}, playIntro() { return false; }, watchIntro() {}, playSummonAudio() {}, saveAtmosphere() {}, syncMarks() {}, syncPause() {}, rebuildArmy() {}, syncMotion() {}, isolateModal(){}, toast() {},
     closeModal() { context.modal=null; }, showModal: (id: string,html:string,focusCommand?:string) => {context.modal=id;context.dialogHtml=html;context.focusCommand=focusCommand;dialogs.push(id);},
     session: {
@@ -1022,4 +1022,13 @@ test('after the chapter 2 win, To Camp reaches ready Camp and chapter 1 can be r
  h.click('result-camp');
  assert.equal(c.game.state.phase,'ready');assert.equal(c.modal,null);assert.equal(c.campOwner?.kind,'root');assert.equal(c.game.profile.enemyAge,1);
  h.clickData({campStation:'journal'});assert.equal(c.modal,'battles');h.clickData({roadPick:'0'});h.clickData({battle:'0'});assert.equal(c.game.profile.enemyAge,0);assert.equal(gated,0);assert.notEqual(c.modal,'full-journey');
+});
+
+// Blind player, 2026-12-23: one tap on a locked card in a running battle spent 400 coins.
+test('in a running battle a troop is bought by a second tap, never by one', () => {
+ const h=harness(),c=h.context,messages:string[]=[];c.toast=(s:string)=>messages.push(s);c.game.profile.coins=1000;
+ h.click('start');assert.equal(c.game.state.phase,'running');
+ h.clickData({unit:'1'});assert.equal(c.game.profile.unlocked[1],false,'one tap asks');assert.equal(c.game.profile.coins,1000);
+ assert.match(messages.at(-1)??'',/again/i);
+ h.clickData({unit:'1'});assert.equal(c.game.profile.unlocked[1],true,'the second buys');assert.ok(c.game.profile.coins<1000);
 });
