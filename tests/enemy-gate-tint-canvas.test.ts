@@ -24,9 +24,9 @@ test('with WebGL the plain texture is tinted as before',()=>{
   const s=scene(2);assert.equal(enemyGateTexture(s as never,'gate'),'gate');assert.deepEqual(s.ops,[]);
 });
 
-test('only the enemy gate takes the red copy',()=>{
+test('only an enemy gate that shares the player\'s painting takes the red copy',()=>{
   const src=readFileSync(new URL('../src/view/battlefield-sprites.ts',import.meta.url),'utf8');
-  assert.match(src,/side==='enemy'\?enemyGateTexture\(scene,key\):key/);
+  assert.match(src,/mirrored=[^;]*side==='enemy'&&!rivalGate\(age\);[\s\S]*mirrored\?enemyGateTexture\(scene,key\):key/);
 });
 
 test('a troop sheet keeps its frames in the red copy, in the troop red',()=>{

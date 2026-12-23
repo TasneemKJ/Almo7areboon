@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {visualAssets,unitTexture,baseTexture} from '../src/view/visual-assets.ts';
-import {storybookArt} from '../src/view/storybook-art.ts';
+import {rivalGate, storybookArt} from '../src/view/storybook-art.ts';
 import {chapterLandscape} from '../src/ui/chapter-presentation.ts';
 import {unitPortrait} from '../src/view/unit-illustrations.ts';
 
@@ -28,7 +28,7 @@ test('storybook assets are local WebP files with matching decoded dimensions and
 test('both teams resolve shared painted atlases and portraits resolve to real assets',()=>{
  const keys=new Set(visualAssets().map(a=>a.key));
  for(const age of [0,1,2,3,4,5]){
- assert.equal(baseTexture(age,'player'),baseTexture(age,'enemy'));
+ if(rivalGate(age)){assert.notEqual(baseTexture(age,'player'),baseTexture(age,'enemy'));assert.ok(keys.has(baseTexture(age,'enemy')));}else assert.equal(baseTexture(age,'player'),baseTexture(age,'enemy'));
  assert.equal(chapterLandscape(age),`${storybookArt(age)!.folder}/village-hd.webp`);
  for(const kind of [0,1,2] as const){
   assert.equal(unitTexture(age,kind,'player'),unitTexture(age,kind,'enemy'));

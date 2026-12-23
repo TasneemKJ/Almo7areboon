@@ -77,7 +77,7 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
    playerBase.setPosition(70,groundY+15).setDepth(groundY+12);
    enemyBase.setPosition(380,groundY+15).setDepth(groundY+12);
    showDark(playerBase,0,gateDark(playerHp,aftermathElapsed,host.reduce()));showDark(enemyBase,1,gateDark(enemyHp,aftermathElapsed,host.reduce()));
-   paintWaveSignal(host,layers.arrivalSignal,groundY,h,effects);
+   paintWaveSignal(host,layers.arrivalSignal,groundY,effects);
    layers.baseDamage.setDepth(groundY+12.1);
    for(let lane=0;lane<3;lane++)layers.groundFx[lane].clear().setDepth(groundEffectDepth(groundY,lane,host.layout().laneGap));
    updateTroopViews({host,layers,effects,units,sprite,g,h,aftermath,aftermathElapsed,aftermathCounts,dt});

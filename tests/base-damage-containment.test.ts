@@ -26,19 +26,20 @@ function crackSamples(mark:BaseDamageMark):[number,number][] {
 
 test('painted shelter cracks stay inside their actual silhouettes at worn and critical health',()=>{
  const misses:string[]=[];
- for(const [age,fixture]of fixtures.entries()){
+ for(const [index0,fixture]of fixtures.entries()){
+  const own=fixture.path.includes('rival-gate'),age=own?0:index0; // chapter 1's rival has its own, unmirrored gate
   const source=readFileSync(new URL(`../${fixture.path}`,import.meta.url));
   assert.equal(createHash('sha256').update(source).digest('hex'),fixture.sha256,`refresh decoded alpha for ${fixture.path}`);
   const alpha=inflateSync(Buffer.from(fixture.alpha,'base64'));
   assert.equal(alpha.length,fixture.width*fixture.height);
-  for(const side of ['player','enemy'] as const)for(const hp of [70,25]){
+  for(const side of own?['enemy'] as const:age===0?['player'] as const:['player','enemy'] as const)for(const hp of [70,25]){
    const cracks=baseDamageFrame(age,side,hp,100,0,true).filter(mark=>mark.kind==='crack');
    assert.equal(cracks.length,hp===70?3:6,'damage retains visible structural marks');
    for(const [index,mark]of cracks.entries()){
     const points=crackSamples(mark);
     const outside=points.filter(([x,y])=>{
      // Runtime base width is 99.2 logical pixels; source is 256 with anchor (128,224).
-     const sourceX=Math.round(128+x/(99.2/256)*(side==='enemy'?-1:1));
+     const sourceX=Math.round(128+x/(99.2/256)*(side==='enemy'&&!own?-1:1));
      const sourceY=Math.round(224+y/(99.2/256));
      return sourceX<0||sourceX>=256||sourceY<0||sourceY>=256||alpha[sourceY*256+sourceX]<128;
     });

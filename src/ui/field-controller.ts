@@ -163,7 +163,7 @@ export function createFieldController(root:HTMLElement){
    const idle=s.time-lastDeployAt,teach=worldTeaching(game,idle);
    food.classList.toggle('sack-ready',teach.foodReady);
    ripple.hidden=!teach.ripple;if(teach.ripple)place(ripple,{x:w*.27-45,y:(arena.groundY+arena.laneGap)*arena.scale-17,width:90,height:34});
-   dust.hidden=!teach.dust;if(teach.dust)place(dust,{x:Math.min(w-120,411*arena.scale-110),y:arena.groundY*arena.scale-46,width:120,height:52});
+   dust.hidden=!teach.dust;if(teach.dust)place(dust,{x:Math.min(w-120,411*arena.scale-110),y:arena.groundY*arena.scale+8,width:120,height:20}/* on the road at the gate's foot, never over the gate */);
    if(teach.horn!==null&&teach.horn!==lastHorn){lastHorn=teach.horn;playHornAudio(p.sound&&!document.hidden);}
    const message=fieldGuidance(game,idle);textIfChanged(cue,message);cue.hidden=!message;
    textIfChanged(announcement,fieldAnnouncement(message));

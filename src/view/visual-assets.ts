@@ -1,12 +1,12 @@
 import type {Side,UnitKind} from '../game/types.ts';
-import {storybookArt} from './storybook-art.ts';
+import {rivalGate,storybookArt} from './storybook-art.ts';
 // Phaser 3.90 decodes ALL data: URLs as base64. Percent-encoded DOM URLs fail.
 const loaderSvg=(svg:string)=>`data:image/svg+xml;base64,${btoa(svg)}`;
 import {unitSheetSvg} from './unit-illustrations.ts';
 import {baseSvg,foregroundSvg,landscapeSvg} from './world-illustrations.ts';
 // Painted chapter shares one atlas per role; team halos and mirroring distinguish sides.
 export const unitTexture=(age:number,kind:UnitKind,side:Side)=>`army-${age}-${kind}-${storybookArt(age)?'player':side}`;
-export const baseTexture=(age:number,side:Side)=>`base-${age}-${storybookArt(age)?'player':side}`;
+export const baseTexture=(age:number,side:Side)=>`base-${age}-${storybookArt(age)&&!rivalGate(age)?'player':side}`;
 export const landscapeTexture=(age:number)=>`landscape-${age}`;
 export const foregroundTexture=(age:number)=>`foreground-${age}`;
 export const propTexture=(name:string)=>`prop-${name}`;
@@ -32,6 +32,7 @@ export function visualAssets():readonly VisualAsset[] {
    entries.push({key:landscapeTexture(age),url:`${art.folder}/village.webp`,width:900,height:1000,format:'image'});
    entries.push({key:foregroundTexture(age),url:loaderSvg('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>'),width:1,height:1});
    entries.push({key:baseTexture(age,'player'),url:`${art.folder}/shelter.webp`,width:256,height:256,format:'image'});
+   if(rivalGate(age))entries.push({key:baseTexture(age,'enemy'),url:`${art.folder}/rival-gate.webp`,width:256,height:256,format:'image'});
    for(const kind of [0,1,2] as const)entries.push({key:unitTexture(age,kind,'player'),url:`${art.folder}/${art.roles[kind]}-strip.webp`,width:art.frameWidth*6,height:192,frames:6,format:'image'});
    continue;
   }
