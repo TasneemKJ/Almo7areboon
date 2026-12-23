@@ -565,7 +565,8 @@ test('Preferences is eight native fields (Language first), five direct actions a
  assert.match(c.dialogHtml,/<button class="preferences-more-games" data-command="more-games">More from Tas<\/button>/);
  assert.equal((c.dialogHtml.match(/<input\b|<select\b/g)||[]).length,8);
  for(const label of ['Sound','Atmosphere','Effects','Battle speed','Motion','Troop shapes','Watch intro','Watch film','Save &amp; recovery','Start over'])assert.match(c.dialogHtml,new RegExp(label));
- assert.doesNotMatch(c.dialogHtml,/<details|data-command="retreat"|data-command="export"|data-command="import"/);
+ assert.doesNotMatch(c.dialogHtml,/data-command="retreat"|data-command="export"|data-command="import"/);
+ assert.equal((c.dialogHtml.match(/<details/g)||[]).length,1,'one fold only, How to play (2026-12-23: an outside judge called the open paragraph a wall of text)');
 });
 test('More from Tas opens over Preferences, a row opens that game, and every way back lands on the row',()=>{
  const h=harness(),c=h.context;h.click('settings');h.click('more-games');

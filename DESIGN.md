@@ -587,3 +587,10 @@ only when the gate fell; a retreat stays «لُمَّ الشمل»), the coins, 
 The gate that fell goes dark (docs/LIGHTS.md §4). This replaces the lessons of #79's result chronicle: after a loss the
 storyteller is silent; after the first victory he says one line, and names the banner only if no order was given.
 Battle 1's two signs are in docs/ANIMATION.md §3.
+
+## Words on paper, wood and cloth (2026-12-23)
+The outside judge called the notebook, the company and the loss "app" and the owner asked for one style across the game. Every
+dialog is now a page of the company's ledger, every button a wooden sign or a strip of cloth, all painted from the game's own
+journal desk (docs/UI.md §3). The notebook lost its bars, its eyebrow and its closing paragraph; the company lost six lines of
+skill text; the storehouse and the recruit no longer explain what does not happen. Supersedes the "brass-edged enamel" buttons
+and the 20px paper card above wherever they differ.

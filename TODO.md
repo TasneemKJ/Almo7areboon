@@ -427,3 +427,18 @@ Combined-main camp/cinema acceptance:1464tests/build pass; six-size native touch
 - [ ] 2026-12-09 economy measure (free-path-sim 12 seeds, counsel, mix): baseline wins each chapter in 1-2 battles (ch3 2, ch4 1.3, ch5-6 1). Temporary sweep of battle pay x1/.5/.33/.25, and pay+evolve cost x.5/.33/.25 together: still 1-2 battles a chapter, no walls, spent/earned stays ~30%. Verdict: coin supply is NOT the lever for "too easy"; exponential prices (1.42-1.45^L) absorb any income change. Next: measure fight margin (own base HP left at the win, per chapter) and tune enemy strength per chapter, the battle itself, not pay. Knobs reverted, no code changed.
   - /better: pro = find which variable controls difficulty before tuning; raw = sim per-chapter output; method = one-factor sweep; proof = sim battles per chapter + 3 blind critics' Challenge.
   - Retro: the first sweep was void (zsh did not split "0.5 0.5", NaN pay); lesson = pass each env value on its own, and check that a sweep changes the output before reading it.
+
+## Every screen, looked at (owner, 2026-12-23: "have you checked all the screens and all the scenes")
+`node --experimental-strip-types scripts/look-all.mjs <out> [ar|en] [WxH]` photographs 29 jobs (six battlefields, camps, dusk raid, win, loss,
+pause, film, store cards, every settings page) and names any it missed. Sheets: `studio/play/evidence/2026-12-23-every-screen-*.jpg`.
+- [x] Menus, buttons, settings, Road, cards, story, store cards and results on one material: paper, wood, cloth.
+- [x] Buttons drawn blank in WebKit when their picture came through a CSS variable (14 of 18 shots); gate in `tests/paper-material.test.ts`.
+- [x] The film's cover showed English words in the Arabic game: now a cover with no words.
+- [ ] Phone 320 wide: the status line is cut ("Enemy 1957/1...") and a two-line chapter name runs under it.
+- [ ] The status line touches the pause and food buttons in chapters 5 and 6 at 393 wide.
+- [ ] Landscape camp: the next-goal line runs under the lamp rail.
+- [ ] Battlefield signs (food, pause, Gather, Supplies, status, camp labels) are still flat green pills.
+- [ ] The company on the field: identical guards, and the rival wears our clothes in red.
+- [ ] Not photographed yet: the five story routes in battle, new timeline, import, damaged save, expedition result, a finished chapter 6.
+- [ ] Outside judge on the menus, before the second pass: 4 of 10, "app" for 8 of 9. After: see the turn sheet.
+

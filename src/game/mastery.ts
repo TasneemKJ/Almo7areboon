@@ -24,7 +24,7 @@ function plannedObjective(p: Profile): Objective {
 /** The third seal of each chapter, picked in the current language when read. */
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const definitions = (firstSeal = FIRST_BATTLE_SEAL_SECONDS): readonly (readonly [string, string])[] => [
-  [tr('Before the Embers Fade', 'قبل أن يخبو الجمر'), tr(`Win within ${clock(firstSeal)}.`, `انتصر خلال ${clock(firstSeal)}.`)],
+  [tr('Before the Embers Fade', 'قبل أن يخبو الجمر'), tr(`Win within ${clock(firstSeal)}.`, `انتصر قبل مرور ${clock(firstSeal)}.`)],
   [tr('Every Hand', 'كلّ الأيدي'), tr('Win after deploying all three troop roles.', 'انتصر بعد أن ترسل الأنواع الثلاثة من الجنود.')],
   [tr('A Steady Watch', 'حراسةٌ ثابتة'), tr('Win using at most one skill.', 'انتصر بمهارةٍ واحدة على الأكثر.')],
   [tr('A Moment of Stillness', 'لحظة سكون'), tr('Freeze at least three living enemies together, then win.', 'جمّد ثلاثة أعداء أحياء معاً على الأقلّ، ثم انتصر.')],
