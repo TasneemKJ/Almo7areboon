@@ -1,5 +1,5 @@
 # Almo7areboon lights bible
-Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.2 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 Where light comes from, its colour and how it is painted. Every concrete value names the file and the constant or
 function it comes from. Hidden `check:` tags hold exact text in that file. Shade and contact shadows are in
@@ -19,16 +19,13 @@ painted houses, cool air in the distance, and a vignette that keeps the lane bri
   Courtyards Beyond). Key x sits between 196 and 236 of the 450-wide arena; its rise grows from 34 to 106 above the
   ground.
 <!-- check: src/view/cinematic-grade.ts ::   {saturation:1.3,contrast:1.24,gain:[.98,1.02,1.08],lift:[4,6,16],vignette:{inner:.62,outer:.98,alpha:.62,floor:.54,color:0x080c1e},key:{x:225,rise:70,color:0x9fe9ff,rays:5,alpha:.04},stage:{color:0xa9eaff,alpha:.07}}, -->
-- The grade is a 5x4 colour matrix: saturation about Rec.709 luma, contrast about mid-grey, then split tone
-  (`gradeMatrix`). It is baked into the static art once (`bakeGrade`, `src/view/battlefield-grade.ts`), "no per-frame
-  post pass", so Canvas and WebGL match.
-<!-- check: src/view/battlefield-grade.ts ::  * Bakes the chapter grade into its static art once: no per-frame post pass, and Canvas and WebGL match. -->
+- No colour pass runs over the chapters. All six are paintings lit in their own picture, so the grade is never baked
+  onto them; the pass that did it for the old drawn art was removed on 2026-12-23. `GRADES` still sets the stage pool.
+<!-- check: src/view/storybook-art.ts :: export function storybookArt(age:number){ -->
 
 ## 3. Key-light rays and the stage
-- `keyLightRays` (`src/view/cinematic-grade.ts`): 4 to 6 additive rays from the key light, alpha 0.04, fanning down
-  across the lane. Baked with the vignette (`src/view/battlefield-grade.ts` header: "full-screen blended layers cost
-  ~5 fps each on fill-limited GPUs").
-- `vignetteStops`: inner 0.62, outer 0.98, alpha 0.52 to 0.62, so "the lane is the brightest band".
+- `keyLightRays` and `vignetteStops` (`src/view/cinematic-grade.ts`) describe the old drawn art's rays and vignette.
+  Neither is painted over the paintings.
 - `stageGlow`: a warm pool along the lane (alpha 0.045 in chapters 1 to 3, 0.07 in 4 to 6) plus a cool player beacon
   and an ember enemy beacon, scaled by each gate's hp ratio.
 - `teamHalo` (same file): a halo at each troop's feet, bigger for heavies, brighter on a hit, iced when frozen.
@@ -82,8 +79,6 @@ Gate: `npm test` (1704 at HEAD; `tests/cinematic-grade.test.ts`, `tests/dusk-atm
 Gate: `npm test`; `node scripts/export-dusk-review.mjs` to view the graded plates.
 
 ## Contradictions found
-- DESIGN.md "First Fires spatial depth" says "no global wash"; `GRADES` applies a full colour matrix to every
-  chapter's art (`bakeGrade`). It is baked, not a live wash, but it changes every pixel.
 - `docs/VISUAL-OVERHAUL.md` describes six environments as "emerald cliffs and a waterfall; golden farmland and
   windmills; a marble coast; a sunset citadel; a wooded modern frontier; and an alien landscape". The shipped plates
   are the storybook villages (`src/view/storybook-art.ts`: olive, harbor, lantern, hillside, courtyards). The internal

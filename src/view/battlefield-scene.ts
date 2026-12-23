@@ -15,7 +15,6 @@ import {waveArrivalForPort,type WaveArrivalFrame} from './wave-arrival.ts';
 import {battlefieldMemoryIntentForHit,type BattlefieldMemoryInput} from './battlefield-memory.ts';
 import {compactNumber} from '../game/format.ts';
 import {createHudMeasure} from './battlefield-hud.ts';
-import {bakeGrade} from './battlefield-grade.ts';
 import {createBattlefieldMarks} from './battlefield-marks.ts';
 import {createBattlefieldEffects} from './battlefield-effects.ts';
 import {createBattlefieldArmy} from './battlefield-army.ts';
@@ -78,7 +77,6 @@ class Battlefield extends Phaser.Scene {
   private clouds!:Phaser.GameObjects.Container;
   private stars!:Phaser.GameObjects.Container;
   private streak!:Phaser.GameObjects.Graphics;
-  private graded=new Set<string>();
   private baseText:Phaser.GameObjects.Text[]=[];
   private campProps!:Phaser.GameObjects.Graphics;
   private layout=arenaLayout(450,430);
@@ -197,7 +195,6 @@ class Battlefield extends Phaser.Scene {
    const host=this.ctx,{game,element}=host;
    const p=game.profile,key=`${p.age}:${p.enemyAge}`;
    if(this.ages===key)return;this.ages=key;
-   bakeGrade(this,this.graded,this.layout,p.age);bakeGrade(this,this.graded,this.layout,p.enemyAge);
    const backdrop=landscapeTexture(placeAge(p)),foreground=foregroundTexture(placeAge(p));
    if(this.textures.exists(backdrop))this.sky.setTexture(backdrop).clearTint();else this.sky.setTexture('__WHITE').setTint(tint(visualEra(placeAge(p)).ground));
    if(this.textures.exists(foreground))this.foreground.setTexture(foreground).setVisible(true).clearTint();else this.foreground.setVisible(false);
