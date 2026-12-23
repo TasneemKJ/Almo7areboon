@@ -12,7 +12,7 @@ import {orderStatus} from './battle-orders.ts';
 import {skillCue,foodChoiceText} from './skill-cues.ts';
 import {textIfChanged} from './dom-state.ts';
 import {fieldFoodReadout,fieldGoalSummary,fieldGateState} from './field-controls.ts';
-import {gateChoiceLabel,gateLabelLift} from './field-gate-label.ts';
+import {askedGateBox,gateAsked,gateChoiceLabel,gateLabelLift} from './field-gate-label.ts';
 import {storybookArt} from '../view/storybook-art.ts';
 import {secondsShort} from './battle-hud.ts';
 import {tr} from './i18n.ts';
@@ -59,17 +59,18 @@ function enemyGroupBox(s:Game['state'],target:Game['state']['units'][number],pic
 /** Gate tap boxes span x±size/2 around art x 39 (Hold) and 411 (Advance); other world boxes keep out of them. */
 const gateHitSize=(scale:number)=>Math.max(44,Math.min(88,72*scale));
 const gateEdges=(scale:number,w:number)=>{const size=gateHitSize(scale);return {holdRight:Math.max(0,Math.min(w-size,39*scale-size/2))+size,advanceLeft:Math.max(0,Math.min(w-size,411*scale-size/2))};};
-function syncGates(gates:readonly HTMLButtonElement[],arena:ReturnType<typeof arenaLayout>,w:number,orders:ReturnType<typeof orderStatus>,running:boolean,ages:{player:number;enemy:number}):void {
+function syncGates(gates:readonly HTMLButtonElement[],arena:ReturnType<typeof arenaLayout>,w:number,orders:ReturnType<typeof orderStatus>,running:boolean,ages:{player:number;enemy:number},asked:boolean):void {
  for(const node of gates){
   const hold=node.dataset.fieldGate==='hold',x=(hold?39:411)*arena.scale;
   const size=gateHitSize(arena.scale);
   // The revealed label rises above the base health bar instead of covering it (see world-play.css).
   const lift=gateLabelLift(arena.scale,!!storybookArt(hold?ages.player:ages.enemy));
-  const value=`left:${Math.max(0,Math.min(w-size,x-size/2))}px;top:${Math.max(0,arena.groundY*arena.scale-48*arena.scale)}px;width:${size}px;height:${Math.max(44,Math.min(90,65*arena.scale))}px;--gate-label-lift:${lift}px`;
+  const box=askedGateBox(hold,arena.scale,arena.groundY,w);
+  const value=asked?`left:${box.x}px;top:${box.y}px;width:${box.width}px;height:${box.height}px;--gate-label-lift:0px`:`left:${Math.max(0,Math.min(w-size,x-size/2))}px;top:${Math.max(0,arena.groundY*arena.scale-48*arena.scale)}px;width:${size}px;height:${Math.max(44,Math.min(90,65*arena.scale))}px;--gate-label-lift:${lift}px`;
   if(node.getAttribute('style')!==value)node.setAttribute('style',value);
   node.hidden=!running;node.setAttribute('aria-disabled',String(!orders.canCast));node.setAttribute('aria-pressed',String(orders.active===node.dataset.fieldGate));
   node.setAttribute('aria-label',`${hold?tr('Hold: troops stand and guard your gate','اثبُت: يقف الجند ويحمون بوّابتك'):tr('Advance: stronger strikes and faster movement','تقدّم: ضربات أقوى وحركة أسرع')}. ${tr('Costs 60 momentum, lasts 10 seconds.','يكلّف 60 من الزخم ويدوم 10 ثوانٍ.')} ${orders.label}`);
-  node.classList.toggle('order-ready',orders.canCast);
+  node.classList.toggle('order-ready',orders.canCast);node.classList.toggle('asked',asked);
   const label=node.querySelector<HTMLElement>('.world-target-name');
   if(label)textIfChanged(label,gateChoiceLabel(hold?'hold':'advance',orders.canCast,orders.active===node.dataset.fieldGate));
  }
@@ -124,14 +125,14 @@ export function createFieldController(root:HTMLElement){
   update(game:Game){
    const p=game.profile,s=game.state,w=world.clientWidth,h=world.clientHeight;
    if(!w||!h)return;
-   const plan=campLayout(w,h),arena=arenaLayout(w,h),available=campRecruits(p),orders=orderStatus(s),running=s.phase==='running';
+   const plan=campLayout(w,h),arena=arenaLayout(w,h),available=campRecruits(p),orders=orderStatus(s),running=s.phase==='running',asked=running&&!s.paused&&gateAsked(s);
    syncRecruits(recruits,plan,available,game,running);
-   syncGates(gates,arena,w,orders,running,{player:p.age,enemy:p.enemyAge});
+   syncGates(gates,arena,w,orders,running,{player:p.age,enemy:p.enemyAge},asked);
    place(supplies,plan.supplies);
    // Gather lives on your own camp (the gate shelter on the left), where the gathered company waits.
    {const size=Math.max(64,Math.min(116,108*arena.scale)),height=Math.max(64,Math.min(116,100*arena.scale)),left=Math.max(0,70*arena.scale-size/2),top=Math.max(0,(arena.groundY+28)*arena.scale-height);place(standard,{x:left,y:top,width:size,height});}
    syncBanner(banner,plan.banner,s,running);
-   standard.hidden=!running||!s.chronicle?.enabled||s.stats.deployed===0;
+   standard.hidden=!running||!s.chronicle?.enabled||s.stats.deployed===0||asked;
    standard.setAttribute('aria-disabled',String(s.paused));standard.setAttribute('aria-pressed',String(s.chronicle?.rally??false));
    const rally=s.chronicle?.rally?tr(`Release ${s.chronicle.gathered.length} gathered troops`,`أطلق الجند المجتمعين (${s.chronicle.gathered.length})`):tr('Gather newly deployed troops at your camp','اجمع الجند الجدد عند مخيّمك');
    standard.setAttribute('aria-label',rally);textIfChanged(standard.querySelector<HTMLElement>('span')!,s.chronicle?.rally?tr(`Release ${s.chronicle.gathered.length}/6`,`أطلق ${s.chronicle.gathered.length}/6`):tr('Gather','اجمع'));

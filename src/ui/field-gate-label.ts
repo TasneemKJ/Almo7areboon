@@ -1,3 +1,5 @@
+import {signWaiting} from '../game/first-push.ts';
+import type {BattleState} from '../game/types.ts';
 import {tr} from './i18n.ts';
 
 /** Short native labels for painted gate interaction targets.
@@ -16,3 +18,8 @@ export function gateLabelLift(scale:number,storybook:boolean):number {
  const s=Number.isFinite(scale)&&scale>0?scale:1;
  return Math.round((storybook?21:41)*s+4);
 }
+
+/** The field stands waiting and its line asks for a gate: both gates take the order until one is given. */
+export const gateAsked=(state:Readonly<BattleState>):boolean=>signWaiting(state)!==null;
+/** The whole drawn gate, wall and door, in CSS pixels: what an asked player taps. */
+export const askedGateBox=(hold:boolean,scale:number,groundY:number,w:number)=>{const width=136*scale;return {x:hold?0:w-width,y:(groundY-80)*scale,width,height:112*scale};};

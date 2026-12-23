@@ -3,7 +3,11 @@
    (portrait, name, role, cost). The painted waiting defender stays as scenery; nothing invisible takes a tap. */
 #app[data-field-mode="field"][data-entry="play"] .battle-view{display:grid!important;grid-template-rows:minmax(0,1fr) auto;height:100%;min-height:0}
 #app[data-field-mode="field"][data-entry="play"] .battle-view>.deployment{display:block!important;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
-#app[data-field-mode="field"] .recruit-hit,#app[data-field-mode="field"] .gate-hit{display:none!important}
+#app[data-field-mode="field"] .recruit-hit,#app[data-field-mode="field"] .gate-hit:not(.asked){display:none!important}
+/* While the field waits for an order it asks for the gates themselves (first-battle.ts signWaitingLine): they answer a tap. */
+#app[data-field-mode="field"] .gate-hit.asked{z-index:6}
+/* The order's name stands at the gate's foot, clear of the health bar above it. */
+#app[data-field-mode="field"] .gate-hit.asked .world-target-name{top:auto;bottom:-14px;left:50%;right:auto;transform:translateX(-50%)}
 #app[data-field-mode="field"] .chronicle-command-row .deploy-hint{display:none}
 #app[data-field-mode="field"] .chronicle-command-row{min-height:0}
 #app[data-field-mode="field"] .unit-cards{gap:8px}
