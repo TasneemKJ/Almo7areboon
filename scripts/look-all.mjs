@@ -50,7 +50,9 @@ job('72-road-held-chapter',chapter(2),async p=>{await tap(p,CAMP);await tap(p,'[
 // The camp is the menu (2026-12-23): the troop line, a troop's sign, the road valley and a road sign. One troop owned, a road with a done, a next and later places.
 const troopCamp={age:2,enemyAge:2,furthestBattle:2,wins:6,kills:40,deployed:60,coins:900,gems:600,unlocked:[true,false,false]};
 job('80-camp-line',troopCamp,async p=>{await tap(p,CAMP);await wait(p,900);});
-job('81-troop-sign',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-recruit="1"]');await wait(p,900);});
+job('81-troop-sign',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-recruit="1"]');await wait(p,900);
+ const reach=await p.evaluate(()=>{const b=document.querySelector('.camp-focus-troop>.close-button');if(!b)return 'no close mark';const r=b.getBoundingClientRect(),at=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.width<44||!b.contains(at)?`close mark ${Math.round(r.width)}px at ${Math.round(r.x)},${Math.round(r.y)} is covered or small`:'';});
+ if(reach)throw Error(reach);});
 job('82-road-valley',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-station="journal"]');await wait(p,900);});
 job('83-road-sign',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-station="journal"]');await wait(p,600);await tap(p,'[data-road-pick="1"]');await wait(p,700);
  const hidden=await p.evaluate(()=>{const s=document.querySelector('.road-sign').getBoundingClientRect();return [...document.querySelectorAll('.road-place strong')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>s.top+4&&r.right>s.left&&r.left<s.right&&r.top<s.bottom;}).map(e=>e.textContent);});

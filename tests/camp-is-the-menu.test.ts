@@ -97,3 +97,18 @@ test('the road fills the screen, and its battles stand on a strip of ground that
  for (const query of ['(orientation:portrait) and (max-height:620px)', '(orientation:landscape) and (max-height:540px)', '(min-width:700px) and (min-height:700px)'])
   assert.ok(camp.split('@media').some(rule => rule.startsWith(query) && rule.includes('.road-map{')), `the strip is set for ${query}`);
 });
+
+// Blind player, 2026-12-23: a soldier's sign had no close mark and no Back, and nothing outside it answered: the session was stuck.
+test('every camp window has a way back', () => {
+ const game = gameAt(0, 1, 1000);
+ for (const focus of ['company', 'journal', 'gate', 'storehouse', {recruit: 0}, {recruit: 1}, {recruit: 2}] as const) {
+  const html: string = campFocusHtml(game, focus as never);
+  assert.equal(buttons(html).filter(b => b.includes('data-command="camp-back"')).length, 1, `${JSON.stringify(focus)} has one way back`);
+ }
+});
+
+test('a soldier opened from the camp closes back to the camp, not into the company window', () => {
+ const nav = readFileSync(new URL('../src/app/navigation.ts', import.meta.url), 'utf8');
+ assert.match(nav, /showCampFocus\(\{recruit:Number\(button\.dataset\.campRecruit\) as UnitKind,fromCamp:true\}\)/);
+ assert.match(nav, /!navState\.campOwner\.focus\.fromCamp\)\{showCampFocus\('company'\)/);
+});

@@ -453,4 +453,7 @@ pause, film, store cards, every settings page) and names any it missed. Sheets: 
       improved, the company stands in line and a troop steps forward to be hired, the road is walked on the painted valley, a card is drawn from a
       chest. A page opens only for the story and the settings. Prove it on two places (company, road) and judge those before building the rest;
       go on only at 6 of 10 or more and "game" for both.
+- [x] 2026-12-23 blind player (round 2): a soldier's sign had no close mark and nothing outside it answered (a shipped trap, from the camp change). Fixed: a close mark, back to where
+  the player came from; a test holds every camp window to one way back; the photo script fails if the mark is covered.
+- [ ] Same player: the fight stands still for an order and nothing says it is waiting; camp troops are giants cut by the bottom bar; guards are copies; battle 1 is won with one card.
 
