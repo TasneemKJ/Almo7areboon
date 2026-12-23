@@ -52,7 +52,9 @@ const troopCamp={age:2,enemyAge:2,furthestBattle:2,wins:6,kills:40,deployed:60,c
 job('80-camp-line',troopCamp,async p=>{await tap(p,CAMP);await wait(p,900);});
 job('81-troop-sign',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-recruit="1"]');await wait(p,900);});
 job('82-road-valley',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-station="journal"]');await wait(p,900);});
-job('83-road-sign',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-station="journal"]');await wait(p,600);await tap(p,'[data-road-pick="1"]');await wait(p,700);});
+job('83-road-sign',troopCamp,async p=>{await tap(p,CAMP);await wait(p,600);await tap(p,'[data-camp-station="journal"]');await wait(p,600);await tap(p,'[data-road-pick="1"]');await wait(p,700);
+ const hidden=await p.evaluate(()=>{const s=document.querySelector('.road-sign').getBoundingClientRect();return [...document.querySelectorAll('.road-place strong')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom>s.top+4&&r.right>s.left&&r.left<s.right&&r.top<s.bottom;}).map(e=>e.textContent);});
+ if(hidden.length)throw Error(`the sign lies over battle ${hidden.join(', ')}`);});
 try{
  const run=async({name,profile,run,opt})=>{let p;try{p=await open(profile,opt);p.on('pageerror',e=>faults.push(`${name}: ${e.message}`));await run(p);await snap(p,name);}catch(e){missed.push(`${name}: ${e.message.split('\n')[0]}`);if(p)await p.screenshot({path:`${out}/zz-missed-${name}.png`}).catch(()=>{});}finally{await p?.done();}};
  // Two at a time keeps the battles near real speed.

@@ -52,3 +52,31 @@
 @media(min-width:700px) and (min-height:700px){.camp-places{height:62%;max-height:none;inset-inline:8%}.camp-place{max-width:none;max-height:none}.camp-troop{max-width:210px}.camp-place-name{font-size:1.15rem;padding:5px 16px}.camp-ledger{width:96px;height:84px}.camp-dusk{transform:scale(1.6);transform-origin:top;inset-inline-end:12%}.camp-heading{font-size:1.3em}}
 @media(min-width:600px){.camp-place-company{text-align:center}}
 @media(orientation:landscape) and (max-height:540px) and (min-width:600px){.camp-dusk{top:27%;inset-inline-end:2%}}
+
+/* The road fills the screen as the camp does (2026-12-23): inside a notebook page the outside judge still called it an app. */
+.dialog:has(>.road-valley):not(.film-dialog){position:absolute;inset:0;width:100%;max-width:none;height:100%!important;max-height:none!important;margin:0;padding:calc(14px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))!important;border:0!important;border-image:none!important;border-radius:0!important;background:#0d2430!important;box-shadow:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;isolation:isolate;text-align:center}
+.dialog>.road-valley{position:absolute;inset:0;z-index:-1;margin:0;aspect-ratio:auto;border-radius:0;height:100%}
+.dialog>.road-valley::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0d2430e0,#0d243033 24%,transparent 34%,transparent 62%,#0d2430b8)}
+.road-valley .road-landscape{top:-22%;height:122%;inset-block-end:auto}
+[dir="rtl"] .road-valley .road-landscape{transform:scaleX(-1)}
+/* The battles keep a strip of ground of their own, which ends above the sign on every screen. */
+.road-map{position:absolute;z-index:1;top:35%;bottom:46%;left:0;right:0}
+.dialog:has(>.road-valley)>.eyebrow{color:#f3dca8;margin-top:0;font-size:12px}
+.dialog:has(>.road-valley)>h2{color:#ffe9bd;margin:4px 0 0;text-shadow:0 2px 6px #08161d}
+.dialog:has(>.road-valley)>.dialog-dismiss{position:absolute;z-index:3;top:calc(8px + env(safe-area-inset-top));inset-inline-end:10px;margin:0;width:auto}
+.dialog>.road-sign{margin-top:auto;width:100%;max-width:340px}
+.dialog:has(>.road-valley)>.road-foot{margin-top:4px;border:0;padding:0;background:none}
+/* A battle's place is a linen flag on a post driven into the sand, with its own shadow. */
+.road-place{width:52px;height:60px}
+.road-place::before{content:"";position:absolute;left:50%;top:50%;bottom:-6px;width:5px;margin-left:-2.5px;border-radius:2px;background:linear-gradient(90deg,#6b4526,#3a2414)}
+.road-place::after{content:"";position:absolute;left:22%;right:22%;bottom:-10px;height:8px;border-radius:50%;background:#160e0788;filter:blur(2px)}
+.road-next::after{inset:auto 0 -12px;height:14px;border-radius:50%;background:#ffd18a88;box-shadow:0 0 18px 8px #ffd18a66;filter:blur(3px)}
+.road-place strong{min-width:36px;height:34px;font-size:1.05rem;top:38%}
+.road-lamp{top:-22px;width:28px}
+@media(orientation:portrait) and (min-height:621px) and (max-height:900px){.road-sign{padding-block:8px 6px}.road-sign p{margin-bottom:4px}}
+@media(min-width:700px) and (min-height:700px){.road-map{top:38%;bottom:42%;left:8%;right:8%}.road-place{width:76px;height:92px}.road-place strong{min-width:54px;height:50px;font-size:1.5rem}.road-lamp{top:-36px;width:42px}.dialog>.road-sign{max-width:460px;font-size:1.25em}}
+/* The smallest phones: the sign says the name, the coins and the way in; the rest is in the company's journal. */
+@media(orientation:portrait) and (max-height:620px){.road-valley .road-landscape{top:-45%;height:145%}.road-map{top:27%;bottom:52%}.road-place{width:46px;height:48px}.road-place strong{min-width:30px;height:28px;font-size:.95rem}.road-sign :is(.road-sign-number,.mastery-requirement,.mastery-remaining){display:none}.dialog>.road-sign{padding:4px 12px}.road-sign p{margin-bottom:2px}.dialog:has(>.road-valley)>h2{font-size:24px}}
+/* A phone on its side: the sign stands at one side and the road runs beside it. */
+@media(orientation:landscape) and (max-height:540px){.dialog>.road-sign,.dialog:has(>.road-valley)>.road-foot{align-self:flex-end;width:300px;max-width:300px}.dialog>.road-sign{padding:2px 10px;margin:-34px 0 0;margin-inline-start:auto}.dialog:has(>.road-valley)>.road-foot{margin-inline-start:auto}.road-sign p{margin-bottom:2px}.road-map{top:34%;bottom:16%;inset-inline:3% 340px}.dialog:has(>.road-valley)>.eyebrow{display:none}.dialog:has(>.road-valley)>h2{align-self:flex-start;margin-inline-start:64px}.dialog:has(>.road-valley)>.dialog-dismiss{inset-inline:10px auto}}
+.road-sign :is(.mastery-mark,.mastery-mark.unearned,.mastery-remaining){color:#3d2612;opacity:1}

@@ -106,7 +106,7 @@ Gate: `npm test` (`tests/paper-material.test.ts`), then `node --experimental-str
 ## The camp is the menu (v1.2)
 The company stands in the camp as people, the front row and the biggest thing on the screen; a tap on one plants a sign with
 their trade, their price and one button. The road is the chapter's own painted valley: a won battle has a lit lamp, the next one
-glows, later ones stand in mist. Nobody and nothing here is a card, a tile or a list. On an iPad the camp grows with the picture.
+glows, later ones stand in mist. The road fills the screen; its battles keep a strip of ground that the sign never covers. Nobody and nothing here is a card, a tile or a list. On an iPad the camp grows with the picture.
 Recipe: `troopLineHtml()` in `src/ui/camp-screen.ts`, `battleRoadHtml()` in `src/ui/road-screen.ts`, `src/ui/camp-menu.css`; portraits
 are the shipped unit portraits, shown by height because the figure fills only the middle half of its picture. No new colours: paper,
 wood and cloth as in v1.1. Look with `scripts/look-all.mjs <out> ar 393x852 80,81,82,83`.

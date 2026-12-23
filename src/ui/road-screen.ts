@@ -4,8 +4,8 @@ import {chapterLandscape, chapterPresentation} from './chapter-presentation.ts';
 import {masteryMarksHtml} from './mastery-presentation.ts';
 import {n, tr} from './i18n.ts';
 
-/** Where each battle's place stands on the painted valley, in per cent of the picture, from the near end to the far end. */
-const SPOTS = [[12, 80], [28, 62], [46, 74], [62, 52], [78, 66], [88, 34]] as const;
+/** Where each battle's place stands on the painted valley, in per cent of the strip of ground above the sign (.road-map), from the near end to the far end. */
+const SPOTS = [[10, 94], [34, 62], [60, 92], [88, 62], [64, 28], [32, 6]] as const;
 
 /**
  * The road: the chapter's battles stand on the painted valley as places, joined by a walked path. A battle already won shows
@@ -27,5 +27,5 @@ export function battleRoadHtml(profile: Profile, state: BattleState, pick: numbe
  const scale = battleCoinScale({age: profile.age, enemyAge: chosen});
  const status = chosen > reached ? tr('LOCKED', 'مقفل') : chosen === profile.enemyAge ? tr('CURRENT BATTLE', 'المعركة الحالية') : tr('AVAILABLE TO REPLAY', 'متاحة للإعادة');
  const sign = `<aside class="road-sign" aria-live="off"><span class="road-sign-number">${n(chosen + 1)}</span><h3>${chapterPresentation(chosen).title}</h3><p class="road-sign-status">${status}<br>${tr(`Coins ×${scale.toLocaleString('en-US')}`, `النقود ${n(`×${scale.toLocaleString('en-US')}`)}`)}</p>${masteryMarksHtml(profile, chosen)}${open ? `<button class="big-button green" data-battle="${chosen}">${tr('Go to battle', 'اذهب إلى المعركة')}</button>` : ''}</aside>`;
- return `<span class="eyebrow">${tr(`TIMELINE ${profile.timeline}`, `الخطّ الزمنيّ ${n(profile.timeline)}`)}</span><h2 id="dialog-title">${tr('Choose a battle', 'اختر معركة')}</h2>${state.phase === 'ready' ? '' : `<p>${tr('Finish this battle before choosing another opponent.', 'أنهِ هذه المعركة قبل أن تختار خصماً آخر.')}</p>`}<div class="road-valley"><img class="road-landscape" src="${chapterLandscape(profile.enemyAge)}" alt=""/><svg class="road-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${path}"/></svg>${places}</div>${sign}<footer class="road-foot"><button class="big-button secondary" data-command="journey">${tr('Company journal', 'دفتر السريّة')}</button></footer>`;
+ return `<span class="eyebrow">${tr(`TIMELINE ${profile.timeline}`, `الخطّ الزمنيّ ${n(profile.timeline)}`)}</span><h2 id="dialog-title">${tr('Choose a battle', 'اختر معركة')}</h2>${state.phase === 'ready' ? '' : `<p>${tr('Finish this battle before choosing another opponent.', 'أنهِ هذه المعركة قبل أن تختار خصماً آخر.')}</p>`}<div class="road-valley"><img class="road-landscape" src="${chapterLandscape(profile.enemyAge)}" alt=""/><div class="road-map"><svg class="road-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${path}"/></svg>${places}</div></div>${sign}<footer class="road-foot"><button class="big-button secondary" data-command="journey">${tr('Company journal', 'دفتر السريّة')}</button></footer>`;
 }

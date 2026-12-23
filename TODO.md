@@ -436,8 +436,10 @@ pause, film, store cards, every settings page) and names any it missed. Sheets: 
 - [x] The film's cover showed English words in the Arabic game: now a cover with no words.
 - [x] The company is people standing in the camp and the road is the painted valley (`evidence/2026-12-23-camp-is-the-menu.jpg`; 320, 393,
   iPad, landscape). Fixed on the way: raid lamps lay over the goal line on small and sideways phones; "64 أضعاف" is now "×64".
-- [ ] After it, still open: the results screen keeps the old battle list; road places are plain numbered plates (no gate, well or tower
-  drawn); on a sideways phone the raid's label touches the home gate; the picked battle's sign is still inside a notebook page.
+- [ ] After it, still open: the results screen keeps the old battle list; road places are numbered linen on posts (no gate, well or tower
+  drawn); on a sideways phone the raid's label touches the home gate.
+- [x] Outside judge, same nine menus after the camp: 4 of 10 again, 7 of 9 "app". The company turned from app to game ("painted by one hand");
+  the road stayed an app because it was a picture inside a page, so it now fills the screen.
 - [ ] Phone 320 wide: the status line is cut ("Enemy 1957/1...") and a two-line chapter name runs under it.
 - [ ] The status line touches the pause and food buttons in chapters 5 and 6 at 393 wide.
 - [ ] Landscape camp: the next-goal line runs under the lamp rail.

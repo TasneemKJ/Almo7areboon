@@ -87,3 +87,13 @@ test('the company ledger and the journal stay reachable from the camp, as before
  assert.match(html, /data-command="camp-battle"/);
  assert.match(html, /data-command="camp-home"/);
 });
+
+test('the road fills the screen, and its battles stand on a strip of ground that the sign never covers', () => {
+ const html: string = road!.battleRoadHtml(gameAt(1, 2, 0).profile, gameAt(1, 2, 0).state);
+ const map = html.slice(html.indexOf('<div class="road-map">'), html.indexOf('<aside class="road-sign"'));
+ assert.equal((map.match(/data-road-pick/g) ?? []).length, 6, 'all six battles are on the strip');
+ assert.match(camp, /\.dialog:has\(>\.road-valley\):not\(\.film-dialog\)\{position:absolute;inset:0;/, 'not a page inside the screen');
+ assert.match(camp, /\.road-map\{position:absolute;z-index:1;top:35%;bottom:46%/);
+ for (const query of ['(orientation:portrait) and (max-height:620px)', '(orientation:landscape) and (max-height:540px)', '(min-width:700px) and (min-height:700px)'])
+  assert.ok(camp.split('@media').some(rule => rule.startsWith(query) && rule.includes('.road-map{')), `the strip is set for ${query}`);
+});
