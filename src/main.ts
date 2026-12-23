@@ -1,6 +1,7 @@
 import './app/language-boot.ts';
 import './ui/quest-records.css';
 import './ui/camp.css';
+import './ui/camp-menu.css';
 import './ui/world-play.css';
 import './ui/chronicle.css';
 import './style.css';

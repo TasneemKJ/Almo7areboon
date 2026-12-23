@@ -31,6 +31,7 @@ import { claimableWeek, syncWeekly, weekId } from '../game/weekly.ts';
 import { earlierChapter } from '../ui/regroup-learning.ts';
 import { waveInspectionHtml } from '../ui/wave-inspection.ts';
 import { battleSelectionHtml, evolutionDialogHtml } from '../ui/progression-screen.ts';
+import { battleRoadHtml } from '../ui/road-screen.ts';
 import { modalFocusables, nextFocusIndex, isEditingTarget } from '../ui/accessibility.ts';
 import { saveAtmosphere, normalizeAudioMix, saveAudioMix } from '../ui/audio-preferences.ts';
 import { n, saveLanguage, tr } from '../ui/i18n.ts';
@@ -214,6 +215,8 @@ export function installListeners(deps: ListenersDeps): void {
     }
     if(button.dataset.daily){if(ports.action({type:'daily',day:Number(button.dataset.daily)}))ports.showQuests();return true;}
     if(button.dataset.claim){const fromJourney=ports.navState.modal==='journey';if(ports.action({type:'claim',id:button.dataset.claim})){if(fromJourney&&ports.playable()&&ports.navState.modal!=='session')ports.showModal('journey',journeyScreenHtml(ports.sessionState.game.profile,ports.sessionState.game.state));else ports.showQuests();}return true;}
+    // A place on the road: a tap plants its sign (the same modal, re-rendered with that battle picked; focus stays on the place).
+    if(button.dataset.roadPick!==undefined){const pick=Number(button.dataset.roadPick);if(ports.navState.modal==='battles'&&Number.isInteger(pick)&&pick>=0&&pick<=5)ports.showModal('battles',battleRoadHtml(ports.sessionState.game.profile,ports.sessionState.game.state,pick),`road-pick-${pick}`);return true;}
     if(button.dataset.battle!==undefined){if(ports.gateBattle(Number(button.dataset.battle)))return true;if(ports.action({type:'select-battle',battle:Number(button.dataset.battle)}))ports.closeModal();return true;}
     if(button.dataset.pack!==undefined){
       if(ports.navState.activeTab!=='cards'||ports.navState.modal||!button.closest('#secondary-screen')||button.dataset.pack!==String(ports.navState.cardQuantity))return true;

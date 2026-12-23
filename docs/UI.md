@@ -1,5 +1,5 @@
 # Almo7areboon interface bible
-Locked: v1.1 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
+Locked: v1.2 · 2026-12-23 · changes need the owner (creative calls inside the bible stay with Claude)
 
 The screens, the controls and their CSS, as one rule set. Hidden `check:` tags hold the exact text in the cited file.
 The interaction contract is the root `UX-CONTRACT.md` and the design rules `DESIGN_RULES.md`; this page describes the
@@ -103,7 +103,19 @@ Gate: `npm test` (`tests/paper-material.test.ts`), then `node --experimental-str
 - Settings shows the version from `package.json` (1.1.0, through `__GAME_VERSION__` in `vite.config.ts`); the store
   sells 1.7 (PIPELINE.md).
 
+## The camp is the menu (v1.2)
+The company stands in the camp as people, the front row and the biggest thing on the screen; a tap on one plants a sign with
+their trade, their price and one button. The road is the chapter's own painted valley: a won battle has a lit lamp, the next one
+glows, later ones stand in mist. Nobody and nothing here is a card, a tile or a list. On an iPad the camp grows with the picture.
+Recipe: `troopLineHtml()` in `src/ui/camp-screen.ts`, `battleRoadHtml()` in `src/ui/road-screen.ts`, `src/ui/camp-menu.css`; portraits
+are the shipped unit portraits, shown by height because the figure fills only the middle half of its picture. No new colours: paper,
+wood and cloth as in v1.1. Look with `scripts/look-all.mjs <out> ar 393x852 80,81,82,83`.
+<!-- check: src/ui/camp-menu.css :: .camp-places .camp-place-company{grid-area:2/1/3/6; -->
+<!-- check: src/ui/camp-screen.ts :: export function troopLineHtml(p:Readonly<Profile>,forward?:UnitKind):string { -->
+<!-- check: src/ui/road-screen.ts :: export function battleRoadHtml( -->
+
 ## Changelog
+- v1.2 · 2026-12-23: the company and the road are places in the camp, not lists (bible locks delegated by the owner, 2026-12-21).
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
 - v1.1 · 2026-12-23: paper, wood and cloth replace the cream cards and enamel buttons (bible locks delegated by the owner, 2026-12-21).

@@ -15,7 +15,7 @@ test('Camp root has exactly Battle/Home chrome and four illustrated named physic
  for(let age=0;age<6;age++){
   const game=gameAt(age),before=JSON.stringify([game.profile,game.state]);game.profile.enemyAge=5;
   const html:string=camp.campRootHtml(game.profile),all=buttons(html),physical=all.filter(b=>b.includes('data-camp-station'));
-  assert.equal(all.length,6);assert.equal(physical.length,4);
+  assert.equal(all.length,9);assert.equal(physical.length,4);// Battle, Home, the three troops of the company line, and the four places (ledger, road)
   for(const place of ['storehouse','gate','company','journal'])assert.match(html,new RegExp(`data-camp-station="${place}"`));
   assert.match(html,/data-command="camp-battle"/);assert.match(html,/data-command="camp-home"/);
   assert.match(html,new RegExp(chapterPresentation(age).title));assert.match(html,/Destination: Courtyards Beyond/);
@@ -63,9 +63,9 @@ test('All six chapters keep canonical locked recruit coins and separate future f
  for(let age=0;age<6;age++)for(const kind of [1,2] as const){
   const expected=(kind===1?150:400)*8**age,game=gameAt(age,expected),html=camp.campFocusHtml(game,{recruit:kind});
   assert.match(html,new RegExp(`${expected.toLocaleString('en-US')} coins`));assert.match(html,new RegExp(`${kind===1?5:age===0?7:9} food`));
-  assert.equal(buttons(html).length,2);assert.doesNotMatch(html,/data-unit=|data-skill=|data-order=/);
+  assert.equal(buttons(html).filter(b=>b.includes('data-camp-action="unlock"')).length,1,'one hire button, the troop line stands beside it');assert.doesNotMatch(html,/data-unit=|data-skill=|data-order=/);
   assert.ok(game.dispatch({type:'unlock',kind}));assert.equal(game.profile.coins,0);assert.equal(game.state.stats.deployed,0);
-  assert.equal(buttons(camp.campFocusHtml(game,{recruit:kind})).length,1);
+  assert.equal(buttons(camp.campFocusHtml(game,{recruit:kind})).filter(b=>b.includes('data-camp-action="unlock"')).length,0);
  }
 });
 test('Company and journal keep new focus limits and identify unresolved legacy destinations specifically',()=>{
@@ -116,7 +116,7 @@ test('Camp always shows the next journal goal as read-only text, never as an ext
  const html:string=camp.campRootHtml(game.profile,day),goal=camp.campGoalText(game.profile,day);
  assert.match(goal,/^Next goal: .+ · see the Journal$/,'a fresh company has an open milestone to name');
  assert.ok(html.includes(`<p class="camp-goal">${goal}</p>`));
- assert.equal(buttons(html).length,6,'Battle/Home and the four places stay the only root controls');
+ assert.equal(buttons(html).length,9,'Battle/Home, the four places and the three troops in line stay the only root controls');
  const before=JSON.stringify(game.profile);camp.campRootHtml(game.profile,day);assert.equal(JSON.stringify(game.profile),before,'reading the goal claims nothing');
  const daily=gameAt(0);daily.profile.dailyDay=0;
  assert.match(camp.campGoalText(daily.profile,day),/Daily reward/,'a ready daily reward is the next goal');

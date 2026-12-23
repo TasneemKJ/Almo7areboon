@@ -22,6 +22,7 @@ import { createSaveSession } from '../src/game/save-session.ts';
 import { saveSessionDialogHtml, temporarySessionNotice, temporarySessionText, savingUnavailableText } from '../src/ui/save-session-screen.ts';
 import { advanceStatus } from '../src/game/mastery.ts';
 import { battleSelectionHtml, evolutionDialogHtml } from '../src/ui/progression-screen.ts';
+import { battleRoadHtml } from '../src/ui/road-screen.ts';
 import { ERAS, QUESTS, foodRate, unlockCost, dailyReward, localDay } from '../src/game/data.ts';
 import { battleGuidance, foodIsPiling, baseHealthDisplay, compactNumber, waveLabel, waveAccessibleLabel } from '../src/ui/battle-hud.ts';
 import { chapterPresentation, unitPresentationName } from '../src/ui/chapter-presentation.ts';
@@ -50,7 +51,7 @@ import { moreGamesHtml } from '../src/ui/more-games-screen.ts';
 // Execute the app's actual functions with a clock and minimal DOM boundary; no browser/debug hooks.
 const source = mainSource();
 const ast = ts.createSourceFile('main.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-const names = new Set(['openCounsel','buyCounsel','switchTab','showModal','syncCamp','showCampFocus','returnToCamp','handleCampInput','playable', 'guardAction', 'action', 'persist', 'update', 'renderScreen', 'sessionPresentation', 'showResult', 'acquireSession', 'dismissModal', 'returnToChapters', 'clearPrestigeContext', 'openPrestige', 'refreshPrestige', 'returnFromPrestige', 'questSaveNotice', 'refreshQuestRecord', 'claimQuestRecord', 'showQuests', 'showSettings', 'showSaveRecovery', 'showMoreGames', 'preferenceNotice', 'showFieldPause', 'showLeaveBattle', 'leaveBattle', 'enterCamp', 'entryReady', 'syncEntry', 'enterWorld', 'showResultDetails', 'showHome', 'continueWithProvision', 'adoptRestoredGame', 'syncWeek', 'showStoryFollowUp', 'claimQuestRecord', 'routeDataAction']);
+const names = new Set(['openCounsel','buyCounsel','switchTab','showModal','syncCamp','showCampFocus','openRoad','returnToCamp','handleCampInput','playable', 'guardAction', 'action', 'persist', 'update', 'renderScreen', 'sessionPresentation', 'showResult', 'acquireSession', 'dismissModal', 'returnToChapters', 'clearPrestigeContext', 'openPrestige', 'refreshPrestige', 'returnFromPrestige', 'questSaveNotice', 'refreshQuestRecord', 'claimQuestRecord', 'showQuests', 'showSettings', 'showSaveRecovery', 'showMoreGames', 'preferenceNotice', 'showFieldPause', 'showLeaveBattle', 'leaveBattle', 'enterCamp', 'entryReady', 'syncEntry', 'enterWorld', 'showResultDetails', 'showHome', 'continueWithProvision', 'adoptRestoredGame', 'syncWeek', 'showStoryFollowUp', 'claimQuestRecord', 'routeDataAction']);
 const functions = flatStatements(ast).filter(node => ts.isFunctionDeclaration(node) && node.name && names.has(node.name.text));
 assert.equal(functions.length, names.size);
 const click=flatStatements(ast).find(node=>ts.isExpressionStatement(node)&&ts.isCallExpression(node.expression)&&node.expression.expression.getText(ast)==='lifetime.listen'&&node.expression.arguments[0]?.getText(ast)==='root'&&node.expression.arguments[1]?.getText(ast)==="'click'") as ts.ExpressionStatement;
@@ -87,7 +88,7 @@ function harness(motion = 'full') {
     window:{cancelAnimationFrame(){}},requestAnimationFrame(){return 0;},performance: { now: () => now }, document: { documentElement: { dataset: { motion } } },
     cardPackPreview,cardsScreenHtml,summonedCardsHtml,isEditingTarget,campRootHtml,campFocusHtml,campGoalText,canOwnCamp,isCampStation,campActionFromData,campCounsel,counselAction,litCounsel,BLADE_HOLD_MS,BLADE_LAST_MS,fieldBlades,wonClimax,onStoreChange:()=>()=>{},pressFeedback(){},lamplighterWalks:()=>false,ownsFullJourney:()=>true,almoApp:{inApp:false},fieldControls:{update(){},clear(){},select(){}},blockModalTap:createModalTapGuard(),startCountUp,welcomeBackLine,restoreBackupWithSave,startOverProfile,syncWeekly,weekId,weeklyStatus,foodIsPiling,Date:class extends Date{static now(){return 1_800_000_000_000;}},journeyScreenHtml,updateOrderBanner,entryCopy,hasPriorPlay,entrySecondary,entryStageHtml,preferencesHtml,saveRecoveryHtml,moreGamesHtml,openMoreGame:(key:string)=>{context.moreGameOpened.push(key);return 'page';},moreGameOpened:[],chapterLandscape,
     $: (id: string) => { if (!elements.has(id)) {const element:any=['quest-goal','card-quantity'].includes(id)?new BoundarySelect(id,id==='card-quantity'?'1':''):node();if(id==='battlefield')element.dataset={renderer:'ready'};elements.set(id,element);} return elements.get(id); },
-    chronicleScreenHtml,chronicleActionFromData,chronicleGuidance,CAPTAINS,routeDefinition,advanceStatus, battleSelectionHtml, evolutionDialogHtml, ERAS, QUESTS, foodRate, unlockCost, dailyReward, localDay, battleGuidance, baseHealthDisplay, compactNumber, waveLabel, waveAccessibleLabel, chapterPresentation, unitPresentationName, compactResultsHtml, expeditionChoiceHtml, resultsHtml,isLegacyChoice,legacyEffects,prestigePreview,prestigeDetailsHtml,prestigeDialogHtml,legacyCurrentHtml,evolutionScreenHtml,saveSessionDialogHtml,temporarySessionNotice,temporarySessionText,savingUnavailableText,skillCue,troopUnlockMessage, troopShortMessage,nextGoalLabel, waveInspectionHtml,
+    chronicleScreenHtml,chronicleActionFromData,chronicleGuidance,CAPTAINS,routeDefinition,advanceStatus, battleSelectionHtml, battleRoadHtml, evolutionDialogHtml, ERAS, QUESTS, foodRate, unlockCost, dailyReward, localDay, battleGuidance, baseHealthDisplay, compactNumber, waveLabel, waveAccessibleLabel, chapterPresentation, unitPresentationName, compactResultsHtml, expeditionChoiceHtml, resultsHtml,isLegacyChoice,legacyEffects,prestigePreview,prestigeDetailsHtml,prestigeDialogHtml,legacyCurrentHtml,evolutionScreenHtml,saveSessionDialogHtml,temporarySessionNotice,temporarySessionText,savingUnavailableText,skillCue,troopUnlockMessage, troopShortMessage,nextGoalLabel, waveInspectionHtml,
     earlierChapter,storybookArt: () => false, money: String, coin: String, icon:()=>'',textIfChanged(target:any,value:string){target.textContent=value;},htmlIfChanged(target:any,value:string){target.innerHTML=value;},unlockAudio() {}, suspendAudio() {}, playIntro() { return false; }, watchIntro() {}, playSummonAudio() {}, saveAtmosphere() {}, syncMarks() {}, syncPause() {}, rebuildArmy() {}, syncMotion() {}, isolateModal(){}, toast() {},
     closeModal() { context.modal=null; }, showModal: (id: string,html:string,focusCommand?:string) => {context.modal=id;context.dialogHtml=html;context.focusCommand=focusCommand;dialogs.push(id);},
     session: {
@@ -138,7 +139,7 @@ test('rapid touch continuation cannot activate the navigation exposed under the 
  assert.equal(c.activeTab,'battle','the second same-position tap belongs to result dismissal');
  h.clock(700);h.clickData({tab:'cards'},1,touch);
  assert.equal(c.activeTab,'battle','the old hidden nav remains unavailable');
- h.clickData({campStation:'journal'});h.click('camp-journal');h.clickData({journeyTab:'cards'});assert.equal(c.activeTab,'cards','the visible Journal route works');
+ h.clickData({campStation:'journal'});h.click('journey');h.clickData({journeyTab:'cards'});assert.equal(c.activeTab,'cards','the visible Journal route works');
 });
 test('rapid touch deployment and a different-position follow-up remain responsive',()=>{
  const h=harness(),c=h.context,touch={pointerType:'touch',clientX:60,clientY:600};
@@ -305,7 +306,7 @@ for(const chapter of [0,5])test(`native double-click ${chapter===5?'prestige pre
  h.clickData({tab:'cards'},3);assert.equal(c.activeTab,'battle');
  // Old navigation remains hidden; a new deliberate Journal path still reaches Cards.
  h.clickData({tab:'cards'},1);assert.equal(c.activeTab,'battle');
- h.clickData({campStation:'journal'});h.click('camp-journal');h.clickData({journeyTab:'cards'});assert.equal(c.activeTab,'cards');
+ h.clickData({campStation:'journal'});h.click('journey');h.clickData({journeyTab:'cards'});assert.equal(c.activeTab,'cards');
 });
 
 for(const origin of ['result','battles'])for(const route of ['close','Escape'])test(`prestige ${route} explicitly restores ${origin} with unchanged settled progress`,()=>{
@@ -685,7 +686,7 @@ function readyCamp(){const h=harness(),c=h.context;c.entryEntered=false;c.game.p
 test('physical Camp owns ready entry and read-only local visits without old preparation input',()=>{
  const h=readyCamp(),c=h.context,before=JSON.stringify([c.game.profile,c.game.state]);let writes=0;c.session.save=()=>{writes++;return {ok:true};};
  assert.equal(c.campOwner?.kind,'root');assert.equal(c.$('camp-view').hidden,false);assert.equal(c.$('battle-view').inert,true);
- for(const station of ['storehouse','gate','company','journal']){h.clickData({campStation:station});assert.equal(c.modal,'camp-focus');assert.equal(c.campOwner.focus,station);c.api.dismissModal();assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');}
+ for(const station of ['storehouse','gate','company']){h.clickData({campStation:station});assert.equal(c.modal,'camp-focus');assert.equal(c.campOwner.focus,station);c.api.dismissModal();assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');}
  for(const data of [{command:'start'},{command:'upgrade-food'},{unit:'0'},{unit:'1'},{skill:'food'},{order:'hold'},{tab:'cards'}] as Record<string,string>[])h.clickData(data);
  assert.equal(JSON.stringify([c.game.profile,c.game.state]),before);assert.equal(writes,0);assert.equal(c.activeTab,'battle');
 });
@@ -704,8 +705,8 @@ test('Camp company recruit inspection unlocks without deploying and Back retains
  h.click('camp-back');assert.equal(c.campOwner.focus,'company');h.click('camp-back');assert.equal(c.campOwner.kind,'root');
 });
 test('Camp advanced handoffs preserve chapter, journal, storybook and evolution access with explicit origins',()=>{
- for(const [station,command,modal,tab] of [['journal','camp-chapters','battles','battle'],['journal','camp-journal','journey','battle'],['company','camp-storybook','chronicle','battle'],['company','camp-evolution',null,'evolution']] as const){
-  const h=readyCamp(),c=h.context,before=JSON.stringify(c.game.profile);h.clickData({campStation:station});h.click(command);assert.equal(c.campOwner.kind,'advanced');assert.equal(c.modal,modal);assert.equal(c.activeTab,tab);
+ for(const [station,command,modal,tab] of [['journal',null,'battles','battle'],['journal','journey','journey','battle'],['company','camp-storybook','chronicle','battle'],['company','camp-evolution',null,'evolution']] as const){
+  const h=readyCamp(),c=h.context,before=JSON.stringify(c.game.profile);h.clickData({campStation:station});if(command)h.click(command);assert.equal(c.campOwner.kind,'advanced');assert.equal(c.modal,modal);assert.equal(c.activeTab,tab);
   if(modal)c.api.dismissModal();else h.click('camp-return');assert.equal(c.campOwner.kind,'root');assert.equal(c.activeTab,'battle');assert.equal(JSON.stringify(c.game.profile),before);
  }
 });
@@ -743,7 +744,7 @@ test('Camp save failure keeps a persistent warning outside the focused transacti
 test('final receipt chapter-return owner admits a chapter choice and Escape without another payout',()=>{
  const h=settledHarness(5,1000,false),c=h.context;h.click('return-chapters');assert.equal(c.campOwner.kind,'advanced');const wallet=[c.game.profile.coins,c.game.profile.gems,c.game.profile.wins];
  h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.game.state.phase,'ready');assert.deepEqual([c.game.profile.coins,c.game.profile.gems,c.game.profile.wins],wallet);
- c.api.update(true);h.clickData({campStation:'journal'});h.click('camp-chapters');c.handleKey({key:'Escape',preventDefault(){}});assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');
+ c.api.update(true);h.clickData({campStation:'journal'});assert.equal(c.modal,'battles');c.handleKey({key:'Escape',preventDefault(){}});assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');
 });
 test('Camp expedition abandon reopens the real Storybook owner without trapping its controls',()=>{
  const h=readyCamp(),c=h.context;c.game.profile.chronicle=createChronicle(1,0);c.game.profile.chronicle.restoration=7;
@@ -751,7 +752,7 @@ test('Camp expedition abandon reopens the real Storybook owner without trapping 
  assert.equal(c.game.profile.chronicle.expedition,null);assert.equal(c.modal,'chronicle');assert.equal(c.campOwner.kind,'advanced');h.click('close');assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');assert.equal(c.game.state.phase,'ready');
 });
 test('Escape from Cards reached through the real Journal returns to ready Camp',()=>{
- const h=readyCamp(),c=h.context;h.clickData({campStation:'journal'});h.click('camp-journal');h.clickData({journeyTab:'cards'});assert.equal(c.activeTab,'cards');const before=JSON.stringify(c.game.profile);
+ const h=readyCamp(),c=h.context;h.clickData({campStation:'journal'});h.click('journey');h.clickData({journeyTab:'cards'});assert.equal(c.activeTab,'cards');const before=JSON.stringify(c.game.profile);
  c.handleKey({key:'Escape',preventDefault(){}});assert.equal(c.activeTab,'battle');assert.equal(c.campOwner.kind,'root');assert.equal(c.modal,null);assert.equal(JSON.stringify(c.game.profile),before);
 });
 
@@ -929,7 +930,7 @@ test('records retain a held result and manual pause through claim and Back witho
  assert.equal(c.modal,'result');assert.equal(c.game.state.phase,'won');assert.equal(c.manualPaused,true);assert.equal(JSON.stringify(c.game.profile.pendingVictory),receipt);assert.equal(c.game.profile.coins,coins);
 });
 test('records Back returns to the genuine Camp station and stays in ready preparation',()=>{
- const h=harness(),c=h.context;c.root.dataset.fieldMode='camp';c.campOwner={kind:'root'};h.clickData({campStation:'journal'});h.click('camp-journal');let selector='';c.root.querySelector=(value:string)=>{selector=value;return {focus(){}};};h.click('quests');h.questSelect('commander');h.click('close');
+ const h=harness(),c=h.context;c.root.dataset.fieldMode='camp';c.campOwner={kind:'root'};h.clickData({campStation:'journal'});h.click('journey');let selector='';c.root.querySelector=(value:string)=>{selector=value;return {focus(){}};};h.click('quests');h.questSelect('commander');h.click('close');
  assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');assert.equal(c.game.state.phase,'ready');assert.equal(selector,'[data-camp-station="journal"]');
 });
 test('later saving failure and recovery reach the stable record warning without replacing the native picker',()=>{
@@ -943,7 +944,7 @@ test('returning Home preserves a visible Camp to journal to Journey path without
  const h=harness(),c=h.context;c.entryEntered=false;c.entrySaved=true;c.game.profile.played=true;c.update(true);
  assert.equal(c.$('entry-secondary').hidden,false);assert.equal(c.$('entry-secondary').dataset.command,'home-camp');h.click('home-camp');
  assert.match(c.$('camp-view').innerHTML,/data-camp-station="journal"/);h.clickData({campStation:'journal'});
- assert.match(c.dialogHtml,/data-command="camp-journal"[^>]*>Company journal/);h.click('camp-journal');assert.equal(c.modal,'journey');
+ assert.match(c.dialogHtml,/data-command="journey"[^>]*>Company journal/);h.click('journey');assert.equal(c.modal,'journey');
  assert.match(c.dialogHtml,/Your journey/);h.click('quests');assert.equal(c.modal,'quests');h.click('close');assert.equal(c.campOwner.kind,'root');assert.equal(c.game.state.phase,'ready');
 });
 test('held-result Home Continue exposes Details and Journey, and Quests Back retains the real receipt',()=>{
@@ -1020,5 +1021,5 @@ test('after the chapter 2 win, To Camp reaches ready Camp and chapter 1 can be r
  c.game.dispatch({type:'start'});c.game.state.enemyHp=0;c.game.step(1/60);c.game.drainEvents();assert.equal(c.game.state.phase,'won');c.modal='result';
  h.click('result-camp');
  assert.equal(c.game.state.phase,'ready');assert.equal(c.modal,null);assert.equal(c.campOwner?.kind,'root');assert.equal(c.game.profile.enemyAge,1);
- h.clickData({campStation:'journal'});h.click('camp-chapters');assert.equal(c.modal,'battles');h.clickData({battle:'0'});assert.equal(c.game.profile.enemyAge,0);assert.equal(gated,0);assert.notEqual(c.modal,'full-journey');
+ h.clickData({campStation:'journal'});assert.equal(c.modal,'battles');h.clickData({roadPick:'0'});h.clickData({battle:'0'});assert.equal(c.game.profile.enemyAge,0);assert.equal(gated,0);assert.notEqual(c.modal,'full-journey');
 });
