@@ -27,11 +27,11 @@ export function probe(policy: Policy, seed = 1) {
     holding = Math.max(holding, g.state.playerMaxHp);
     while (g.state.phase === 'running' && clock < WINDOW) {
       const s = g.state;
-      if (answerDue(s)) due += STEP;
+      if (answerDue(s)) due += STEP; // the player's own seconds, the wait included
       if (policy === 'attentive' && answerDue(s)) g.dispatch({ type: 'order', order: answerDue(s)! } as any);
       if (policy === 'spam') for (const o of rnd() < 0.5 ? ['hold', 'advance'] : ['advance', 'hold']) if (canIssueOrder(s, o as any) && g.dispatch({ type: 'order', order: o } as any)) break; // every order the moment it is ready, either one
       if (s.time >= next) { const k = g.profile.unlocked[1] && Math.floor(s.time) % 2 ? 1 : 0; if (g.deploymentStatus(k as any).allowed) g.dispatch({ type: 'spawn', kind: k } as any); next = s.time + 0.5 + rnd() * 0.5; }
-      const hp0 = s.playerHp; g.step(STEP); clock += STEP;
+      const hp0 = s.playerHp, t0 = s.time; g.step(STEP); clock += Math.max(0, s.time - t0); // fighting seconds: a field held at a sign is not fighting
       for (const e of g.drainEvents() as any[]) {
         if (e.type === 'charger' && e.outcome === 'charging' && firstThreat === null) firstThreat = +clock.toFixed(1);
         if (e.type === 'charger' && e.outcome === 'struck') { warn.push(+due.toFixed(1)); due = 0; }

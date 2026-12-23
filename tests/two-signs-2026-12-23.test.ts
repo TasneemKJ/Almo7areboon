@@ -5,7 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
-import { signShown } from '../src/game/first-push.ts';
+import { quietGuidance, signLesson, signThreat } from '../src/ui/first-battle.ts';
+import { blowTold, signShown, signWaiting } from '../src/game/first-push.ts';
 
 const N = 200;
 function rng(s: number) { let q = s >>> 0 || 1; return () => { q = (q + 0x6d2b79f5) >>> 0; let t = q; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -44,6 +45,7 @@ const share = (hand: Hand, mind: Mind) => Array.from({ length: N }, (_, i) => pl
 for (const hand of ['steady', 'bursts', 'slow bursts'] as const) {
   test(`battle 1, ${hand}: learning the signs wins, one button does not`, () => {
     const got = Object.fromEntries((['sends only', 'always hold', 'always advance', 'learns', 'knows'] as const).map(m => [m, Math.round(share(hand, m) * 100)]));
+    if (process.env.SHOW) console.log('SHARE', hand, JSON.stringify(got));
     if (process.env.SHOW) for (const m of ['learns', 'knows'] as const) { const w = Array.from({ length: N }, (_, i) => play(hand, m, i + 1)).filter(x => x.won).map(x => x.seconds).sort((a, b) => a - b); console.log(hand, m, 'win seconds', [0, .25, .5, .75, .99].map(q => w[Math.floor(q * w.length)].toFixed(1)).join(' ')); }
     assert.ok(got.knows >= 95, `knows both ${got.knows}%`);
     assert.ok(got.learns >= 70, `learns each sign ${got.learns}%`);
@@ -80,4 +82,53 @@ test('Freeze during a sign never spends the right answer', () => {
     while (!ends.length && g.state.time < 40) { g.step(0.1); for (const e of g.drainEvents()) if (e.type === 'charger' && e.outcome !== 'charging') ends.push(e.outcome!); }
     assert.deepEqual(ends, ['stopped'], `${order}, freeze first ${freezeFirst}`);
   }
+});
+
+/** The players of the after round: one look every 5 to 25 s, two or three taps, and they do what the text on screen says. */
+function slowReader(seed: number, guessFirst: boolean) {
+  const r = rng(seed), p = defaultProfile(); p.lossStreak = seed % 4; const g = new Game(p); g.dispatch({ type: 'start' }); const told: Record<string, boolean> = {};
+  let look = 3;
+  for (let t = 0; g.state.phase === 'running' && t < 900; t += 0.1) {
+    const text = blowTold(g.state); if (text) told[text] = true;
+    if (t >= look) {
+      const seen = signShown(g.state);
+      if (text || seen) { const kind = text ?? seen!; const right = kind === 'run' ? 'hold' : 'advance'; g.dispatch({ type: 'order', order: told[kind] || (!guessFirst) ? right : r() < 0.5 ? 'hold' : 'advance' } as never); }
+      for (let i = 0; i < 3; i++) g.dispatch({ type: 'spawn', kind: 0 });
+      look = t + 5 + r() * 20;
+    }
+    g.step(0.1); g.drainEvents();
+  }
+  return g.state.phase;
+}
+test('a slow reader who does what the screen says can win the first battle', () => {
+  const got = Array.from({ length: 200 }, (_, i) => slowReader(i + 1, true)), won = got.filter(x => x === 'won').length / 2;
+  if (process.env.SHOW) console.log('slow reader wins', won, '%; unfinished', got.filter(x => x === 'running').length);
+  assert.ok(won >= 50, `slow reader ${won}%`);
+});
+test('no lesson is told beside a sign that asks for the other answer, and a blow brings its own sign back', () => {
+  for (const tries of [0, 1, 2, 3]) {
+    const p = defaultProfile(); p.lossStreak = tries; const g = new Game(p); g.dispatch({ type: 'start' }); let struck: string | undefined, back: string | undefined;
+    while (!back && g.state.time < 60) {
+      g.dispatch({ type: 'spawn', kind: 0 }); const now = signShown(g.state); if (now) assert.equal(blowTold(g.state), null, 'a lesson beside a sign');
+      if (struck && now) back = now; else if (now) g.dispatch({ type: 'order', order: now === 'run' ? 'advance' : 'hold' } as never);
+      g.step(0.1); for (const e of g.drainEvents()) if (e.type === 'charger' && e.outcome === 'struck') struck = e.sign;
+    }
+    assert.ok(struck); assert.equal(back, struck);
+  }
+});
+test('the field waits at a sign until the first victory, and never after it', () => {
+  const at = (wins: number) => { const p = defaultProfile(); p.wins = wins; const g = new Game(p); g.dispatch({ type: 'start' }); while (!signShown(g.state)) { g.step(0.1); g.drainEvents(); } const from = g.state.time; for (let i = 0; i < 50; i++) g.step(0.1); return g.state.time - from; };
+  assert.ok(at(0) < 1, 'held'); assert.ok(at(1) > 4.9, 'real time');
+});
+test('while the field waits it tells the threat, never the order, and the figures keep moving', () => {
+  const seen = new Set<string>();
+  for (const tries of [0, 1]) {
+    const p = defaultProfile(); p.lossStreak = tries; const g = new Game(p); g.dispatch({ type: 'start' });
+    while (!signWaiting(g.state)) { g.step(0.1); g.drainEvents(); }
+    const kind = signWaiting(g.state)!, line = quietGuidance(g, 0), before = g.state.signs!.waited!; seen.add(kind);
+    assert.equal(line, signThreat(kind)); assert.notEqual(line, signLesson(kind)); assert.doesNotMatch(line, /Hold|Advance|اثبُت|تقدّم/);
+    g.step(0.1); assert.ok(g.state.signs!.waited! > before, 'the waited clock runs on');
+    g.dispatch({ type: 'order', order: 'hold' } as never); assert.equal(signWaiting(g.state), null, 'an order ends the wait');
+  }
+  assert.equal(seen.size, 2);
 });

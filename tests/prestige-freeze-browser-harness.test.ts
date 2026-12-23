@@ -15,7 +15,7 @@ test('prestige native cast acceptance verifies active Freeze, badge and authorit
  assert.ok(fn,'prestige acceptance must distinguish active Freeze from expired/spent');
  const verify=runInNewContext(`(${fn.getText(ast)})`,{assert});
  for(const selected of ['hearth','watch','stillness'] as const){
-  const p=defaultProfile();p.legacy={rank:3,selected};const g=new Game(p);g.dispatch({type:'start'});
+  const p=defaultProfile();p.wins=1;p.legacy={rank:3,selected};const g=new Game(p);g.dispatch({type:'start'});
   const control=()=>{const cue=skillCue(g.profile,g.state,'freeze',g.canUseSkill('freeze'));return {
    getAttribute:async()=>cue.label,isDisabled:async()=>!g.canUseSkill('freeze'),
    locator:()=>({innerText:async()=>cue.badge}),evaluate:async()=>cue.activeEffect,

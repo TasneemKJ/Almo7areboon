@@ -6,6 +6,8 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 
 export default defineConfig({
   base: './',
+  // The engine's own minified build of the same version: about 15 KB smaller over the wire than minifying it here.
+  resolve: { alias: [{ find: /^phaser$/, replacement: resolve(import.meta.dirname, 'src/vendor/phaser-min.js') }] },
   define: { __GAME_VERSION__: JSON.stringify(pkg.version) },
   plugins: [{
     name: 'complete-offline-installation',

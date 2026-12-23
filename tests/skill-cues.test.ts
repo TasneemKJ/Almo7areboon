@@ -25,7 +25,7 @@ test('empty Freeze explains immediate use and active clock stays fixed while pau
  assert.equal(skillCue(g.profile,g.state,'freeze',false).badge,'6s');
 });
 test('legacy duration, spent state and food capacity have truthful cues',async()=>{
- const {skillCue}=await subject(),p=defaultProfile();p.legacy={rank:2,selected:'stillness'};const g=new Game(p);g.dispatch({type:'start'});g.dispatch({type:'skill',skill:'freeze'});
+ const {skillCue}=await subject(),p=defaultProfile();p.wins=1;p.legacy={rank:2,selected:'stillness'};const g=new Game(p);g.dispatch({type:'start'});g.dispatch({type:'skill',skill:'freeze'});
  assert.equal(skillCue(g.profile,g.state,'freeze',false).badge,'9s');
  for(let i=0;i<541;i++)g.step(1/60);assert.equal(skillCue(g.profile,g.state,'freeze',false).badge,'✓');
  assert.match(skillCue(g.profile,g.state,'freeze',false).label,/used this battle/i);

@@ -80,7 +80,7 @@ test('P30: next-wave countdown and cleared state derive from the actual battle',
 
 test('a save written mid-battle reloads ready: earnings and lifetime counts kept, the battle itself starts fresh', () => {
   const profile = saves.defaultProfile();
-  profile.unlocked = [true, true, true];
+  profile.unlocked = [true, true, true]; profile.wins = 1; // before a first win the clock waits at a sign
   const game = new Game(profile);
   game.dispatch({ type: 'start' });
   for (let tick = 0; tick < 60 * 16; tick++) {

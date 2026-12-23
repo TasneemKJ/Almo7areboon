@@ -37,11 +37,27 @@ export interface ChargerHost { spawnCharger(sign?: Sign): Unit | undefined; emit
  * the first blow never takes it.
  */
 export type Sign = 'run' | 'draw';
-export const SIGNS = { times: [8, 15, 22, 29], rest: 2, ready: 3, draw: 6, speed: 160, share: 0.5 } as const;
+export const SIGNS = { times: [8, 15, 22, 29], rest: 2, reread: 7, wait: 40, ready: 3, draw: 6, speed: 160, share: 0.5 } as const;
 const SIGN_ORDER: readonly (readonly Sign[])[] = [['run', 'draw', 'draw', 'run'], ['draw', 'run', 'run', 'draw'], ['run', 'draw', 'run', 'draw'], ['draw', 'run', 'draw', 'run']];
-export interface SignState { sent: number; order: number; next: number; now?: Sign; answered?: boolean; until: number; lastBlow?: { kind: Sign; at: number } }
+export interface SignState { sent: number; order: number; next: number; now?: Sign; answered?: boolean; held?: number; /** every second waited in this battle, so the field keeps breathing */ waited?: number; until: number; lastBlow?: { kind: Sign; at: number } }
 /** The sign the player can see and answer now, or null. */
 export function signShown(state: Readonly<BattleState>): Sign | null { return state.phase === 'running' && state.signs?.now ? state.signs.now : null; }
+/**
+ * Until its first victory a company meets every sign with the field held still, a beat after it shows, until an order is
+ * given: a first meeting is never a test of speed. With no order at all the field goes on by itself after `wait` seconds.
+ */
+export function signHolds(p: { readonly wins: number }, state: BattleState, dt: number): boolean {
+  const s = state.signs;
+  if (p.wins !== 0 || !s?.now || s.answered || state.time < s.until - (s.now === 'run' ? SIGNS.ready : SIGNS.draw) + 0.8) return false;
+  s.held = (s.held ?? 0) + dt;
+  if (s.held > SIGNS.wait) return false;
+  s.waited = (s.waited ?? 0) + dt; return true;
+}
+/** The sign the field is waiting at now, for the line that describes it. */
+export function signWaiting(state: Readonly<BattleState>): Sign | null {
+  const s = state.signs;
+  return s?.now && !s.answered && !!s.held && s.held <= SIGNS.wait ? s.now : null;
+}
 /** Battle 1 of the first timeline as a siege: the only battle that speaks in signs. */
 export function signBattle(p: { readonly enemyAge: number; readonly timeline: number }, state: Readonly<BattleState>): boolean {
   return chargerBattle(p) && !state.dusk && (!state.chronicle?.enabled || state.chronicle.objective === 'siege');
@@ -55,7 +71,8 @@ function settleSign(state: BattleState, unit: Unit, host: ChargerHost, outcome: 
     host.emit({ type: 'charger', outcome, sign: kind, x: 90, lane: unit.lane, amount });
   } else host.emit({ type: 'charger', outcome, sign: kind, x: unit.x, lane: unit.lane });
   if (state.orders) state.orders.until = Math.min(state.orders.until, state.time); // the order was for this sign; the next asks again
-  unit.hp = 0; signs.now = undefined; signs.next = state.time + SIGNS.rest;
+  unit.hp = 0; signs.now = undefined; signs.next = state.time + (outcome === 'struck' ? SIGNS.reread : SIGNS.rest);
+  if (outcome === 'struck') signs.sent--; // the same sign comes back, so what the blow taught is used at once
 }
 /** Shows the next sign when the last is settled and its time has come. `tries` turns the order. */
 export function releaseSigns(state: BattleState, host: ChargerHost, tries: number): void {
@@ -69,7 +86,7 @@ export function releaseSigns(state: BattleState, host: ChargerHost, tries: numbe
   if (signs.sent >= SIGNS.times.length || state.time + 1e-9 < Math.max(signs.next, SIGNS.times[signs.sent])) return;
   const kind = SIGN_ORDER[signs.order][signs.sent], unit = host.spawnCharger(kind);
   if (!unit) return;
-  signs.sent++; signs.now = kind; signs.answered = false; signs.until = state.time + (kind === 'run' ? SIGNS.ready : SIGNS.draw);
+  signs.sent++; signs.now = kind; signs.answered = false; signs.held = 0; signs.until = state.time + (kind === 'run' ? SIGNS.ready : SIGNS.draw);
   if (kind === 'run') { unit.x = Math.min(unit.x, 735); unit.lane = 2; } // in front of his gate, on the near lane, in plain sight
   unit.charger = true; unit.sign = kind; state.chargerReleased = true;
   if (state.orders) state.orders.charge = Math.max(state.orders.charge, ORDER_COST);
@@ -131,7 +148,7 @@ export function answerDue(state: Readonly<BattleState>): 'hold' | 'advance' | nu
 /** The sign whose blow has just landed, for the seconds its lesson is told. */
 export function blowTold(state: Readonly<BattleState>): Sign | null {
   const blow = state.signs?.lastBlow;
-  return blow && state.time - blow.at < 6 ? blow.kind : null;
+  return blow && !state.signs!.now && state.time - blow.at < 6 ? blow.kind : null;
 }
 /** The charger is on the field and not yet past the front guard: the window the battle hint speaks in. */
 export function chargerAhead(state: Readonly<BattleState>): boolean {

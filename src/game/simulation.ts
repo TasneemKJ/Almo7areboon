@@ -1,5 +1,5 @@
 import { createBattleOrders, earnMomentum, issueBattleOrder, activeBattleOrder, ORDER_EFFECTS } from './battle-orders.ts';
-import { chargerBattle, chargeTimes, releaseCharger, releaseSigns, signBattle, actCharger, type ChargerHost } from './first-push.ts';
+import { chargerBattle, chargeTimes, releaseCharger, releaseSigns, signBattle, signHolds, actCharger, type ChargerHost } from './first-push.ts';
 import { normalizeChronicle, chronicleEncounter, recordChronicleWin, type ChronicleAction } from './chronicle.ts';
 import { planChronicleAction } from './chronicle-actions.ts';
 import { createChronicleBattle, chronicleStartingFood, chronicleGateFactor, chronicleSpawn, toggleRally, chronicleDamage, chronicleBaseDamage, chronicleAfterHit, chronicleSkill, captainSkill, chronicleTick, chronicleOutcome, type ChronicleHost } from './chronicle-combat.ts';
@@ -319,7 +319,7 @@ export class Game implements GamePort {
   }
 
   private tick(dt: number): void {
-    this.state.time += dt;
+    if (signHolds(this.profile, this.state, dt)) return; this.state.time += dt;
     this.state.food = Math.min(99, this.state.food + (0.8 + this.profile.foodLevel * 0.14) * this.bonuses().food * dt);
     this.state.units = this.state.units.filter(u => u.hp > 0);
     chronicleTick(this.profile,this.state,dt,this.chronicleHost());

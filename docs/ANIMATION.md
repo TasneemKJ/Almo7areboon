@@ -46,9 +46,10 @@ simulation: recoil, lift and lean are view-only (`src/view/combat-choreography.t
 
 Battle 1's signs (2026-12-23, the shipped thrower and rider strips, no new art): both hold the raised-arm frame while they
 get ready. The thrower stands on his own gate for 6 s, then three stones fly; the rider waits 3 s before his gate on the
-near lane while his beast sinks and paws the ground, then charges. One sign at a time. Look: `scripts/look-signs.mjs`.
+near lane while his beast sinks and paws the ground, then charges. One sign at a time. Until
+the first victory the field holds still at each sign until an order is given (40 s at most); a blow brings the same sign back. Look: `scripts/look-signs.mjs`.
 <!-- check: src/view/battlefield-troop-paint.ts :: export const SIGN_THROWER={x:372,lift:64,tip:-9,tipUp:34}; -->
-<!-- check: src/game/first-push.ts :: rest: 2, ready: 3, draw: 6, speed: 160, share: 0.5 } as const; -->
+<!-- check: src/game/first-push.ts :: rest: 2, reread: 7, wait: 40, ready: 3, draw: 6, speed: 160, share: 0.5 } as const; -->
 
 ## 4. The opening tale
 - Three beats (`INTRO_BEATS`, `src/ui/intro-screen.ts`): dusk 3.8 s, rival 3.7 s, gather 3.8 s, then a 0.7 s settle

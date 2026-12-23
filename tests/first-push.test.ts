@@ -10,7 +10,7 @@ function battle(hold: boolean, enemyAge = 0) {
   const p = defaultProfile(); p.enemyAge = enemyAge; if (enemyAge) { p.age = 5; p.unlocked = [true, true, true]; p.furthestBattle = 5; }
   const g = new Game(p); assert.equal(g.dispatch({ type: 'start' }), true);
   let seen = false, held = false, struck = 0;
-  for (let i = 0; i < 60 * 70 && g.state.phase === 'running'; i++) {
+  for (let i = 0; i < 60 * 300 && g.state.phase === 'running'; i++) {
     if (i % 45 === 0) g.dispatch({ type: 'spawn', kind: 0 });
     if (hold && answerDue(g.state)) held = g.dispatch({ type: 'order', order: answerDue(g.state)! }) || held;
     seen ||= g.state.units.some(u => u.charger);

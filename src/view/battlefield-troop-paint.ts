@@ -97,7 +97,7 @@ export function updateTroopViews(c:TroopViewContext):void {
  const ids=new Set<number>();
  for(const unit of host.game.state.units){
   ids.add(unit.id);let view=units.get(unit.id);
-  const s0=host.game.state,signs=unit.sign?s0.signs:undefined,up=unit.sign==='draw',readying=!!signs&&(up||s0.time<signs.until);
+  const s0=host.game.state,alive=s0.time+(s0.signs?.waited??0),signs=unit.sign?s0.signs:undefined,up=unit.sign==='draw',readying=!!signs&&(up||s0.time<signs.until);
   // The thrower of a sign stands on his gate (first-push.ts); the rider waits before it.
   const x=up?SIGN_THROWER.x:xAt(unit.x),y=up?host.layout().groundY-SIGN_THROWER.lift:host.yAt(unit.lane)+rankStagger(unit.id),frozen=unit.side==='enemy'&&host.game.state.freezeUntil>host.game.state.time;
   if(!view){const body=sprite(unit.age,unit.kind,unit.side);layers.armyLayer.add(body);view={body,x,renderX:x,moveUntil:0,y,lane:unit.lane,side:unit.side,dustAt:0};units.set(unit.id,view);}
@@ -112,8 +112,8 @@ export function updateTroopViews(c:TroopViewContext):void {
   const interval=ERAS[unit.age]?.units[unit.kind]?.interval??1;
   const wind=signs?Math.max(0,Math.min(1,1-(signs.until-s0.time)/(up?SIGNS.draw:SIGNS.ready))):0;
   const attackProgress=readying?(up?.62+.2*wind:.62+.38*wind):unit.attacking?1-Math.max(0,Math.min(1,unit.attackTimer/Math.max(.1,interval))):undefined;
-  const pose=troopPose(host.game.state.time+unit.id*.17,moving,unit.attacking||readying,host.reduce()||frozen,attackProgress,unit.kind);
-  const gesture=characterGesture(unit.kind,host.game.state.time+unit.id*.17,moving,unit.attacking,host.reduce()||frozen);
+  const pose=troopPose(alive+unit.id*.17,moving,unit.attacking||readying,host.reduce()||frozen,attackProgress,unit.kind);
+  const gesture=characterGesture(unit.kind,alive+unit.id*.17,moving,unit.attacking,host.reduce()||frozen);
   const verdict=aftermath?.phase===host.game.state.phase?battleAftermathPose({phase:aftermath.phase,side:unit.side,kind:unit.kind,elapsed:aftermathElapsed,reduced:host.reduce()}):null;
   const facingDirection=verdict?.facing==='home'?-direction:direction;
   if(verdict){aftermathCounts[verdict.mode]++;aftermathCounts.roles[unit.kind]++;aftermathCounts.maxForward=Math.max(aftermathCounts.maxForward,verdict.forward);aftermathCounts.maxLift=Math.max(aftermathCounts.maxLift,verdict.lift);aftermathCounts.maxAngle=Math.max(aftermathCounts.maxAngle,Math.abs(verdict.angle));}
@@ -121,7 +121,7 @@ export function updateTroopViews(c:TroopViewContext):void {
   const surge=orderSurge(activeBattleOrder(host.game.state,host.game.state.time),unit.side,moving&&!frozen,host.reduce());
   view.lean=(view.lean??0)+(surge.lean-(view.lean??0))*(1-Math.exp(-stepDt*8));
   // Getting ready: both raise the arm (strip frame 4); the rider's beast sinks and paws the ground, slow then quicker.
-  const stamp=readying&&!up&&!host.reduce()&&!frozen?Math.abs(Math.sin((3+4*wind)*(s0.time))):0;
+  const stamp=readying&&!up&&!host.reduce()&&!frozen?Math.abs(Math.sin((3+4*wind)*alive)):0;
   const leaned=readying&&!up?{...gesture,angle:2+4*wind,sy:gesture.sy*(.95-.04*stamp),forward:-3*wind-1.5*stamp}:{...gesture,angle:gesture.angle+view.lean};
   const frame:TroopFrame={arrival:effects.arrivalFor(unit.id),unit,state:host.game.state,reduce:host.reduce(),x:rx,y,frozen,scale,direction,facingDirection,pose,gesture:leaned,verdict,recoil,perspective};
   if(!up)paintTroopGround(g,h,frame);
