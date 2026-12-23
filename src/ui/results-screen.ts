@@ -1,6 +1,6 @@
 import { battleClock } from './battle-clock.ts';
 import { chronicleResultHtml } from './chronicle-screen.ts';
-import { ERAS } from '../game/data.ts';
+import { ERAS, baseUpgradeCost } from '../game/data.ts';
 import { advanceStatus, canRetry, chapterMastery } from '../game/mastery.ts';
 import type { BattleState, Profile } from '../game/types.ts';
 import { battleStats } from '../game/statistics.ts';
@@ -13,7 +13,7 @@ import { earlierChapter, regroupLearningHtml } from './regroup-learning.ts';
 import { campCounsel } from '../game/counsel.ts';
 import { almoApp, evolutionNeedsFullJourney, FREE_AGES, ownsFullJourney, type TasBridge } from './app-bridge.ts';
 import { lockedEvolveLabel } from './evolution-screen.ts';
-import { counselCopy, counselStation } from './counsel-copy.ts';
+import { breadUnspent, counselCopy, counselStation, unspentCopy } from './counsel-copy.ts';
 import { nextGoalLabel } from './next-goal.ts';
 import { firstBattleTale } from './first-battle.ts';
 import { localDay } from '../game/data.ts';
@@ -83,6 +83,9 @@ export function compactResultsHtml(profile:Profile,state:BattleState,canShare=al
  if(state.dusk){command='retry';label=tr('To camp','إلى المخيّم');next=won?tr('The raid is turned back. Its banner hangs on the village wall, and the lamps burn until morning.','رُدّت الغارة، وعُلّقت رايتها على سور القرية، وتبقى القناديل مشتعلة حتى الصباح.'):tr('The raiders slipped back into the dark. The lamps are lit again at the next dusk.','عاد المغيرون إلى الظلام. وتُشعَل القناديل من جديد عند الغروب التالي.');}
  else if(run&&won){command=run.stage<2?'result-expedition':'story-continue';label=run.stage<2?tr('Choose help & continue','اختر العون وتابع'):tr('Bring the company home','أعِد السريّة إلى الديار');next=encounterDone(run.stage);}
  else if(advance.reason==='complete'){command='return-chapters';label=tr('Return to chapters','عُد إلى الفصول');next=tr('Your journey is complete. Your progress stays.','اكتملت رحلتك، وتقدّمك باقٍ.');}
+ // Lost at the gate with the storehouse full of unsent warriors: say that, and offer the gate (it buys time), never more bread.
+ else if(!won&&counsel?.station==='storehouse'&&state.playerHp<=0&&breadUnspent(state.food,ERAS[profile.age].units[0].cost)){next=unspentCopy(state.food);
+  if(profile.coins>=baseUpgradeCost(profile)){command='result-counsel';extra=' data-counsel="gate"';label=counselCopy({station:'gate'},profile.age).button;}}
  else if(!won&&counsel){const copy=counselCopy(counsel,profile.age,state.playerHp<=0&&profile.enemyAge<=1);command='result-counsel';extra=` data-counsel="${counselStation(counsel)}"`;label=copy.button;next=copy.line;}
  // Coins enough to move camp (campCounsel then lights nothing, since moving resets what it would buy): that is the help.
  else if(!won&&!run&&profile.age<ERAS.length-1&&profile.age<=profile.enemyAge&&profile.coins>=ERAS[profile.age].evolveCost&&!(evolutionNeedsFullJourney(profile.age)&&!journeyOpen)){command='evolve';label=tr(`Move camp · ${amount(ERAS[profile.age].evolveCost)} coins`,`انقل المخيّم · ${n(amount(ERAS[profile.age].evolveCost))} من النقود`);next=tr('Your coins can move the camp to a stronger age. Your seals and cards stay.','معك من النقود ما ينقل المخيّم إلى عصرٍ أقوى، وتبقى لك أختامك وبطاقاتك.');}
