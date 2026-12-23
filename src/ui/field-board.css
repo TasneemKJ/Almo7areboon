@@ -111,7 +111,7 @@
 /* Your camp (the gate shelter on the left) takes the Gather tap; its name hangs on it like a small sign. */
 .camp-hit{border-radius:14px;transition:transform .08s ease-out}
 .camp-hit:active,.gate-hit:active{transform:scale(.96)}
-.camp-hit .world-target-name{opacity:1;bottom:-16px;top:auto;left:50%;right:auto;transform:translateX(-50%);padding:3px 10px;border:1px solid #d5ab66aa;border-radius:999px;background:#142f2ce6;color:#ffe7ad;font:700 11.5px/1.3 Georgia,serif;box-shadow:0 2px 6px #07191599}
+.camp-hit .world-target-name{opacity:1;bottom:-16px;top:auto;left:50%;right:auto;transform:translateX(-50%);padding:3px 10px;border:1px solid #d5ab66aa;border-radius:999px;background:#142f2ce6;color:#ffe7ad;font:700 11.5px/1.3 Georgia,serif;box-shadow:0 2px 6px #07191599;pointer-events:auto}
 [data-motion="reduced"] .camp-hit,[data-motion="reduced"] .gate-hit{transition:none}
 [data-motion="reduced"] .camp-hit:active,[data-motion="reduced"] .gate-hit:active{transform:none}
 @media(prefers-reduced-motion:reduce){.camp-hit,.gate-hit{transition:none}.camp-hit:active,.gate-hit:active{transform:none}}
