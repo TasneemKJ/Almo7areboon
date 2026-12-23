@@ -83,7 +83,7 @@ test('Chronicle routes retain the food and first-skill lessons before their obje
   h.g.state.food=lesson==='piling'?26:10;
   if(lesson==='meteor'){h.g.state.skillsUsed=['freeze'];h.g.state.stats.skillsCast=1;}
   h.update();
-  assert.match(h.cue.textContent,lesson==='piling'?/^Food is piling up/:lesson==='freeze'?/Select an enemy, then Freeze/:/Select an enemy, then Meteor/,`${route} ${lesson}`);
+  assert.match(h.cue.textContent,lesson==='piling'?/^Food is piling up/:lesson==='freeze'?/Tap Freeze over them/:/Tap Meteor over them/,`${route} ${lesson}`);
  }
 });
 test('a paused field cannot teach deployment before the first defender',()=>{

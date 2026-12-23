@@ -77,6 +77,12 @@ export function foodIsPiling(profile: Profile, state: BattleState): boolean {
   return state.food >= cost * 8 && living('enemy') > 0 && living('player') < 3;
 }
 
+/** The skill a gathered group asks for, or null: the one rule behind the line at the top and the sign over the group. */
+export function groupSkill(profile: Profile, state: BattleState): 'freeze' | 'meteor' | null {
+  if (profile.wins >= 5 || state.units.filter(unit => unit.side === 'enemy' && unit.hp > 0).length < 3) return null;
+  if (state.stats.skillsCast === 0 && !state.skillsUsed.includes('freeze')) return 'freeze';
+  return state.skillsUsed.includes('freeze') && !state.skillsUsed.includes('meteor') && state.time >= 20 ? 'meteor' : null;
+}
 /** A single contextual instruction, not an onboarding panel over the battlefield. */
 export function battleGuidance(profile: Profile, state: BattleState, preview?: WavePreview | null, melee?: Readonly<DeploymentStatus>): string {
   if (state.phase === 'ready') return profile.wins===0?tr('Tap Battle, then spend food on warriors. They fight automatically.','انقر على «المعركة»، ثم أنفق المؤونة على المحاربين. سيقاتلون وحدهم.'):`${chapterScouting(profile.enemyAge).opening} ${tr('Tap Battle to begin.','انقر على «المعركة» لتبدأ.')}`;
@@ -96,9 +102,10 @@ export function battleGuidance(profile: Profile, state: BattleState, preview?: W
   // A first-timer who banks food loses the battle with it unspent, so this outranks the skill cues below.
   if (foodIsPiling(profile, state)) return `${GUIDE.piling()} (${Math.floor(state.food)}). ${tr('Tap a troop below to send more warriors.','انقر على جنديٍّ في الأسفل لترسل محاربين أكثر.')}`;
   // First-Freeze cue: teach the skill at the moment it pays off, while three or more enemies gather.
-  if (profile.wins < 5 && state.stats.skillsCast === 0 && !state.skillsUsed.includes('freeze') && state.units.filter(unit => unit.side === 'enemy' && unit.hp > 0).length >= 3) return tr('Enemies are gathering. ','الأعداء يتجمّعون. ')+GUIDE.tapFreeze()+tr(' to hold them while your army strikes.',' لتوقفهم بينما يضرب جيشك.');
+  const group=groupSkill(profile,state);
+  if (group === 'freeze') return tr('Enemies are gathering. ','الأعداء يتجمّعون. ')+GUIDE.tapFreeze()+tr(' to hold them while your army strikes.',' لتوقفهم بينما يضرب جيشك.');
   // First-Meteor cue: once Freeze has been tried, point at the skill that damages every living enemy at once.
-  if (profile.wins < 5 && state.skillsUsed.includes('freeze') && !state.skillsUsed.includes('meteor') && state.time >= 20 && state.units.filter(unit => unit.side === 'enemy' && unit.hp > 0).length >= 3) return tr('Enemies are bunched up. ','الأعداء متلاصقون. ')+GUIDE.tapMeteor()+tr(' to hit every one of them at once.',' لتصيبهم جميعاً دفعةً واحدة.');
+  if (group === 'meteor') return tr('Enemies are bunched up. ','الأعداء متلاصقون. ')+GUIDE.tapMeteor()+tr(' to hit every one of them at once.',' لتصيبهم جميعاً دفعةً واحدة.');
   const wait = Math.ceil((ERAS[profile.age].units[0].cost - state.food) / foodRate(profile));
   if (wait > 0) return profile.wins<3&&!captain&&!state.skillsUsed.includes('food')
     ? `${GUIDE.foodDrop()} ${tr(`10 now, once per battle; or wait ${wait}s.`,`10 الآن، مرّةً في كل معركة؛ أو انتظر ${secondsShort(wait)}.`)}`

@@ -115,8 +115,8 @@ test('Camp always shows the next journal goal as read-only text, never as an ext
  game.profile.dailyDay=day;game.profile.dailyStreak=1;
  const html:string=camp.campRootHtml(game.profile,day),goal=camp.campGoalText(game.profile,day);
  assert.match(goal,/^Next goal: .+ · see the Journal$/,'a fresh company has an open milestone to name');
- assert.ok(html.includes(`<p class="camp-goal">${goal}</p>`));
- assert.equal(buttons(html).length,9,'Battle/Home, the four places and the three troops in line stay the only root controls');
+ assert.match(html,/<button class="camp-goal" data-camp-station="(company|journal)">/);assert.ok(html.includes(`>${goal}</button>`));
+ assert.equal(buttons(html).length,10,'Battle/Home, the goal (it opens the place it names, 2026-12-23), the four places and the three troops in line stay the only root controls');
  const before=JSON.stringify(game.profile);camp.campRootHtml(game.profile,day);assert.equal(JSON.stringify(game.profile),before,'reading the goal claims nothing');
  const daily=gameAt(0);daily.profile.dailyDay=0;
  assert.match(camp.campGoalText(daily.profile,day),/Daily reward/,'a ready daily reward is the next goal');

@@ -307,7 +307,7 @@ export function installListeners(deps: ListenersDeps): void {
       if(command==='field-resume'){if(ports.navState.modal==='field-pause'){ports.sessionState.manualPaused=false;ports.closeModal();}return;}
       if(command==='field-dismiss'){fieldControls.clear();return;}
       if(command==='blade-carry'){if(ports.action({type:'blade-carry',id:Number(button.dataset.blade)}))button.classList.add('carried');return;}
-      if(button.dataset.fieldContext){fieldControls.select(button.dataset.fieldContext,ports.sessionState.game);return;}
+      if(button.dataset.fieldContext&&!button.dataset.skill){fieldControls.select(button.dataset.fieldContext,ports.sessionState.game);return;}
       if(button.closest('#field-targets'))fieldControls.clear();
       if(command==='result-details'){ports.showResultDetails();return;}
       if(command==='result-back'){if(ports.navState.modal==='result'||ports.navState.modal==='result-expedition')ports.showResult('result-details');return;}

@@ -1,6 +1,6 @@
 import {fieldGuidance,fieldAnnouncement} from './field-guidance.ts';
 import {fieldCoverTarget} from './field-cover.ts';
-import {foodIsPiling} from './battle-hud.ts';
+import {foodIsPiling,groupSkill} from './battle-hud.ts';
 import {releaseFieldContext,hideFieldTarget} from './field-focus.ts';
 import type {Game} from '../game/simulation.ts';
 import type {Skill,UnitKind} from '../game/types.ts';
@@ -98,6 +98,17 @@ function syncDusk(veil:HTMLElement,tale:HTMLElement,s:Game['state'],arena:Return
  else if(tale.dataset.dusk){delete tale.dataset.dusk;tale.hidden=true;}
 }
 
+/** The skill the line at the top is asking for, when the group it means is in sight and the skill is ready. */
+function taughtSkill(game:Game):'freeze'|'meteor'|null {
+ const s=game.state,asks=s.phase==='running'&&!s.paused&&!s.signs?groupSkill(game.profile,s):null;
+ return asks&&game.canUseSkill(asks)&&s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1).length>=3?asks:null;
+}
+/** While it is asked for, the sign over the group is that skill: one tap casts it (the listener reads data-skill first). */
+function syncTaughtSkill(enemy:HTMLButtonElement,skill:'freeze'|'meteor'|null):void {
+ if(skill){enemy.dataset.skill=skill;return;}
+ if(!enemy.dataset.skill)return;
+ delete enemy.dataset.skill;enemy.disabled=false;enemy.setAttribute('aria-label',tr('Select enemy for a tactical skill','اختر عدوّاً لمهارة تكتيكية'));
+}
 /** Presentation ownership only. Every mutation still goes through main's guarded dispatch. */
 export function createFieldController(root:HTMLElement){
  const find=(id:string)=>root.querySelector<HTMLElement>(`#${id}`)!;
@@ -145,9 +156,9 @@ export function createFieldController(root:HTMLElement){
     place(enemy,enemyGroupBox(s,target,typeof selected==='number',arena,w,h));enemy.dataset.enemyId=String(target.id);
    }
    if(!running||s.paused||(typeof selected==='number'&&!target)||(selected==='supplies'&&!game.canUseSkill('food'))||(selected==='cover'&&!coverTarget)||(typeof selected==='number'&&!game.canUseSkill('freeze')&&!game.canUseSkill('meteor')))clear();
-   const enemySelected=typeof selected==='number',enemyTeach=!enemySelected&&running&&!s.paused&&!s.signs&&p.wins<2&&s.stats.skillsCast===0&&(game.canUseSkill('freeze')||game.canUseSkill('meteor'))&&s.units.filter(u=>u.side==='enemy'&&u.hp>0&&duskSight(s,u.x)>=1).length>=3;
-   enemy.dataset.teachSkill=String(enemyTeach);
-   textIfChanged(enemy.querySelector<HTMLElement>('.world-target-name')!,enemySelected?tr('Choose Freeze or Meteor','اختر «التجميد» أو «النيزك»'):tr('Select enemy','اختر عدوّاً'));
+   const enemySelected=typeof selected==='number',skill=enemySelected?null:taughtSkill(game),enemyTeach=skill!==null;
+   enemy.dataset.teachSkill=String(enemyTeach);syncTaughtSkill(enemy,skill);
+   textIfChanged(enemy.querySelector<HTMLElement>('.world-target-name')!,enemySelected?tr('Choose Freeze or Meteor','اختر «التجميد» أو «النيزك»'):skill==='freeze'?tr('Freeze','التجميد'):skill==='meteor'?tr('Meteor','النيزك'):tr('Select enemy','اختر عدوّاً'));
    const nextKey=selected===null?'':typeof selected==='string'?selected:'enemy';
    if(nextKey!==contextKey){
     contextKey=nextKey;
