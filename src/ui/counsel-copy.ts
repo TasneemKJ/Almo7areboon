@@ -1,6 +1,6 @@
 import type { CampCounsel } from '../game/counsel.ts';
 import { unitPresentationName } from './chapter-presentation.ts';
-import { tr } from './i18n.ts';
+import { n, tr } from './i18n.ts';
 
 /**
  * What the defeat card says when Camp has one place worth a visit. The village speaks, not a tutorial, in the journey's
@@ -29,3 +29,11 @@ export function counselCopy(counsel: CampCounsel, age: number, measured = false)
 
 /** The Camp place a counsel opens, as the data attribute the result button carries. */
 export const counselStation = (counsel: CampCounsel) => counsel.station === 'company' ? `company-${counsel.kind}` : counsel.station;
+
+/** Food for this many of the cheapest warriors left unspent when the gate fell: bread was not what was missing (2026-12-23). */
+const UNSENT = 4;
+export const breadUnspent = (food: number, cheapest: number): boolean => food >= cheapest * UNSENT;
+export function unspentCopy(food: number): string {
+  const held = Math.floor(food);
+  return tr(`You still had ${held} food in hand. Send warriors before the enemy reaches the gate.`, `بقي في يدك ${n(held)} من المؤونة. أرسل المحاربين قبل أن يصل العدوّ إلى بوّابتك.`);
+}
