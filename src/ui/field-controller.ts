@@ -137,6 +137,7 @@ export function createFieldController(root:HTMLElement){
    const p=game.profile,s=game.state,w=world.clientWidth,h=world.clientHeight;
    if(!w||!h)return;
    const plan=campLayout(w,h),arena=arenaLayout(w,h),available=campRecruits(p),orders=orderStatus(s),running=s.phase==='running',asked=running&&!s.paused&&gateAsked(s);
+   pause.hidden=s.phase==='won'||s.phase==='lost'; // a finished battle has nothing to pause
    syncRecruits(recruits,plan,available,game,running);
    syncGates(gates,arena,w,orders,running,{player:p.age,enemy:p.enemyAge},asked);
    place(supplies,plan.supplies);
