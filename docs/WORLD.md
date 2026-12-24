@@ -59,8 +59,8 @@ stay hidden.
 "THE COMPANY AT REST" (`campRootHtml`, `src/ui/camp-screen.ts`): four places on one courtyard plane —
 Storehouse (المخزن), Home gate (بوّابة الديار), Your company (سريّتك), Journal (الدفتر) — with Battle and Home as the
 only root controls. The smith's corner appears once a blade is home, the wall lamps after the first victory. Starting
-nothing on open is a rule: "Battle starts when you choose Battle." (`camp-screen.ts`).
-<!-- check: src/ui/camp-screen.ts :: tr('Battle starts when you choose Battle.','لا تبدأ المعركة إلا حين تختار «المعركة».') -->
+nothing on open is a rule. No sentence says so: the Battle button does (`camp-screen.ts`); the footer speaks only of the road ahead.
+<!-- check: src/ui/camp-screen.ts :: <footer class="camp-footer">${road?`<p class="camp-road-note">${road}</p>`:''} -->
 
 ## 6. What the world never has
 Not decided in code as a list. From `DESIGN.md` and `listing.json`: no blood or realistic injury (age rating note),
@@ -92,6 +92,7 @@ Gate: `npm test` (`tests/store-compliance.test.ts`), then `npm run review:home` 
   from the game.
 
 ## Changelog
+- 2026-12-24: the Camp footer no longer says that battle waits for its button (three readers found the sentence obvious).
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
 - v1.0.1 · 2026-12-10: the tab title takes a colon in place of the long dash (owner: "Fix long dash issues").

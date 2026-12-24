@@ -46,9 +46,9 @@ test('results label missing-seal rematches and preserve legacy Continue-first wi
  const legacy=new Game(decodeSave(JSON.stringify(raw)).profile!);const html=resultsHtml(legacy.profile,legacy.state);
  assert.match(html,/data-command="next"/);assert.doesNotMatch(html,/data-command="retry"/);assert.match(html,/future attempts/);assert.doesNotMatch(html,/Mastery credited|Gate damage this attempt|Attempt:/);
 });
-test('cleared lost rematches remain Regroup with Retry and shared continuation; uncleared losses have none',()=>{
+test('cleared lost rematches say what fell, with Retry and shared continuation; uncleared losses have none',()=>{
  const g=victory();g.dispatch({type:'retry'});g.dispatch({type:'start'});for(let i=0;i<36000&&g.state.phase==='running';i++)g.step(1/60);assert.equal(g.state.phase,'lost');
- const html=resultsHtml(g.profile,g.state);assert.match(html,/REGROUP/);assert.match(html,/data-command="retry"/);assert.match(html,/data-command="next"[^>]*>Continue to Olive Terraces/);
+ const html=resultsHtml(g.profile,g.state);assert.match(html,/THE GATE FELL/);assert.match(html,/data-command="retry"/);assert.match(html,/data-command="next"[^>]*>Continue to Olive Terraces/);
  const p=defaultProfile();const fresh=new Game(p);fresh.state.phase='lost';assert.doesNotMatch(resultsHtml(fresh.profile,fresh.state),/data-command="next"/);
 });
 test('ready picker has separate selected-Clear continuation footer and keeps every row a selection',()=>{
@@ -114,5 +114,5 @@ test('a real first loss at the final timeline cap never claims that the campaign
  const g=new Game(p);assert.equal(g.dispatch({type:'start'}),true);
  for(let tick=0;tick<36000&&g.state.phase==='running';tick++)g.step(1/60);
  assert.equal(g.state.phase,'lost');assert.equal(g.profile.mastery.chapters[5].earnedMask,0);
- const html=resultsHtml(g.profile,g.state);assert.match(html,/REGROUP/);assert.match(html,/The final timeline/);assert.doesNotMatch(html,/All 1,000 timelines complete/);assert.match(html,/Return to chapters/);assert.doesNotMatch(html,/data-command="next"/);
+ const html=resultsHtml(g.profile,g.state);assert.match(html,/THE GATE FELL/);assert.match(html,/The final timeline/);assert.doesNotMatch(html,/All 1,000 timelines complete/);assert.match(html,/Return to chapters/);assert.doesNotMatch(html,/data-command="next"/);
 });

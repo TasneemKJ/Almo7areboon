@@ -34,10 +34,10 @@ test('a held save with a paid army or a later timeline gets no line: it has no f
   assert.notEqual(campRoadNote(at(1, 3, 3), free), '', 'a free army whose chosen battle is paid can still step back');
 });
 
-test('earlier, for owners and on the web, Camp keeps its usual line', () => {
+test('earlier, for owners and on the web, Camp says nothing under its places (the Battle button speaks for itself)', () => {
   for (const [p, store] of [[at(0, 0, 0), free], [at(0, 1, 1), free], [at(1, 2, 2), owned], [at(2, 2, 3), web], [at(1, 2, 2), { lit: false, inApp: true }]] as const) {
     assert.equal(campRoadNote(p, store), '');
-    assert.match(footer(campRootHtml(p, 1, store)), /Battle starts when you choose Battle/);
+    assert.doesNotMatch(footer(campRootHtml(p, 1, store)), /<p[ >]/);
   }
 });
 

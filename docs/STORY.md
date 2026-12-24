@@ -13,10 +13,10 @@ them" (`DESIGN_RULES.md` principle 7).
 <!-- check: src/ui/intro-screen.ts ::  {id:'rival',en:'Across the fields, a rival company marches.',ar:'عبر الحقول، تزحف سريّةٌ منافسة.',ms:3700}, -->
 
 ## 2. Where the lines live
-- **The first line.** A first launch opens on the live field with one line: "Once upon a time, in a far valley, there
-  was a village that had nothing but its gate." (`FIELD_TALE`, held `FIELD_TALE_MS = 4800`). The three-beat tale stays
-  in Settings › Watch intro.
-<!-- check: src/ui/intro-screen.ts :: export const FIELD_TALE={en:'Once upon a time, in a far valley, there was a village that had nothing but its gate.',ar:'كان يا ما كان، في وادٍ بعيد، قريةٌ لا تملك إلا بابها.'} as const; -->
+- **The first line.** A first launch opens on the live field with one line: "At dusk a company crosses the fields,
+  making for your village gate." (`FIELD_TALE`, held `FIELD_TALE_MS = 4800`). It carries the fact needed next, not a
+  saying (L5). The three-beat tale stays in Settings › Watch intro.
+<!-- check: src/ui/intro-screen.ts :: export const FIELD_TALE={en:'At dusk a company crosses the fields, making for your village gate.',ar:'عند الغروب، تعبر الحقولَ سريّةٌ تقصد بوّابة قريتك.'} as const; -->
 - **The storyteller's chronicle** after the first battle names troops and the village, never the player
   (`src/ui/first-battle.ts`), shown by `firstBattleTaleHtml` (`src/ui/results-screen.ts`).
 - **Defeat counsel.** "Courage was not short; bread was." (`src/ui/counsel-copy.ts`), with the primary button pointing
@@ -83,5 +83,6 @@ Gate: `npm test`; the studio Arabic lint (LANGUAGE.md §6) must not grow.
   (top entry 1.1.0) to back it (PIPELINE.md).
 
 ## Changelog
+- v1.1 (2026-12-24): the first line says who is coming and for what; four players and two buyers read the old one as stock, or as untrue over a village of houses.
 - draft v1 · 2026-11-29: first write, from the code at 89b718f.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.

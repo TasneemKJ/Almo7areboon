@@ -141,7 +141,7 @@ export function continueExpedition(c: ChronicleProgress, won: boolean): Chronicl
 export function abandonExpedition(c: ChronicleProgress): ChronicleProgress { return {...copy(c),route:'road',expedition:null}; }
 export function timelineVariant(timeline: number): {id:'hearth'|'unlit'|'overgrown'|'ally';name:string;description:string} {
   const variants=[
-    {id:'hearth' as const,name:tr('The first telling','الحكاية الأولى'),description:tr('A warm courtyard, a crooked road, and a bell that will not sleep.','ساحةٌ دافئة، ودربٌ أعوج، وجرسٌ لا ينام.')},
+    {id:'hearth' as const,name:tr('The first telling','الحكاية الأولى'),description:tr('The village courtyard, the road to it, and the watch bell.','ساحة القرية، والدرب إليها، وجرس الحراسة.')},
     {id:'unlit' as const,name:tr('The lamps were never lit','القناديل لم تُضأ قطّ'),description:tr('Lanterns take longer to claim; the Bell Keeper begins its warning sooner.','الاستيلاء على القناديل يطول، وحارس الجرس يُنذر أبكر.')},
     {id:'overgrown' as const,name:tr('The olive roots remember','جذور الزيتون تتذكّر'),description:tr('Supply cover is stronger, and heavy enemy processions arrive later.','غطاء المؤونة أمتن، ومواكب العدوّ الثقيلة تتأخّر.')},
     {id:'ally' as const,name:tr('An unlikely neighbour','جارٌ لم يكن في الحسبان'),description:tr('A former rival shares provisions; ranged commanders send fewer opening troops.','خصمٌ قديم يقاسمك المؤونة، وقادة الرماية يرسلون جنوداً أقلّ في البداية.')},

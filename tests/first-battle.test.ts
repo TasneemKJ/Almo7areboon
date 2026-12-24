@@ -14,8 +14,8 @@ const fresh = () => { const g = new Game(); g.dispatch({ type: 'start' }); retur
 const SECOND_PERSON = /(?:^|[\s،.«])[؀-ۿ]*(?:تَ|تِ|تُما|تُم|تُنّ)(?=[\s،.»]|$)|(?:^|[\s،.«])(?:أرسلت|أنت|أنتِ|لقد\s+أرسلت|جعلت|حملت|تركت)(?=[\s،.»]|$)/;
 
 test('the storyteller opens the first battle with one line, in plain words, in both languages', () => {
-  assert.equal(FIELD_TALE.ar, 'كان يا ما كان، في وادٍ بعيد، قريةٌ لا تملك إلا بابها.');
-  assert.match(FIELD_TALE.en, /^Once upon a time/);
+  assert.equal(FIELD_TALE.ar, 'عند الغروب، تعبر الحقولَ سريّةٌ تقصد بوّابة قريتك.');
+  assert.match(FIELD_TALE.en, /^At dusk a company/);
   assert.doesNotMatch(FIELD_TALE.en + FIELD_TALE.ar, /!|birth|born|ولادة|ميلاد|مولود|لمس/);
 });
 

@@ -82,7 +82,7 @@ function syncBanner(node:HTMLElement,_rect:CampTarget,_s:Game['state'],_running:
 }
 
 /** The dusk raid's dark: a veil with a pool of light at each hung lamp (game/dusk-raid.ts), and its one line while lamps are hung. */
-export const DUSK_LINE={en:'Lamps do not fight, but they give away whoever creeps in.',ar:'القناديل لا تقاتل، لكنها تفضح من يتسلّل.'} as const;
+export const DUSK_LINE={en:'Raiders show only inside lamplight.',ar:'لا يظهر المغيرون إلا في ضوء القناديل.'} as const;
 /** The held breath after a raid turned back (DUSK_HELD_BREATH_MS): the one line over the quiet field. */
 export const DUSK_AFTER_LINE={en:'The lamps held. The raiders are gone.',ar:'صمدت القناديل، ورحل المغيرون.'} as const;
 function syncDusk(veil:HTMLElement,tale:HTMLElement,s:Game['state'],arena:ReturnType<typeof arenaLayout>):void {
