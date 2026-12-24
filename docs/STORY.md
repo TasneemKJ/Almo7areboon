@@ -58,7 +58,7 @@ thrower"). `DESIGN.md` backlog entries hold more lines that are not in the code.
 1. Name the exact content: chapter names, troop count, the timeline. Never "all", "every", "full", "whole" or
    "onward" for what a purchase opens.
 2. For the Lamplighter, describe only what exists today (the lanterns, the dusk raid); never promise new content.
-3. Write the Arabic as Arabic, with no command to the player (LANGUAGE.md); keep the promo and description in step in
+3. Write the Arabic as Arabic, plain, with the ordinary command where one is needed (LANGUAGE.md); keep the promo and description in step in
    both languages of `ios/store/listing.json`, and the StoreKit file `ios/Almo7areboonTests/Almo7areboon.storekit`.
 4. Do not say "hand-painted" (STYLE.md contradictions).
 Gate: `npm test` (`tests/store-compliance.test.ts`); read both languages side by side.

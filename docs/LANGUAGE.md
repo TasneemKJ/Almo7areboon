@@ -23,17 +23,11 @@ what the lines say are [STORY.md](STORY.md); type and layout are [UI.md](UI.md).
 Modern Standard Arabic "with the warmth of a Levantine folk tale" (`docs/i18n.md` "Voice"). The studio lint finds no
 dialect word (§6).
 
-## 3. Addressing the player (studio rule X3)
-- **What DESIGN.md decides.** It does not give the player a grammatical gender. It states the ungendered intent only
-  in backlog ideas: #86 "The weather lines pass the fusha check and name no player gender", and #92 names "never
-  gendered toward the player". So the studio default X3 applies: ungendered address, no masculine-only imperative to
-  the player; use a verbal noun, the passive, or a line about the company.
-<!-- check: DESIGN.md :: - The weather lines pass the fusha check and name no player gender. -->
-- **What the repo's own guide says.** `docs/i18n.md` "Voice" asks for "Imperatives for buttons (ابدأ، تقدّم، اجمع)"
-  and its glossary gives «العب» for Play, «اثبُت» for Hold and «استلم» for Claim. This is the opposite of X3.
+## 3. Addressing the player (owner, 2026-12-02)
+- Plain, active Arabic with the ordinary command: «انقر على المخزن لإمداد المؤونة», «اختر بطاقة مقاتل», «اثبُت», «تقدّم». The storyteller's lines name the company and the village, not the player.
+- `docs/i18n.md` "Voice" asks for the same (ابدأ، تقدّم، اجمع).
 <!-- check: docs/i18n.md :: (حكواتي), not a legal text. Imperatives for buttons (ابدأ، تقدّم، اجمع). Full tashkeel only where a word would be -->
-- **Where the code stands.** Masculine commands are the norm on buttons, hints, quest titles and store copy (§6). The
-  storyteller lines after the first battle follow X3: they name the troops, not the player (`src/ui/first-battle.ts`).
+- One name for one thing: المخزن for the stall that holds the food, بوّابتك for your gate (`tests/one-name-for-the-storehouse-2026-12-24.test.ts`, `tests/one-word-for-the-gate-2026-12-09.test.ts`).
 - English has no grammatical gender for "you"; the English copy uses plain imperatives.
 
 ## 4. Input verbs and the forbidden root
@@ -90,28 +84,25 @@ Nothing was changed by this doc; the findings are listed for the owner's decisio
 ### Recipe: Add an Arabic line
 1. Add a `tr('English','Arabic')` pair where the text is shown; write the Arabic as Arabic, plain fusha, the common
    word (`docs/i18n.md` glossary for game words).
-2. No command to the player: a verbal noun («بدء المعركة»), the passive, or a line about the company; only «انقر» may be
-   a command.
+2. Say it straight, with the ordinary command where one is needed (§3), and the one name each thing has.
 3. Numbers through `n(…)`; Latin names (Tas, App Store) stay Latin.
 4. No exclamation mark, nothing from the banned root, Tas in Latin letters.
-Gate: `npm test` (`tests/arabic-type.test.ts`); the studio lint's masc count must not grow.
+Gate: `npm test` (`tests/arabic-type.test.ts`).
 
-### Recipe: Fix a gendered command
-1. Find it with the lint, then read the neighbouring strings by hand (§6 lists what it misses).
-2. Replace it with a verbal noun or the passive; keep the length close (buttons are 44px tall).
-3. Change the same act everywhere it is named: the button, any hint that quotes it, the store copy in
-   `ios/store/listing.json`, the screenshot caption, and the glossary in `docs/i18n.md`.
+### Recipe: Fix a second or banned word
+1. Find every place the thing is named, then read the neighbouring strings by hand (§6 lists what a search misses).
+2. Put the thing's one name in its place (§3); keep the length close (buttons are 44px tall).
+3. Change the same act everywhere it is named: the button, any hint that quotes it, the store copy in `ios/store/listing.json`, the screenshot caption, and the glossary in `docs/i18n.md`.
 4. Check the line in place at 320x568 and 390x844 in Arabic.
-Gate: the lint's masc count drops by the lines fixed; `npm test` stays at 1704 passing; `npm run review:clip`.
+Gate: `npm test`; `npm run review:clip`.
 
 ## Contradictions found
-- `docs/i18n.md` asks for imperatives on buttons; the studio rule X3 forbids masculine-only commands to the player.
-- `DESIGN.md` #86 and #92 promise lines that "name no player gender"; 254 lint hits plus the misses above do.
 - `DESIGN.md` "Typography" calls English "the shipped locale"; the store's primary language is ar-SA.
 - `docs/i18n.md` glossary keeps «فارس الديناصور»; the game shows «فارس الضبّ» (CHARACTERS.md).
 - `UX-CONTRACT.md` says "English/en-US numbers … are the existing locale contract"; numbers in Arabic are wrapped in
   `<bdi>` and stay Western, which agrees, but the contract does not mention Arabic at all.
 
 ## Changelog
+- v1.1 (2026-12-24): the ordinary command to the player (owner, 2026-12-02) in place of the ungendered forms; one name for one thing.
 - draft v1 · 2026-11-29: first write, from the code at 89b718f, with the lint run the same day.
 - locked v1.0 · 2026-12-04: locked canonical bible and added tests/bibles.test.ts gate.
