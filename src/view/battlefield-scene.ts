@@ -22,6 +22,7 @@ import {tr} from '../game/locale.ts';
 import {createBattlefieldAtmosphere} from './battlefield-atmosphere.ts';
 import {paintBaseDamage,paintHealthBars,paintOrders} from './battlefield-overlays.ts';
 import {tint,xAt} from './battlefield-types.ts';
+import {drawnSpot,drawnX} from './road-places.ts';
 import {SIGN_THROWER} from './battlefield-troop-paint.ts';
 import type {BattleState,GameEvent,GamePort,Side,Phase} from '../game/types';
 
@@ -208,7 +209,7 @@ class Battlefield extends Phaser.Scene {
   private event(e:GameEvent):void {
    const host=this.ctx,{game}=host;
    this.villageMuster=rememberVillageMuster(this.villageMuster,e,game.state.time);
-   const x=xAt(e.x??500),y=this.yAt(e.lane??1);
+   const x=e.lane===undefined||e.x===undefined||e.type==='charger'?xAt(e.x??500):drawnSpot(game.state,e.x,e.lane),y=this.yAt(e.lane??1);
    if(e.type==='order'){
     this.effects.ring(106,this.layout.groundY-14,e.order==='advance'?0xf0ce87:0xa9dfdc,28);
     this.effects.emit(106,this.layout.groundY-18,10,e.order==='advance'?0xf6dca8:0xa9dfdc,false,.45);
@@ -239,14 +240,14 @@ class Battlefield extends Phaser.Scene {
    if(e.type==='hit'){
     if(e.source?.kind===2&&e.target==='unit'&&(e.amount??0)>0&&!this.reduce)this.effects.hitStop.trigger();
     const trait=traitCueForHit(e);
-    if(trait){this.effects.pushImpactCue({x:xAt(trait.x),y:this.yAt(trait.lane)-22,lane:trait.lane,trait:trait.trait,age:e.source?.age??0,kind:e.source?.kind??0,side:e.source?.side??'player',life:.28,max:.28});}
-    if(e.source&&e.trait!=='sweep'){this.effects.pushAttackCue({x:xAt(e.source.x),y:this.yAt(e.source.lane),lane:e.source.lane,age:e.source.age,kind:e.source.kind,side:e.source.side,life:.18,max:.18});}
+    if(trait){this.effects.pushImpactCue({x:drawnSpot(game.state,trait.x,trait.lane),y:this.yAt(trait.lane)-22,lane:trait.lane,trait:trait.trait,age:e.source?.age??0,kind:e.source?.kind??0,side:e.source?.side??'player',life:.28,max:.28});}
+    if(e.source&&e.trait!=='sweep'){this.effects.pushAttackCue({x:drawnX(game.state,e.source),y:this.yAt(e.source.lane),lane:e.source.lane,age:e.source.age,kind:e.source.kind,side:e.source.side,life:.18,max:.18});}
     const shot=projectileForHit(e),intent=battlefieldMemoryIntentForHit(e),targetBase=e.target==='base',targetSide:Side=e.side==='player'?'enemy':'player';
     const targetAge=targetSide==='player'?game.profile.age:game.profile.enemyAge;
     if(shot&&!this.reduce){
      const u=shot.source,heavy=u.kind===2,direction=u.side==='player'?1:-1;
      const perspective=lanePresentation(u.lane,u.kind);
-     this.effects.pushBolt({from:{x:xAt(u.x)+direction*(heavy?27:22)*perspective.scale,y:this.yAt(u.lane)-projectileLift(u.kind,u.lane)},to:{x:xAt(shot.targetX),y:shot.base?this.layout.groundY-22:this.yAt(shot.targetLane)-22},life:.2,max:.2,arc:u.age<3?13*perspective.scale:0,age:u.age,kind:u.kind,side:u.side,heavy,damage:e.amount??0,memory:intent??undefined,targetBase:shot.base,targetSide,targetAge});
+     this.effects.pushBolt({from:{x:drawnX(game.state,u)+direction*(heavy?27:22)*perspective.scale,y:this.yAt(u.lane)-projectileLift(u.kind,u.lane)},to:{x:shot.base?xAt(shot.targetX):drawnSpot(game.state,shot.targetX,shot.targetLane),y:shot.base?this.layout.groundY-22:this.yAt(shot.targetLane)-22},life:.2,max:.2,arc:u.age<3?13*perspective.scale:0,age:u.age,kind:u.kind,side:u.side,heavy,damage:e.amount??0,memory:intent??undefined,targetBase:shot.base,targetSide,targetAge});
      
     }else if(targetBase)this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,e.source?.kind===2,targetSide,targetAge);
     else{this.effects.impact(x,y-22,e.amount??0,e.source?.age??0,e.source?.kind??0,e.source?.side??'player');if(intent)this.marks.remember(intent);}

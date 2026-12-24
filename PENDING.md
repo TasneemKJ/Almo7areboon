@@ -4,7 +4,8 @@
   - Retro (lesson): a line that names a cause must read it from the battle, tests/true-defeat-steady-page-2026-12-23.
 - [ ] 2026-12-24 TURN 2, round 1 (branch turn-2/ground-won-and-lost), `studio/design/2026-12-24-every-battle-asks.md`. Before: 8 4 5 4 4 4 4 = 33, look 4.5 of 10 (`studio/play/evidence/2026-12-24-turn2-before-attack.md`).
   - [x] Change 1, the rule: battle 2 asks in signs and pairs, seven stones on their gate. Built, tested, OFF (`SIGN_CHAPTERS.last` in `src/game/first-push.ts`).
-  - [ ] Change 1, the picture, in plain shapes first: the stones on their gate, the rider clear of the crowd, the thrower up on the roof, no banner naming the button from battle 2. Then three new players: "what did that sign ask of you?" 3 of 3, or it is out.
+  - [x] Change 1 instead, 2026-12-24: one body in one place (43% to 0% in battle 1, 0 to 5% in all six; view only). The asking battle is out: 0 of 3 players could read it.
+  - [-] Dropped: change 1, the picture, in plain shapes first: the stones on their gate, the rider clear of the crowd, the thrower up on the roof, no banner naming the button from battle 2. Then three new players: "what did that sign ask of you?" 3 of 3, or it is out.
   - [ ] Change 2: one pair of Hold and Advance on the screen, not two; the fight larger than a strip.
   - [ ] Change 3: after a loss the one who broke the gate and the broken gate stay in sight.
   - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.

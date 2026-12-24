@@ -9,6 +9,7 @@ import {hitReaction} from './combat-choreography.ts';
 import {orderSurge} from './order-surge.ts';
 import {activeBattleOrder} from '../game/battle-orders.ts';
 import {SIGNS} from '../game/first-push.ts';
+import {drawnX,glide} from './road-places.ts';
 import {paintFrost} from './frost-release.ts';
 import {sideRing,sideTint} from './side-identity.ts';
 import {restTone,toneTroop} from './enemy-gate-texture.ts';
@@ -18,7 +19,7 @@ import {ERAS} from '../game/data.ts';
 import type {ArmyHost,ArmyLayers} from './battlefield-army.ts';
 import type {createBattlefieldEffects} from './battlefield-effects.ts';
 import type {BattleState,Profile,Side,Unit} from '../game/types';
-import {stillReaction,xAt,type ImageOrFallback,type TroopView} from './battlefield-types.ts';
+import {stillReaction,type ImageOrFallback,type TroopView} from './battlefield-types.ts';
 
 type G=Phaser.GameObjects.Graphics;
 /** Where a sign's thrower stands on the enemy gate, and the stone in his raised hand (art px). */
@@ -99,13 +100,13 @@ export function updateTroopViews(c:TroopViewContext):void {
   ids.add(unit.id);let view=units.get(unit.id);
   const s0=host.game.state,alive=s0.time+(s0.signs?.waited??0),signs=unit.sign?s0.signs:undefined,up=unit.sign==='draw',readying=!!signs&&(up||s0.time<signs.until);
   // The thrower of a sign stands on his gate (first-push.ts); the rider waits before it.
-  const x=up?SIGN_THROWER.x:xAt(unit.x),y=up?host.layout().groundY-SIGN_THROWER.lift:host.yAt(unit.lane)+rankStagger(unit.id),frozen=unit.side==='enemy'&&host.game.state.freezeUntil>host.game.state.time;
+  const x=up?SIGN_THROWER.x:drawnX(host.game.state,unit),y=up?host.layout().groundY-SIGN_THROWER.lift:host.yAt(unit.lane)+rankStagger(unit.id),frozen=unit.side==='enemy'&&host.game.state.freezeUntil>host.game.state.time;
   if(!view){const body=sprite(unit.age,unit.kind,unit.side);layers.armyLayer.add(body);view={body,x,renderX:x,moveUntil:0,y,lane:unit.lane,side:unit.side,dustAt:0};units.set(unit.id,view);}
   const stepped=Math.abs(view.x-x)>.001;
   if(stepped&&!unit.attacking)view.moveUntil=host.game.state.time+.09;
   const moving=!unit.attacking&&(stepped||(view.moveUntil??0)>host.game.state.time);
   const stepDt=c.dt??1/60,smooth=host.reduce()||host.game.state.paused||stepDt<=0?1:1-Math.exp(-stepDt*24);
-  const rx=view.renderX===undefined||Math.abs(x-view.renderX)>12?x:view.renderX+(x-view.renderX)*smooth;
+  const rx=view.renderX===undefined||up||unit.sign?x:glide(view.renderX,x,stepDt,smooth);
   view.renderX=rx;
   const perspective=lanePresentation(unit.lane,unit.kind),scale=troopScale(unit.kind,unit.lane)*(unit.storyBoss?1.35:1);
   const direction=unit.side==='player'?1:-1;
