@@ -22,6 +22,8 @@
   - [ ] Camp: the price bubble covers two heads; no coin count where a price is asked; two lanterns and a small table stand on nothing; the company is taller than the gate.
   - [ ] Attackers stop past the gate's door (rules' line at 90 of 1000 is inside the drawn gate): move the line or the gate, measured by where the swing lands.
   - [ ] Where your guard falls, the cyan mark reads as a glitch; the loss page and the details page give two different reasons.
+  - [ ] Details page reads as an app (two judge runs): empty head, a back link drawn as a banner, three pills like tabs, no sign that it scrolls, other buttons than the result page.
+  - [ ] One word for your own people: the two loss pages say المحاربين, حرّاسك, المدد, سريّتك and الجنود.
   - [ ] From the buyers: the road map shows what chapters 4 to 6 hold (3 of 3 will not buy them unseen).
   - [x] Retro (W12): slow and wrong: a measure written around my own change was claimed as fixed, and a first-look depth rule hid a third of the gate blows for weeks. Cost most: players and buyers. Now lives in: memory `measure-can-be-fooled`, `scripts/qa-gate/{hidden,behind-gate}.ts`, `tests/no-fighter-hides-behind-a-gate-2026-12-24.test.ts`.
   - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.

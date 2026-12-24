@@ -22,4 +22,4 @@ Proof, one fact: a hand that sends one card again and again loses battle 2 at le
 
 **Devil's advocate.** 1. "The signs also asked the player to read, and nobody could": here the thing to read is the enemy's own body and what they carry, shown large at their gate, and the card wears the same thing. 2. "Fewer fighters loses the battle feeling": what was there read as a heap to six of six. 3. "Three counters is a small game": it is three more choices than today.
 
-**Look back.** Not built. Kill rule: if after the grey build two of three still name no counter, the game gets a STOP discussion instead of a third design.
+**Look back.** Not built. A throwaway five-a-side cap was filmed and showed nothing (`studio/play/evidence/2026-12-24-turn-2/five-a-side-inconclusive.jpg`): neither side reached five in those frames. Both rows do show three or four bodies on one stop point, so part of the heap is where attackers stop, not only how many there are: the simulation step spreads the stop line first and measures it before any cap. Kill rule: if after the grey build two of three still name no counter, the game gets a STOP discussion instead of a third design.
