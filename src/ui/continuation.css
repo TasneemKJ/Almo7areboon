@@ -22,7 +22,6 @@
  .game-shell { height:540px; min-height:540px; border-radius:0; }
  .modal-layer { position:fixed; max-height:100dvh; }
 }
-@media(max-height:600px) { .scene-name { display:none; } }
 /* Chapter artwork is decorative; labels, controls and the battle remain primary. */
 .battle-preview { width:46px; height:48px; flex-shrink:0; object-fit:cover; object-position:center 43%; border-radius:7px; border:1px solid #93a597; pointer-events:none; }
 .battle-option { gap:8px; }
@@ -62,7 +61,6 @@
 .chapter-scouting summary:focus-visible { outline:3px solid #edb755; outline-offset:2px; border-radius:4px; }
 .chapter-scouting p { margin:6px 0; font-size:.8125rem; line-height:1.5; }
 .chapter-scouting small { display:block; padding-bottom:12px; color:var(--muted); font-size:.75rem; line-height:1.5; }
-.village-voice { margin:12px 0; padding:10px 12px; border-inline-start:3px solid var(--paper-edge); text-align:start; font-family:Georgia,serif; font-size:.875rem; line-height:1.5; color:var(--ink); }
 @media(forced-colors:active) { .chapter-scouting summary:focus-visible { outline-color:Highlight; } }
 .result-dialog .reward small { display:block; font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
 .chapter-continuation { margin-top:16px; padding-top:12px; border-top:1px solid var(--paper-edge); }

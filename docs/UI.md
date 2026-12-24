@@ -28,7 +28,7 @@ code. Colours are owned by [STYLE.md](STYLE.md) §3; words by [LANGUAGE.md](LANG
 | Camp | `src/ui/camp-screen.ts` | Battle, Home; four places as scene objects |
 | Preferences | `src/ui/preferences-screen.ts` | fields, Save & recovery, Start over…, Done |
 | Purchase cards | `full-journey-screen.ts`, `lamplighter-screen.ts` | buy, Restore, Not now, Terms, Privacy |
-<!-- check: src/ui/entry-screen.ts ::  return {action:hasSavedProgress?tr('Continue','تابع'):tr('Play','العب'),chapter:chapter.title,subtitle:chapter.subtitle}; -->
+<!-- check: src/ui/entry-screen.ts ::  return {action:hasSavedProgress?tr('Continue','تابع'):tr('Play','العب'),chapter:chapter.title,subtitle:''}; -->
 - **Home** is one composed scene from the field's plates, no troop sprites, text at 4.5:1 on its worst pixel
   (`DESIGN.md` "Home scene and tablets"; `npm run review:home`).
 - **The field HUD is minimal.** Food plate at the top left, Pause the one corner control; orders are the dragged

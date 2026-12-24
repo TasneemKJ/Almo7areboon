@@ -51,11 +51,8 @@ export function worldTeaching(game:Game,idleSeconds:number):WorldTeaching {
  return {foodReady,ripple,dust:stronger,horn:stronger?preview!.number:null};
 }
 
-/** The storyteller's line after the first victory, and the banner's lesson when no order was given. A loss says only
- * why (results-screen.ts). He names the troops and the village, never the player (no gendered address in Arabic). */
+/** After the first victory: the banner's lesson, and only when no order was given. A loss says only why (results-screen.ts). */
 export function firstBattleTale(p:Readonly<Profile>,s:Readonly<BattleState>):string[] {
  if(!isFirstBattle(p,s)||s.phase!=='won')return [];
- const line=s.stats.deployed>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
-  :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.');
- return (s.stats.ordersCast??0)>0?[line]:[line,tr('When the banner fills, an order is ready: Advance or Hold.','حين يكتمل زخم الراية يجهز أمر: «تقدّم» أو «اثبُت».')];
+ return (s.stats.ordersCast??0)>0?[]:[tr('When the banner fills, an order is ready: Advance or Hold.','حين يكتمل زخم الراية يجهز أمر: «تقدّم» أو «اثبُت».')];
 }

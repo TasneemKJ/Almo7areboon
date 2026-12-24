@@ -6,7 +6,7 @@ import { ERAS } from '../src/game/data.ts';
 import { decodeSave, defaultProfile } from '../src/game/save.ts';
 import { startOverProfile } from '../src/game/reset.ts';
 import { blades, brokenBlades, dropBlades, fieldBlades, forgeWaits, hungBlades, normalizeSmithy, noteFall, reforgeCost, TEMPERS, temperOf, troopDef, wallBlades, SMITHY_CAP } from '../src/game/smithy.ts';
-import { campSmithyHtml, FORGE_WAITS_LINE, HAKAWATI_BLADE_LINE, NO_BLADE_LINE, WALL_LINE, brokenName, fieldBladeLabel, temperLine, weaponName } from '../src/ui/smithy-screen.ts';
+import { campSmithyHtml, FORGE_WAITS_LINE, NO_BLADE_LINE, WALL_LINE, brokenName, fieldBladeLabel, temperLine, weaponName } from '../src/ui/smithy-screen.ts';
 import { setLang } from '../src/game/locale.ts';
 
 /** A battle where troops fall: a lone company against a far stronger chapter. */
@@ -120,13 +120,12 @@ test('names come from the battle, in plain fusha; lines carry no exclamation and
   assert.equal(weaponName({ kind: 2, chapter: 5 }), 'رمح ساحاتِ وراء الأفق', 'the genitive after a noun');
   assert.equal(brokenName({ kind: 1, chapter: 2 }), 'حربة مكسورة من حراسة الميناء');
   assert.match(fieldBladeLabel({ age: 0 }, { kind: 0, chapter: 0 }), /انقر لتحمله إلى الديار\.$/);
-  assert.equal(HAKAWATI_BLADE_LINE.ar, 'السيف المكسور يعرف عن الحرب أكثر من السيف الجديد.');
   const ar = campSmithyHtml(atRest().profile);
   assert.doesNotMatch(ar, /aria-label="[^"]*<bdi/, 'no markup inside a label');
   setLang('en');
   assert.equal(weaponName({ kind: 0, chapter: 3 }), 'Sword of Lantern Quarter');
   assert.equal(temperLine({ age: 0 }, { kind: 2 }), 'Lizard Rider: arrives first, falls sooner');
-  for (const line of [HAKAWATI_BLADE_LINE, NO_BLADE_LINE, FORGE_WAITS_LINE, WALL_LINE]) { assert.doesNotMatch(line.en + line.ar, /!/); assert.doesNotMatch(line.ar, /لمس/); }
+  for (const line of [NO_BLADE_LINE, FORGE_WAITS_LINE, WALL_LINE]) { assert.doesNotMatch(line.en + line.ar, /!/); assert.doesNotMatch(line.ar, /لمس/); }
 });
 
 test('Camp shows the smith only once a blade is home, as world objects: a forge and three hooks, no new panel', () => {

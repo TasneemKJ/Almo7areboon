@@ -11,7 +11,7 @@ import { chapterMastery } from '../src/game/mastery.ts';
 import { importBackup } from '../src/game/backup.ts';
 import { prestigePreview } from '../src/game/prestige.ts';
 import { chronicleScreenHtml, chronicleResultHtml } from '../src/ui/chronicle-screen.ts';
-import { chapterScouting, chapterScoutingHtml, battleTeachingHtml, villageVoice } from '../src/ui/chapter-scouting.ts';
+import { chapterScouting, chapterScoutingHtml, battleTeachingHtml } from '../src/ui/chapter-scouting.ts';
 import { chapterPresentation, unitPresentationName } from '../src/ui/chapter-presentation.ts';
 import { cardsScreenHtml, cardPackPreview, summonedCardsHtml } from '../src/ui/cards-screen.ts';
 import { masteryMarksHtml, masteryAttemptText, masteryAdvice } from '../src/ui/mastery-presentation.ts';
@@ -82,11 +82,9 @@ test('story group: every screen and string speaks Arabic in Arabic mode', () => 
     // Chapter presentation, scouting and village voices.
     for (let chapter = 0; chapter < 6; chapter++) {
       const view = chapterPresentation(chapter);
-      assertArabic(`chapter ${chapter}`, `${view.title} ${view.subtitle} ${view.period} ${[0, 1, 2].map(kind => unitPresentationName(chapter, kind as 0 | 1 | 2)).join(' ')}`);
+      assertArabic(`chapter ${chapter}`, `${view.title} ${view.period} ${[0, 1, 2].map(kind => unitPresentationName(chapter, kind as 0 | 1 | 2)).join(' ')}`);
       const scout = chapterScouting(chapter);
       assertArabic(`scouting ${chapter}`, `${chapterScoutingHtml(chapter)} ${scout.opening} ${scout.threat} ${scout.counter}`);
-      for (const phase of ['won', 'lost'] as const) for (const stats of [undefined, { maxFreezeTargets: 3 }, { meteorKills: 3 }, { deployedByKind: [1, 1, 1] }])
-        assertArabic(`voice ${chapter} ${phase}`, villageVoice(chapter, phase, stats as never));
       assertArabic(`mastery marks ${chapter}`, masteryMarksHtml(p, chapter));
       const m = chapterMastery(p, chapter);assertArabic(`mastery ${chapter}`, `${m.thirdTitle} ${m.thirdRequirement}`);
       const attempt = structuredClone(p);attempt.enemyAge = chapter;

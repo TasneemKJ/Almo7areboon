@@ -18,7 +18,7 @@ export function entrySecondary(profile:Profile,state:BattleState):'camp'|'leave'
 }
 export function entryCopy(profile:Profile,hasSavedProgress:boolean):{action:string;chapter:string;subtitle:string} {
  const chapter=chapterPresentation(profile.enemyAge);
- return {action:hasSavedProgress?tr('Continue','تابع'):tr('Play','العب'),chapter:chapter.title,subtitle:chapter.subtitle};
+ return {action:hasSavedProgress?tr('Continue','تابع'):tr('Play','العب'),chapter:chapter.title,subtitle:''};
 }
 
 /** The entry is a quiet invitation, never an alternate progression or save owner. */

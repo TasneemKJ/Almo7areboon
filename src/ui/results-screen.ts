@@ -8,7 +8,6 @@ import { chapterPresentation, chapterLandscape, unitPresentationName } from './c
 import { icon } from '../view/icons.ts';
 import { compactNumber } from './battle-hud.ts';
 import { masteryMarksHtml, masteryAttemptText, masteryAdvice, orderLessonHint } from './mastery-presentation.ts';
-import { villageVoice, villageMoment } from './chapter-scouting.ts';
 import { earlierChapter, regroupLearningHtml } from './regroup-learning.ts';
 import { campCounsel } from '../game/counsel.ts';
 import { almoApp, evolutionNeedsFullJourney, FREE_AGES, ownsFullJourney, type TasBridge } from './app-bridge.ts';
@@ -51,7 +50,6 @@ export function resultsHtml(profile: Profile, state: BattleState, bridge: TasBri
  const won=state.phase==='won',run=profile.chronicle?.expedition,stats=battleStats(state.stats),advance=advanceStatus(profile,state),view=chapterMastery(profile,profile.enemyAge);
  const terminal=advance.reason==='complete',receipt=won?profile.pendingVictory:null;
  const settled=receipt?.settlement==='mastery-v1'?receipt:null;
- const voiceStats=won&&!settled?undefined:stats;
  const newTitles=settled?[tr('Clear','اجتياز'),tr('Gate Unbroken','بوّابةٌ لم تُكسر'),view.thirdTitle].filter((_,index)=>settled.newMask&(1<<index)):[];
  const terminalCopy=won||(view.record.earnedMask&1)?tr(`All 1,000 timelines complete. Return to chapters to revisit your journey.`,`اكتملت الخطوط الزمنية الـ${n('1,000')} كلّها. عُد إلى الفصول لتزور رحلتك من جديد.`):tr('The final timeline is at its limit. Return to chapters to prepare another attempt.','بلغ الخطّ الزمنيّ الأخير حدّه. عُد إلى الفصول لتستعدّ لمحاولة أخرى.');
  const nextTitle=advance.target==='battle'?chapterPresentation(advance.nextBattle!).title:'';
@@ -61,7 +59,6 @@ export function resultsHtml(profile: Profile, state: BattleState, bridge: TasBri
  const lock=lockedEvolveLabel(bridge);
  const evolve=canEvolve&&evolutionNeedsFullJourney(profile.age,bridge)?`<button class="big-button secondary" data-command="evolve" data-locked="full-journey" aria-label="${tr('Move camp','انقل المخيّم')}. ${lock.aria}">${tr('Move camp','انقل المخيّم')} · ${lock.html}</button>`:canEvolve?`<button class="big-button secondary" data-command="evolve" ${profile.coins<ERAS[profile.age].evolveCost?'disabled':''}>${tr(`Move camp · ${amount(ERAS[profile.age].evolveCost)} coins`,`انقل المخيّم · ${n(amount(ERAS[profile.age].evolveCost))} من النقود`)}</button>`:'';
  return `<div class="result-landscape" aria-hidden="true"><img alt="" src="${chapterLandscape(won&&!run&&advance.target==='battle'?advance.nextBattle!:profile.enemyAge)}"/></div><div class="result-emblem ${won?'':'defeat'}">${icon(won?'trophy':'shield')}</div><span class="eyebrow">${won?tr('THE BATTLE IS YOURS','المعركة لك'):tr('YOUR COINS ARE SAFE','نقودك في أمان')}</span><h2 id="dialog-title" tabindex="-1" data-initial-focus>${won?tr('VICTORY','نصر'):tr('REGROUP','لُمَّ الشمل')}</h2><p>${won&&run?`${encounterDone(run.stage)} ${run.stage<2?tr('Choose provisions below before continuing.','اختر مؤونتك في الأسفل قبل أن تتابع.'):tr('Bring the company home when you are ready.','أعِد السريّة إلى الديار متى شئت.')}`:terminal?terminalCopy:won?(advance.target==='timeline'?`${tr('Timeline complete.','اكتمل الخطّ الزمنيّ.')} ${timelineResetCopy()}`:`${orderLessonHint(profile,state)?orderLessonHint(profile,state)+' ':''}${tr(`${nextTitle} is next. Your own camp moves separately.`,`التالي: ${nextTitle}. ومخيّمك ينتقل وحده على حِدة.`)}`):masteryAdvice(profile,state)}</p>
- <blockquote class="village-voice" data-village-moment="${villageMoment(voiceStats)}">${villageVoice(profile.enemyAge,state.phase,voiceStats)}</blockquote>
  ${defeatRecapHtml(profile.age,state)}${regroupLearningHtml(profile,state)}${won?'':retry}
  ${state.phase==='lost'&&earlierChapter(profile)!==null?`<button class="big-button secondary" data-command="regroup-chapters">${tr('Choose an earlier chapter','اختر فصلاً سابقاً')}</button>`:''}
  <div class="reward"><span>${tr('TOTAL BATTLE EARNINGS','مجموع غنائم المعركة')}</span><strong aria-label="${coinsLabel(state.earned)}">${icon('coin')}<span data-count-to="${state.earned}">${compactNumber(state.earned)}</span></strong><small>${tr('Already added to your coins','أُضيفت إلى نقودك')}${won&&!settled?tr(' · victory bonus: up to 10 gems',` · مكافأة النصر: حتى ${n(10)} جواهر`):''}</small>${settled?`<small>${tr(`Normal combat: ${amount(state.earned-settled.masteryCoins)} coins`,`القتال العاديّ: ${n(amount(state.earned-settled.masteryCoins))} من النقود`)}</small><small>${tr(`Mastery credited: ${amount(settled.masteryCoins)} coins · ${amount(settled.masteryGems)} gems`,`مكافأة الإتقان: ${n(amount(settled.masteryCoins))} من النقود · ${n(amount(settled.masteryGems))} من الجواهر`)}</small>`:''}</div>

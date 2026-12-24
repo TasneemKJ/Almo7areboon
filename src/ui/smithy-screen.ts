@@ -8,7 +8,6 @@ import {isArabic,n,tr} from './i18n.ts';
  * The smith «الحدّاد» in Camp and the broken blades on the field (DESIGN.md #60, game/smithy.ts). Everything acts on the
  * world: a blade on the field, the forge, a hook. No panel and no row of buttons; the wall is a picture with a label.
  */
-export const HAKAWATI_BLADE_LINE={en:'A broken sword knows more about war than a new one.',ar:'السيف المكسور يعرف عن الحرب أكثر من السيف الجديد.'} as const;
 /** After a battle nobody fell in: nothing lies on the field. */
 export const NO_BLADE_LINE={en:'Nobody fell, so there is nothing to carry home.',ar:'لم يسقط أحد، فلا شيء يُحمل إلى الديار.'} as const;
 /** The forge waits while the village lamp is lit over another place (game/smithy.ts forgeWaits). */

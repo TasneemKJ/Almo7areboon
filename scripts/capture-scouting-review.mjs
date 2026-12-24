@@ -42,7 +42,6 @@ export async function reviewScouting({scenario,seeds,setup,open,active,ready,res
  for(const viewport of [{width:320,height:568},{width:390,height:844}]){
   await scenario(`scouting-and-teaching-${viewport.width}`,viewport,async context=>{
    const source=await setup(context,seeds.older),page=await open(context);await active(page);await result(page);
-   assert.match(await page.locator('.village-voice').innerText(),/press-house/);
    await inspect(page,`scouting-victory-${viewport.width}`);
    await command(page,'retry').click();await ready(page);
    await openPicker(page);

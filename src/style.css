@@ -48,7 +48,6 @@ button,.game-shell { -webkit-user-select:none; -webkit-touch-callout:none; }
 .eyebrow { font-size:10px; font-weight:800; letter-spacing:1.7px; }
 .stage .eyebrow { font-size:10px; letter-spacing:2px; color:#efe3bd; text-shadow:0 1px 3px #1f4154; }
 .stage h1 { font-size:34px; line-height:1.08; letter-spacing:-1px; margin:6px 0 4px; font-weight:900; text-shadow:0 2px 0 #183b48,0 3px 10px #173b415e; }
-.scene-name { margin:0; color:#e3efdc; font-size:11px; font-weight:500; letter-spacing:.3px; text-shadow:0 1px 3px #214e5a; }
 .battle-select { display:inline-flex; align-items:center; justify-content:center; min-height:var(--touch); padding:5px 12px; margin:3px 0 0; border:0; border-radius:12px; background:transparent; pointer-events:auto; }
 .battle-select:not(:disabled):hover { background:#11354145; }
 .stage-progress { display:flex; justify-content:center; gap:10px; align-items:center; }
@@ -261,7 +260,6 @@ main:has(#world[data-phase="running"]) .toast { bottom:auto; top:calc(150px + en
  .stage {top:calc(60px + env(safe-area-inset-top,0px));}
  .stage h1 {font-size:27px;margin:4px 0 2px;}
  .stage .eyebrow {font-size:9px;letter-spacing:1.3px;}
- .scene-name {font-size:10px;}
  .battle-select {margin:0;padding-block:2px;min-height:44px;}
  .stage-progress {gap:8px;}
  .stage-progress span {width:15px;height:15px;font-size:8px;}

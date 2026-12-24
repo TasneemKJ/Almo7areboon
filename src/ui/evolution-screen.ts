@@ -35,7 +35,7 @@ export function evolutionScreenHtml(profile:Profile,state:BattleState,bridge:Tas
  <img class="era-landscape" alt="" loading="lazy" src="${chapterLandscape(age)}"/>
  <span class="era-number">${age<profile.age?'✓':age+1}</span>
  <div class="era-picture"><img alt="${unitPresentationName(age,2)}" src="${unitPortrait(age,2)}"/></div>
- <div class="era-copy"><small>${chapterPresentation(age).period}</small><h3>${chapterPresentation(age).title}</h3><p>${chapterPresentation(age).subtitle}</p></div>
+ <div class="era-copy"><small>${chapterPresentation(age).period}</small><h3>${chapterPresentation(age).title}</h3></div>
  ${age===profile.age?`<span class="current-badge">${tr('NOW','الآن')}</span>`:age>profile.age?icon('lock'):icon('flag')}
  </article>`).join('')}</div>`;
 }

@@ -14,7 +14,7 @@ LEVANTINE FOLKTALE" / «حكاية من بلاد الشام» (`entryScreenHtml`
 <!-- check: src/ui/entry-screen.ts :: export function documentTitle():string { return tr('Almo7areboon: Through the Levant','المحاربون: عبر بلاد الشام'); } -->
 
 ## 2. Six chapters, six places
-The shown names, subtitles and periods are in `chaptersEn` / `chaptersAr` (`src/ui/chapter-presentation.ts`); the
+The shown names and periods are in `chaptersEn` / `chaptersAr` (`src/ui/chapter-presentation.ts`); the
 internal era keys in `ERAS` (`src/game/data.ts`) and the scene palettes in `VISUAL_ERAS` (`src/view/visual-theme.ts`)
 stay hidden.
 
@@ -26,7 +26,7 @@ stay hidden.
 | 4 | Lantern Quarter · حيّ الفوانيس | Shutters close around the courtyard. | Historic craft towns | `lantern` |
 | 5 | Hillside Watch · حراسة التلّة | One lit window above a sleeping town. | An imagined present | `hillside` |
 | 6 | Courtyards Beyond · ساحاتٌ وراء الأفق | Old thresholds beneath unfamiliar stars. | An imagined future | `courtyards` |
-<!-- check: src/ui/chapter-presentation.ts ::  {title:'Courtyards Beyond',subtitle:'Old thresholds beneath unfamiliar stars.',period:'AN IMAGINED FUTURE',units:['Light Guard','Trooper','Sky Skimmer']}, -->
+<!-- check: src/ui/chapter-presentation.ts ::  {title:'Courtyards Beyond',period:'AN IMAGINED FUTURE',units:['Light Guard','Trooper','Sky Skimmer']}, -->
 
 ## 3. The road between places
 - **Move camp** (was "Evolve") moves the company to the next chapter. Its coin price per chapter is `evolveCost` in
@@ -77,7 +77,7 @@ no named real country or modern conflict, no subtitle naming the Levant (`tests/
 Gate: `npm test` (`tests/chronicle-routes.test.ts`, `tests/chronicle.test.ts`).
 
 ### Recipe: Change a chapter's place
-1. Change the shown name and subtitle in both tables of `chapter-presentation.ts`; never the `ERAS` key.
+1. Change the shown name in both tables of `chapter-presentation.ts`; never the `ERAS` key.
 2. Change the palette row in `VISUAL_ERAS` and, if the plate changes, follow STYLE.md "Add a painted plate or prop".
 3. Update the store copy that lists the six places (`ios/store/listing.json`, both languages) and `docs/i18n.md`.
 Gate: `npm test` (`tests/store-compliance.test.ts`), then `npm run review:home` in both languages.

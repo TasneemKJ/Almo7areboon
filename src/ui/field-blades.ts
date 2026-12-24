@@ -2,7 +2,7 @@ import type {Game} from '../game/simulation.ts';
 import type {Profile} from '../game/types.ts';
 import {blades,fieldBlades} from '../game/smithy.ts';
 import type {arenaLayout} from '../view/visual-theme.ts';
-import {fieldBladeHtml,fieldBladeLabel,HAKAWATI_BLADE_LINE,NO_BLADE_LINE} from './smithy-screen.ts';
+import {fieldBladeHtml,fieldBladeLabel,NO_BLADE_LINE} from './smithy-screen.ts';
 import {textIfChanged} from './dom-state.ts';
 import {lang} from '../game/locale.ts';
 
@@ -27,7 +27,7 @@ export function syncFieldBlades(layer:HTMLElement,tale:HTMLElement,p:Readonly<Pr
   const label=fieldBladeLabel(p,blade);if(node.getAttribute('aria-label')!==label)node.setAttribute('aria-label',label);
  }
  const over=s.phase==='won'||s.phase==='lost',none=over&&!s.dusk&&!s.smith&&s.stats.deployed>0&&blades(p).length>0;
- const line=lying.length&&over?HAKAWATI_BLADE_LINE[lang()]:none?NO_BLADE_LINE[lang()]:'';
+ const line=none&&!lying.length?NO_BLADE_LINE[lang()]:'';
  if(line&&!tale.dataset.dusk){textIfChanged(tale,line);tale.dataset.blades='true';tale.hidden=false;}
  else if(!line&&tale.dataset.blades){delete tale.dataset.blades;tale.hidden=true;}
 }

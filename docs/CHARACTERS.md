@@ -24,7 +24,7 @@ cited file. How figures move is [ANIMATION.md](ANIMATION.md) and [MOTION.md](MOT
 Each chapter has a melee, a ranged and a heavy troop (`troops`, `src/game/data.ts`: costs 3, 5 and 7 or 9 food). The
 shown names come from `chapter-presentation.ts`; the internal names in `data.ts` (`Caveman`, `Dino`, `Tank` …) never
 reach the screen (`DESIGN.md` "names that belong to this tale").
-<!-- check: src/ui/chapter-presentation.ts ::  {title:'First Fires',subtitle:'A warm threshold. A silent valley.',period:'EARLY SETTLEMENTS',units:['Pathkeeper','Thrower','Lizard Rider']}, -->
+<!-- check: src/ui/chapter-presentation.ts ::  {title:'First Fires',period:'EARLY SETTLEMENTS',units:['Pathkeeper','Thrower','Lizard Rider']}, -->
 <!-- check: src/game/data.ts ::   ['Caveman', 'Thrower', 'Dino'], -->
 - First Fires: Pathkeeper, Thrower, Lizard Rider (حارس الدرب، الرامي، فارس الضبّ).
 - Olive Terraces: Fieldhand, Slinger, Harvester. Harbor Watch: Quay Guard, Archer, Rider.

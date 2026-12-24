@@ -53,7 +53,7 @@ test('the world teaches instead: the food sack glows, a ripple shows where a tap
   assert.ok([...horns].every(n => n >= 2), 'never for the first lone rival');
 });
 
-test('after the first battle the storyteller tells it: a few lines naming the troops and the village, never the player', () => {
+test('after the first win without an order, one line says what the banner is for; a loss says only why', () => {
   for (const lang of ['en', 'ar'] as const) {
     setLang(lang);
     try {
@@ -63,7 +63,7 @@ test('after the first battle the storyteller tells it: a few lines naming the tr
         if (outcome === 'won') g.state.enemyHp = 0; else g.state.playerHp = 0;
         g.step(1 / 60);
         const lines = firstBattleTale(g.profile, g.state);
-        assert.equal(lines.length, outcome === 'won' ? 2 : 0, `${lang} ${outcome}: a loss says only why (2026-12-23)`);
+        assert.equal(lines.length, outcome === 'won' ? 1 : 0, `${lang} ${outcome}: a loss says only why (2026-12-23)`);
         for (const l of lines) {
           assert.doesNotMatch(l, /!|لمس|birth|born|ولادة|ميلاد|مولود/);
           if (lang === 'ar') assert.doesNotMatch(l, SECOND_PERSON, `no gendered address: ${l}`);

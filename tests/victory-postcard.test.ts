@@ -8,11 +8,10 @@ import { postcardLines, drawPostcard, sharePostcard, POSTCARD } from '../src/ui/
 
 const wonAt = (chapter: number) => { const p = defaultProfile(); Object.assign(p, { enemyAge: chapter, furthestBattle: chapter, played: true }); const g = new Game(p); g.state.phase = 'won'; g.state.time = 83; g.state.stats.deployed = 21; return g; };
 
-test('the postcard is written Arabic first: the game, the chapter and its line, then English under it', () => {
+test('the postcard is written Arabic first: the game and the chapter, then English under it', () => {
   const g = wonAt(1), lines = postcardLines(g.profile, g.state);
   assert.equal(lines.game, 'المحاربون');
   assert.equal(lines.titleAr, 'نصرٌ في مدرّجات الزيتون');
-  assert.equal(lines.subtitleAr, 'آخر القناديل فوق الحقول.');
   assert.equal(lines.titleEn, 'Victory at Olive Terraces');
   assert.equal(lines.chapter, '2 / 6');
   assert.match(lines.detail, /1:23/);
