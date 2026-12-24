@@ -4,7 +4,8 @@
   - Retro (lesson): a line that names a cause must read it from the battle, tests/true-defeat-steady-page-2026-12-23.
 - [ ] 2026-12-24 TURN 2, round 1 (branch turn-2/ground-won-and-lost), `studio/design/2026-12-24-every-battle-asks.md`. Before: 8 4 5 4 4 4 4 = 33, look 4.5 of 10 (`studio/play/evidence/2026-12-24-turn2-before-attack.md`).
   - [x] Change 1, the rule: battle 2 asks in signs and pairs, seven stones on their gate. Built, tested, OFF (`SIGN_CHAPTERS.last` in `src/game/first-push.ts`).
-  - [x] Change 1 instead, 2026-12-24: one body in one place (43% to 0% in battle 1, 0 to 5% in all six; view only). The asking battle is out: 0 of 3 players could read it.
+  - [-] Change 1 instead, 2026-12-24: one body in one place. REVERTED the same day: the measure was fooled (43% to 0% was not true), and it drew 19 to 33% of blows at empty air. `studio/design/2026-12-24-few-and-each-counts.md`. The asking battle is out too: 0 of 3 players could read it.
+  - [ ] The blob of bodies: fewer fighters on the road is a change of rules; owner's call with pictures.
   - [-] Dropped: change 1, the picture, in plain shapes first: the stones on their gate, the rider clear of the crowd, the thrower up on the roof, no banner naming the button from battle 2. Then three new players: "what did that sign ask of you?" 3 of 3, or it is out.
   - [x] Change 2, 2026-12-24: the goal is near. After the first win the camp says "the storehouse, 0 of 5 improvements", then the gate, 0 of 2: the steps that win battle 2 by the rules' own simulation; the move for 2,500 comes after, or when it is in hand. (3 of 3 players: "2,500 coins is a wall, not a want".)
   - [x] Small, same day: one pair of orders (no second label on the gates); the waiting line says the fight stands still; a late tap on a card presses no result button (650 ms).

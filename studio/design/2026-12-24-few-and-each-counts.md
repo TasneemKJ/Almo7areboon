@@ -22,11 +22,13 @@ A. B may come after it. C is against the owner's look.
 **Devil's advocate.** 1. "Three times fewer taps is three times less to do": true, and players already say they tap and wait. So a tap must be worth thinking about: who, and when. 2. "Four a side is a duel, not a war": the village has a small company, not an army; the text says so. 3. "It upsets every number in the game": all six chapters. So chapters 1 and 2 first,
 and the rest only if the fact holds.
 
-**Look back (`scripts/qa-gate/few-trial.ts`, `heap.ts`).** With four a side the heap got worse, 50% to 83%: fighters who reach the enemy stop at one spot, however many they are. So the count was never the cause, and "what is left is the number of bodies" in the note before this one is wrong.
-The cause is places. Tried in the rules, places for everybody took the heap to 0 to 2% and made battles drag or never end; so they are given in the drawing only (`src/view/road-places.ts`): rows like bricks, nobody drawn in the place of the friend ahead, the one who strikes keeps his spot.
-| drawn mostly inside a friend | battle 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| before | 43% | 28% | 53% | 10% | 16% | 56% |
-| now | 0% | 3% | 5% | 2% | 4% | 5% |
+**Look back (16:40, all numbers from `scripts/qa-gate/hidden.ts`).** The first fix (brick rows in the drawing) was claimed as 43% to 0%. The claim was wrong: the measure counted a fighter only when more than half of him was inside a friend, and the rows were spaced just past half. In two new players' frames each guard still hid half of the next,
+and both still called it a blob. The same fix drew 19 to 33% of blows at empty air (the rows offset both sides the same way), which breaks RULES Q8; keeping strikers on their spot and offsetting only the others drew 0 to 1% at air but hid only 5 to 8 points less than before. All of it is reverted.
+| battle | hidden, today | rows (reverted) | rows but not strikers |
+|---|---|---|---|
+| 1 | 31% | 18%, 33% at air | 23% |
+| 2 | 18% | 11%, 19% at air | 13% |
+| 3 | 28% | 21%, 19% at air | 23% |
 
-Same drawings, same rules, same results of every battle. Next: three new players; the fact to hear is a number of fighters, not a heap. Picture: `studio/play/evidence/2026-12-24-turn-2/one-body-in-one-place.jpg`.
+**Stopped (W14): loop, because every way of standing the same bodies on 145 points of road hides a few points less.** What is left is the number of them, up to 13 a side: a change of rules, which goes to the owner with the sheet's verdict, with the pictures.
+

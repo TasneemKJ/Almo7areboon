@@ -6,8 +6,7 @@ import {compactNumber} from '../game/format.ts';
 import {lang} from '../game/locale.ts';
 import type {orderPresentationFrame} from './order-presentation.ts';
 import type {GamePort,Side} from '../game/types';
-import type {Layout} from './battlefield-types.ts';
-import {drawnX} from './road-places.ts';
+import {xAt,type Layout} from './battlefield-types.ts';
 
 /** Pure painters for the base and troop overlays: wounds on the bases, health bars, role marks and the order pennant. */
 
@@ -72,13 +71,13 @@ export function paintHealthBars(bars:Phaser.GameObjects.Graphics,baseText:Phaser
     if(lastBaseHp[i]!==whole){lastBaseHp[i]=whole;baseText[i].setText(compactNumber(hp));}
    }
    for(const unit of s.units)if(unit.hp<unit.maxHp){
-    const perspective=lanePresentation(unit.lane,unit.kind),x=drawnX(s,unit),y=yAt(unit.lane)-healthOffset(unit.kind,unit.lane),w=(unit.kind===2?31:22)*perspective.scale;
+    const perspective=lanePresentation(unit.lane,unit.kind),x=xAt(unit.x),y=yAt(unit.lane)-healthOffset(unit.kind,unit.lane),w=(unit.kind===2?31:22)*perspective.scale;
     g.fillStyle(0x203d43,.7);g.fillRoundedRect(x-w/2-1,y-1,w+2,5,2);
     g.fillStyle(unit.side==='player'?0x9de6ef:0xffb18a,1);const fill=w*Math.max(0,unit.hp/unit.maxHp);if(fill>.1)g.fillRoundedRect(x-w/2,y,fill,3,1);
    }
    if(game.profile.marks)for(const unit of s.units){
     // Colour-independent roles and sides: circle melee, triangle ranged, square heavy; filled = yours, outlined = enemy.
-    const perspective=lanePresentation(unit.lane,unit.kind),x=drawnX(s,unit),y=yAt(unit.lane)-healthOffset(unit.kind,unit.lane)-7*perspective.scale,r=3.6*perspective.scale+1.4;
+    const perspective=lanePresentation(unit.lane,unit.kind),x=xAt(unit.x),y=yAt(unit.lane)-healthOffset(unit.kind,unit.lane)-7*perspective.scale,r=3.6*perspective.scale+1.4;
     const mine=unit.side==='player';
     g.fillStyle(0x10242f,.85);g.lineStyle(1.6,mine?0xf4f0d2:0xffd9a8,1);
     if(unit.kind===1){g.fillTriangle(x,y-r-.6,x-r-.4,y+r*.8,x+r+.4,y+r*.8);}
