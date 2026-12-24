@@ -1,5 +1,5 @@
 # Every battle asks (turn 2, 2026-12-24; began as "ground that is won and kept")
-State: (c) chosen and built as a rule, switched off (`SIGN_CHAPTERS.last`). Next: how it looks, in plain shapes, and three new players. Source: three blind players of 12:52 (`studio/play/2026-12-24-said.md`), `scripts/qa-gate/where-the-fight-is.ts`, `scripts/qa-gate/ground-trial.ts`.
+State: OUT, by its own kill rule (three new players, 15:15). The rule stays in the code, switched off (`SIGN_CHAPTERS.last`); the rough is on the branch `wip/battle-2-asks`, not for main. Source: three blind players of 12:52 (`studio/play/2026-12-24-said.md`), `scripts/qa-gate/where-the-fight-is.ts`, `scripts/qa-gate/ground-trial.ts`.
 Met at: `studio/play/2026-12-24-09-46.md`, 90 s, the second battle.
 Proof, one fact: 3 of 3 new players say, for one sign of battle 2, what they saw and why they answered as they did, with no banner naming the button.
 
@@ -70,4 +70,18 @@ Not solved: who puts all 463 coins into bread and gate and only ever presses Adv
 2. "Reading the answer off the screen is not a puzzle (G3)": so the banner goes from battle 2; the sign is a body doing something, not a sentence. 3. "It hides the economy": true of the first version, answered by the forgiving gate: 40 coins lift a slow player from 64 to 77% (before the loaves), and one order still wins nothing. The pull to go shopping still gets weaker while 2,500 for moving camp was already called a wall. Open, and the first thing to ask the three players: what would you buy, and why.
 4. "Hands in code are not people": the 3-of-4 hand is a guess at a person; only three players settle it.
 
-**Look back.** Not built. Kill rule: 3 of 3 cannot say what a sign asked, or 2 of 3 still stop in battle 2: out, and the redesign note is written.
+**Look back (three new players on the plain version; words in `studio/play/2026-12-24-battle-2-asks-said.md`, picture `studio/play/evidence/2026-12-24-turn-2/battle-2-asks-rough.jpg`).** Proof asked: 3 of 3 say what a sign of battle 2 showed and why they answered. Got 0 of 3. Two met the
+signs, both knew the slinger from the written line, pressed Advance because the page of the loss had said so, and "couldn't see whether he came down"; the third fought another battle. First wish to stop: battle 2 for two of three. The pile of stones was "sacks", "a barricade", "dropped weapons or bones".
+Middle scores 8 5 4 5 4 4 5 = 35 against 33 before: inside chance.
+What the simulation could not know: a person cannot answer what a person cannot see. The hands in code read `signs.now`; the players had 145 points of road under a heap of bodies. Six of six players in both rounds name the heap ("a mush of overlapping bodies", "clones", "clumped"). So the picture of the fight comes before any rule about reading it.
+**Next:** the heap itself, measured (`scripts/qa-gate/heap.ts`): one body in one place. Where a fighter stands is ours to change; how he is drawn is the owner's, and is shown to them first.
+
+## The heap, measured (15:55, `scripts/qa-gate/heap.ts`; a fighter counts when more than half of them is drawn inside a friend)
+| | battle 1 | battle 2 | battle 3 |
+|---|---|---|---|
+| today | 43% | 28% | 53% |
+| more room in a row (22 to 40 units) | 41% | 26% | 53% |
+| rows staggered like bricks, 16 points, and 70 units in a row | 16% | 22% | 40% |
+
+Two tries, stopped (W14). Where they stand helps the first battle and not the next: a heavy is 46 points wide on 145 points of road, and up to 13 stand on one side. **What is left is the number of bodies.** Next note: few fighters, each one counted: at most four a side on the road, each worth about three of today's,
+the same drawings, the same strength in all. It changes play, so it goes to paper, to Gemini and to three players in that order; it changes no drawing.
