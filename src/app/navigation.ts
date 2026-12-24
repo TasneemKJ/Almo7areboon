@@ -8,7 +8,6 @@ import { type CampOwner } from '../ui/camp-owner.ts';
 import {campRootHtml,campFocusHtml,campGoalText} from '../ui/camp-screen.ts';
 import { localDay } from '../game/data.ts';
 import { counselAction, litCounsel } from '../game/counsel.ts';
-import { fieldBlades } from '../game/smithy.ts';
 import { pressFeedback } from '../ui/press-feedback.ts';
 import { canOwnCamp, isCampStation, campActionFromData, type CampFocus } from '../ui/camp-owner.ts';
 import { type StoryFollowUp } from '../ui/story-flow.ts';
@@ -40,6 +39,8 @@ import type { Runtime } from './runtime.ts';
 import type { ShellApi } from './shell.ts';
 
 /** State owned by the navigation module. Siblings see only the slice it exposes through its ports. */
+/** Milliseconds the result board takes no taps after it rises. */
+export const RESULT_SETTLES=650;
 export interface NavState {
   activeTab: string;
   cardQuantity: CardQuantity;
@@ -116,7 +117,7 @@ export function createNavigation(deps: NavigationDeps) {
     root!.dataset.fieldMode='field';
     navState.entryEntered=true;navState.entrySaved=true;navState.entryWelcome=null;syncEntry();
     ports.sessionState.manualPaused=false;
-    if(ports.sessionState.game.state.phase==='ready'&&!fieldBlades(ports.sessionState.game.profile).length)ports.action({type:'start'});
+    if(ports.sessionState.game.state.phase==='ready')ports.action({type:'start'});
     switchTab('battle');
     if(!navState.modal)$('world').focus({preventScroll:true});
   }
@@ -197,6 +198,8 @@ export function createNavigation(deps: NavigationDeps) {
     // A failed ownership check/save may synchronously replace this modal with recovery.
     const fresh=navState.modal!=='result';
     if(ports.playable()&&navState.modal!=='session'){navState.resultDetailsOpen=false;showModal('result',compactResultsHtml(ports.sessionState.game.profile,ports.sessionState.game.state),focusCommand);}
+    // The board rises where the fighters' cards were: a tap meant for a card must not press a button nobody has read yet (2026-12-24, a player was sent to Camp and Home).
+    if(fresh&&navState.modal==='result'&&typeof setTimeout==='function'){const layer=$('modal-layer');layer.dataset.settling='true';setTimeout(()=>{delete layer.dataset.settling;},RESULT_SETTLES);}
     if(fresh&&navState.modal==='result')startCountUp($('modal-layer'),compactNumber,dom.rootElement().dataset.motion==='reduced');
   }
   /** The full receipt; a return from its own next-timeline preview lands back here on Next. */
@@ -271,6 +274,11 @@ export function createNavigation(deps: NavigationDeps) {
     if(node){node.classList.remove('camp-smithy-worked');void node.offsetWidth;node.classList.add('camp-smithy-worked');node.focus({preventScroll:true});}
   }
   /** The lit wall lamps: today's dusk raid opens on the field, which waits in its ready phase while three lamps are hung. */
+  /** The one way a button that says battle begins it: from the camp, the road's sign, or after a loss. */
+  function beginBattle(){
+    ports.sessionState.manualPaused=false;
+    if(ports.action({type:'start'})&&ports.playable()&&navState.modal!=='session'){navState.campOwner=null;root!.dataset.fieldMode='field';switchTab('battle');$('world').focus({preventScroll:true});}
+  }
   function startDusk(){
     if(navState.modal||!ports.action({type:'dusk',day:localDay(),lit:lamplighterWalks()})||!ports.playable()||navState.modal)return;
     navState.campOwner=null;root!.dataset.fieldMode='field';switchTab('battle');$('world').focus({preventScroll:true});
@@ -300,10 +308,7 @@ export function createNavigation(deps: NavigationDeps) {
       if(command==='lamplighter')return false;
       if(command==='camp-dusk'){startDusk();return true;}
       if(command==='smithy-reforge'||command==='smithy-hang'){workSmithy(command,button);return true;}
-      // Broken blades still lie on the field (game/smithy.ts): Battle opens the ready field first, so they can be carried
-      // home before the fight; its own Start begins it. Otherwise Battle starts at once, as before.
-      if(command==='camp-battle'&&entryReady()&&!navState.modal&&fieldBlades(ports.sessionState.game.profile).length&&ports.sessionState.game.state.phase==='ready'&&!ports.sessionState.game.state.dusk){navState.campOwner=null;root!.dataset.fieldMode='field';syncCamp();$('battle-view').inert=false;$('battle-view').setAttribute('aria-hidden','false');ports.syncPause();ports.update(true);$('world').focus({preventScroll:true});return true;}
-      if(command==='camp-battle'&&entryReady()&&!navState.modal){ports.sessionState.manualPaused=false;if(ports.action({type:'start'})&&ports.playable()&&navState.modal!=='session'){navState.campOwner=null;root!.dataset.fieldMode='field';switchTab('battle');$('world').focus({preventScroll:true});}return true;}
+      if(command==='camp-battle'&&entryReady()&&!navState.modal){beginBattle();return true;}
       return true;
     }
     if(navState.modal!=='camp-focus')return true;
@@ -429,5 +434,5 @@ export function createNavigation(deps: NavigationDeps) {
     };
     screens[kind]();
   }
-  return { entryReady, syncEntry, enterWorld, switchTab, renderScreen, showModal, closeModal, showResult, showResultDetails, showHome, enterCamp, syncCamp, showCampFocus, returnToCamp, handleCampInput, showFieldPause, showLeaveBattle, leaveBattle, continueWithProvision, clearPrestigeContext, openPrestige, refreshPrestige, returnFromPrestige, returnToChapters, dismissModal, preferenceNotice, showSettings, showSaveRecovery, showMoreGames, showStoryFollowUp, navState: navState as Pick<NavState, 'activeTab' | 'cardQuantity' | 'campOwner' | 'entryEntered' | 'entrySaved' | 'entryWelcome' | 'evolutionFromResult' | 'focusFrame' | 'modal' | 'modalVersion' | 'pendingImport' | 'prestigeDraft' | 'prestigeExpectedTimeline' | 'prestigeOrigin' | 'settingsOrigin'> };
+  return { entryReady, syncEntry, enterWorld, beginBattle, switchTab, renderScreen, showModal, closeModal, showResult, showResultDetails, showHome, enterCamp, syncCamp, showCampFocus, returnToCamp, handleCampInput, showFieldPause, showLeaveBattle, leaveBattle, continueWithProvision, clearPrestigeContext, openPrestige, refreshPrestige, returnFromPrestige, returnToChapters, dismissModal, preferenceNotice, showSettings, showSaveRecovery, showMoreGames, showStoryFollowUp, navState: navState as Pick<NavState, 'activeTab' | 'cardQuantity' | 'campOwner' | 'entryEntered' | 'entrySaved' | 'entryWelcome' | 'evolutionFromResult' | 'focusFrame' | 'modal' | 'modalVersion' | 'pendingImport' | 'prestigeDraft' | 'prestigeExpectedTimeline' | 'prestigeOrigin' | 'settingsOrigin'> };
 }

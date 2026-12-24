@@ -259,7 +259,7 @@ export function chronicleGuidance(p:Profile,s:BattleState):string {
   if(c.rally)return tr(`Gathering ${c.gathered.length}/6 · release when your company is ready`,`التجمّع ${c.gathered.length}/6 · أطلقهم حين تجهز سريّتك`);
   if(progress(p).tutorial<4&&!s.skillsUsed.includes('freeze'))return tr('Freeze a gathering, then let a heavy warrior shatter it.','جمّد الأعداء المتجمّعين، ثم دع محارباً ثقيلاً يحطّمهم.');
   const role=s.units.find(u=>u.side==='player'&&u.storyVeteran!==undefined);
-  if(!role)return tr('Gather, protect, and choose the moment to push.','اجمع، واحمِ، واختر لحظة الهجوم.');
+  if(!role)return '';
   const veteran=veteranName(role.storyVeteran!,progress(p).veterans[role.storyVeteran!]);
   return tr(`${veteran} keeps watch. Choose the moment to rally.`,`${veteran} في نوبة الحراسة. اختر لحظة التجمّع.`);
 }

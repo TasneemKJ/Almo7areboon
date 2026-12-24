@@ -6,7 +6,7 @@
 #app[data-field-mode="field"][data-entry="play"] .world{height:100%;min-height:0}
 #app[data-field-mode="field"] .resources,#app[data-field-mode="field"] .deployment,#app[data-field-mode="field"] .upgrades,#app[data-field-mode="field"] .bottom-nav,
 #app[data-field-mode="field"] .world-tools,#app[data-field-mode="field"] .battle-meta,#app[data-field-mode="field"] .battle-skills,
-#app[data-field-mode="field"] .stage .eyebrow,#app[data-field-mode="field"] .stage .scene-name,#app[data-field-mode="field"] .stage .battle-select{display:none!important}
+#app[data-field-mode="field"] .stage .eyebrow,#app[data-field-mode="field"] .stage .battle-select{display:none!important}
 #app[data-field-mode="field"] .stage{position:absolute;top:max(20px,env(safe-area-inset-top));left:72px;right:72px;margin:0;pointer-events:none}
 #app[data-field-mode="field"] .stage h1{font-size:21px;margin:0;text-align:center}
 .field-targets{position:absolute;inset:0;pointer-events:none;z-index:5}
@@ -81,6 +81,8 @@
 /* The gates hug the screen edges: each label grows inward from its own gate's outer edge, never off-screen. */
 .gate-hit[data-field-gate="hold"] .world-target-name{left:0;right:auto;transform:none}
 .gate-hit[data-field-gate="advance"] .world-target-name{left:auto;right:0;transform:none}
+/* One pair of orders on the screen, the lit planks. An asked gate still takes a tap, without a second label. */
+.gate-hit.asked .world-target-name{display:none}
 @media(forced-colors:active){
  .gate-hit.order-ready .world-target-name,.gate-hit[aria-pressed="true"] .world-target-name{
   background:Canvas;color:CanvasText;border:1px solid Highlight}

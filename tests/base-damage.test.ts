@@ -73,7 +73,7 @@ test('battlefield sorts base damage with buildings and troops and routes base hi
   assert.match(source,/private baseDamage!:/);
   assert.ok(source.includes('this.armyLayer.add(this.baseDamage)'));
   assert.ok(source.includes('layers.armyLayer.add([playerBase,enemyBase])'));
-  assert.ok(source.includes('layers.baseDamage.setDepth(groundY+12.1)'));
+  assert.ok(source.includes('layers.baseDamage.setDepth(groundY-2.9)'));
   assert.ok(source.includes('view.body.setDepth(y+.5)'));
   assert.ok(source.includes("layers.armyLayer.sort('depth')"));
   assert.match(source,/baseDamageFrame\(/);

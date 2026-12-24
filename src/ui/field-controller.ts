@@ -82,7 +82,7 @@ function syncBanner(node:HTMLElement,_rect:CampTarget,_s:Game['state'],_running:
 }
 
 /** The dusk raid's dark: a veil with a pool of light at each hung lamp (game/dusk-raid.ts), and its one line while lamps are hung. */
-export const DUSK_LINE={en:'Lamps do not fight, but they give away whoever creeps in.',ar:'القناديل لا تقاتل، لكنها تفضح من يتسلّل.'} as const;
+export const DUSK_LINE={en:'Raiders show only inside lamplight.',ar:'لا يظهر المغيرون إلا في ضوء القناديل.'} as const;
 /** The held breath after a raid turned back (DUSK_HELD_BREATH_MS): the one line over the quiet field. */
 export const DUSK_AFTER_LINE={en:'The lamps held. The raiders are gone.',ar:'صمدت القناديل، ورحل المغيرون.'} as const;
 function syncDusk(veil:HTMLElement,tale:HTMLElement,s:Game['state'],arena:ReturnType<typeof arenaLayout>):void {
@@ -137,6 +137,7 @@ export function createFieldController(root:HTMLElement){
    const p=game.profile,s=game.state,w=world.clientWidth,h=world.clientHeight;
    if(!w||!h)return;
    const plan=campLayout(w,h),arena=arenaLayout(w,h),available=campRecruits(p),orders=orderStatus(s),running=s.phase==='running',asked=running&&!s.paused&&gateAsked(s);
+   pause.hidden=s.phase==='won'||s.phase==='lost'; // a finished battle has nothing to pause
    syncRecruits(recruits,plan,available,game,running);
    syncGates(gates,arena,w,orders,running,{player:p.age,enemy:p.enemyAge},asked);
    place(supplies,plan.supplies);

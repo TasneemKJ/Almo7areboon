@@ -7,5 +7,4 @@ import { readFileSync } from 'node:fs';
 test('the battle HUD names the place being fought, as the landscape does', () => {
   const src = readFileSync(new URL('../src/ui/hud-sync.ts', import.meta.url), 'utf8');
   assert.match(src, /\$\('age-title'\),chapterPresentation\(p\.enemyAge\)\.title/);
-  assert.match(src, /\$\('scene-name'\),chapterPresentation\(p\.enemyAge\)\.subtitle/);
 });

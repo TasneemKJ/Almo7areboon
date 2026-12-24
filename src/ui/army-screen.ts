@@ -45,8 +45,10 @@ export function troopShortMessage(profile: Readonly<Profile>, kind: UnitKind, st
 }
 /** A purchase in the middle of a fight takes two taps: the first names the price, the second (within five seconds) buys. */
 const asked={kind:-1,at:0,game:null as object|null};
-export function unlockAsks(game:{state:{phase:Phase;time:number};profile:Profile},kind:UnitKind):string {
+export function unlockAsks(game:{state:{phase:Phase;time:number;dusk?:{settled?:boolean}};profile:Profile},kind:UnitKind):string {
   const {state,profile}=game,cost=unlockCost(kind,profile);
+  // A raid refuses every unlock (the profile is put back after it): say so instead of asking for a second tap.
+  if(state.dusk&&!state.dusk.settled){const name=unitPresentationName(profile.age,kind);return tr(`Unlock ${name} in Camp, not during the raid.`,`يُفتح ${name} من المخيّم، لا أثناء الغارة.`);}
   if(state.phase!=='running'||profile.coins<cost)return '';
   if(asked.game===game&&asked.kind===kind&&state.time-asked.at>=0&&state.time-asked.at<5){asked.kind=-1;return '';}
   Object.assign(asked,{kind,at:state.time,game});

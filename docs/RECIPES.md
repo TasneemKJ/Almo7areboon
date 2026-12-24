@@ -43,7 +43,7 @@ The test command is `npm test` (1704 tests at HEAD).
 
 **Words**
 - [Write store copy or a purchase line](STORY.md) · [Add a storyteller line](STORY.md)
-- [Add an Arabic line](LANGUAGE.md) · [Fix a gendered command](LANGUAGE.md)
+- [Add an Arabic line](LANGUAGE.md) · [Fix a second or banned word](LANGUAGE.md)
 
 **Building and shipping**
 - [Ship a change from source to the app](PIPELINE.md) · [Add a purchasable product](PIPELINE.md)
@@ -55,9 +55,8 @@ The test command is `npm test` (1704 tests at HEAD).
 - **A new storybook route:** WORLD "Add a route to the storybook" → OBJECTS "Add a field object" (its props) → LIGHTS
   "Add a glow" → CHARACTERS "Give a named person a line" → LANGUAGE "Add an Arabic line".
 - **A new purchase:** PIPELINE "Add a purchasable product" → STORY "Write store copy or a purchase line" → UI "Add a
-  sheet or a card" → LANGUAGE "Fix a gendered command" (its buttons).
-- **Closing the Arabic gate:** LANGUAGE "Fix a gendered command" (254 true lint hits plus the misses in
-  LANGUAGE.md §6) → STORY "Write store copy or a purchase line" (the ar-SA promo and description) → UI "Add a sheet or
+  sheet or a card" → LANGUAGE "Fix a second or banned word" (its buttons).
+- **Closing a wording gate:** LANGUAGE "Fix a second or banned word" → STORY "Write store copy or a purchase line" (the ar-SA promo and description) → UI "Add a sheet or
   a card" step 4 (check in Arabic).
 
 ## Contradictions found

@@ -8,11 +8,10 @@ import {isArabic,n,tr} from './i18n.ts';
  * The smith «الحدّاد» in Camp and the broken blades on the field (DESIGN.md #60, game/smithy.ts). Everything acts on the
  * world: a blade on the field, the forge, a hook. No panel and no row of buttons; the wall is a picture with a label.
  */
-export const HAKAWATI_BLADE_LINE={en:'A broken sword knows more about war than a new one.',ar:'السيف المكسور يعرف عن الحرب أكثر من السيف الجديد.'} as const;
 /** After a battle nobody fell in: nothing lies on the field. */
 export const NO_BLADE_LINE={en:'Nobody fell, so there is nothing to carry home.',ar:'لم يسقط أحد، فلا شيء يُحمل إلى الديار.'} as const;
 /** The forge waits while the village lamp is lit over another place (game/smithy.ts forgeWaits). */
-export const FORGE_WAITS_LINE={en:'The fire waits. Bread first, then iron.',ar:'النار تنتظر. الخبز أوّلاً، ثم الحديد.'} as const;
+export const FORGE_WAITS_LINE={en:'Bread first, then iron.',ar:'الخبز أوّلاً، ثم الحديد.'} as const;
 export const WALL_LINE={en:'The swords on this wall no longer fight.',ar:'السيوف على هذا الجدار لم تعد تقاتل.'} as const;
 
 const number=(value:number)=>Math.floor(value).toLocaleString('en-US');
@@ -65,7 +64,7 @@ export function campSmithyHtml(p:Readonly<Profile>):string {
  if(!blades(p).length)return '';
  const broken=brokenBlades(p),next=broken[0],cost=reforgeCost(p),waits=!!next&&forgeWaits(p),short=!!next&&!waits&&p.coins<cost;
  const wall=wallBlades(p),shown=wall.slice(0,8);
- const plate=!next?tr('The smith','الحدّاد'):waits?tr('The fire waits','النار تنتظر'):`${tr('Reforge','أصلِح')} · ${tr(`${number(cost)} coins`,`${n(number(cost))} من النقود`)}`;
+ const plate=!next?tr('The smith','الحدّاد'):waits?tr('Bread first','الخبز أوّلاً'):`${tr('Reforge','أصلِح')} · ${tr(`${number(cost)} coins`,`${n(number(cost))} من النقود`)}`;
  const forgeLabel=!next?tr('The smith. Carry broken blades home from the field and he will reforge them.','الحدّاد. احمل السيوف المكسورة من الساحة إلى الديار، وهو يصلحها.')
   :`${tr('The smith','الحدّاد')}. ${brokenName(next)}${broken.length>1?tr(`, and ${broken.length-1} more waiting`,`، وينتظر غيره ${n(broken.length-1)}`):''}. ${waits?FORGE_WAITS_LINE[isArabic()?'ar':'en']:tr(`Tap to reforge it into the ${weaponName(next)} for ${number(cost)} coins. ${temperLine(p,next)}.`,`انقر ليصنع من${it(next.kind)} الحدّاد «${weaponName(next)}» مقابل ${n(number(cost))} من النقود. ${temperLine(p,next)}.`)}${short?tr(` You have ${number(p.coins)}.`,` معك ${n(number(p.coins))}.`):''}`;
  const wallLabel=wall.length?`${tr(`The smithy wall: ${wall.length} ${wall.length===1?'weapon':'weapons'} kept`,`جدار الحدّاد: ${n(wall.length)} من الأسلحة المحفوظة`)}: ${wall.slice(0,12).map(weaponName).join(isArabic()?'، ':', ')}. ${WALL_LINE[isArabic()?'ar':'en']}`:'';

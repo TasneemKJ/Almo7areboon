@@ -5,7 +5,7 @@ import type { BattleState, Profile, Unit, UnitDef, UnitKind } from './types.ts';
 /**
  * «سيوف المعركة المكسورة», the smith (DESIGN.md #60). After a battle, won or lost, one or two broken blades lie on the
  * field where the company's troops fell (two after a defeat: a loss leaves something to carry). A tap carries one home;
- * a blade left on the field is gone when the next battle starts. At the village smith, coins reforge a blade into a
+ * whatever still lies there when the next battle starts, the company carries home itself (2026-12-24). At the village smith, coins reforge a blade into a
  * weapon named for the battle it came from, for the kind of troop who carried it. A forged weapon is a sidegrade, never
  * a straight upgrade: each temper makes one number better and another worse. One hook per troop kind, so at most three
  * hang at once; the rest go on the smithy wall, the keepsake collection. Blades come only from battles, never from a
@@ -98,30 +98,34 @@ export function dropBlades(p: Profile, s: BattleState): void {
   smithy.field = chosen.map(f => ({ id: smithy.next++, chapter: p.enemyAge, kind: f.kind, x: f.x, lane: f.lane, ...(lost ? { lost: true as const } : {}) }));
 }
 
-/** The next battle starts: blades nobody carried stay where they lie, and the field forgets them. */
+/** The next battle starts: the company takes home what still lies on the field, so a battle never asks for a second press. */
+export function carryHome(p: Profile): void { for (const b of [...(p.smithy?.field ?? [])]) carry(p.smithy!, b.id); }
+/** Another place or another timeline: the field forgets its blades. */
 export function leaveField(p: Profile): void { if (p.smithy?.field) delete p.smithy.field; }
 
 export type SmithAction = { type: 'blade-carry' | 'reforge' | 'hang'; id: number };
 export interface SmithPort { readonly profile: Profile; readonly phase: BattleState['phase']; canPrepare(): boolean; spend(cost: number): boolean; }
 
+function carry(smithy: Smithy, id: number): boolean {
+  const index = smithy.field?.findIndex(b => b.id === id) ?? -1;
+  if (index < 0) return false;
+  // A full smithy makes room: the oldest blade still waiting by the anvil, else the oldest weapon on the wall, goes to
+  // the village (it is never a hung weapon), so a tap on the field always carries.
+  if (smithy.blades.length >= SMITHY_CAP) {
+    const spare = smithy.blades.findIndex(b => !b.forged), old = spare >= 0 ? spare : smithy.blades.findIndex(b => !b.hung);
+    smithy.blades.splice(old, 1);
+  }
+  const [{ x: _x, lane: _lane, ...blade }] = smithy.field!.splice(index, 1);
+  if (!smithy.field!.length) delete smithy.field;
+  smithy.blades.push(blade);
+  return true;
+}
+
 /** Carry a blade home, reforge one, or change what hangs on its kind's hook. Never while a battle is being fought. */
 export function smithAction(game: SmithPort, action: SmithAction): boolean {
   const p = game.profile, smithy = p.smithy;
   if (!smithy || !Number.isInteger(action.id) || game.phase === 'running') return false;
-  if (action.type === 'blade-carry') {
-    const index = smithy.field?.findIndex(b => b.id === action.id) ?? -1;
-    if (index < 0) return false;
-    // A full smithy makes room: the oldest blade still waiting by the anvil, else the oldest weapon on the wall, goes to
-    // the village (it is never a hung weapon), so a tap on the field always carries.
-    if (smithy.blades.length >= SMITHY_CAP) {
-      const spare = smithy.blades.findIndex(b => !b.forged), old = spare >= 0 ? spare : smithy.blades.findIndex(b => !b.hung);
-      smithy.blades.splice(old, 1);
-    }
-    const [{ x: _x, lane: _lane, ...blade }] = smithy.field!.splice(index, 1);
-    if (!smithy.field!.length) delete smithy.field;
-    smithy.blades.push(blade);
-    return true;
-  }
+  if (action.type === 'blade-carry') return carry(smithy, action.id);
   const blade = smithy.blades.find(b => b.id === action.id);
   if (!blade || !game.canPrepare()) return false;
   if (action.type === 'reforge') {

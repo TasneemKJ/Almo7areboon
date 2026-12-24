@@ -21,16 +21,6 @@ test('scouting names each actual opening and its first ranged/heavy threat', asy
  assert.deepEqual(chapterScouting(-1),chapterScouting(0));
  assert.deepEqual(chapterScouting(6),chapterScouting(0));
 });
-test('village voices are chapter-specific and never pretend to grant progress',async()=>{
- const {villageVoice}=await import('../src/ui/chapter-scouting.ts');
- for(const phase of ['won','lost'] as const){
-  const voices=Array.from({length:6},(_,chapter)=>villageVoice(chapter,phase));
-  assert.equal(new Set(voices).size,6);
-  assert.ok(voices.every(v=>v.length>20&&v.length<150));
-  assert.ok(voices.every(v=>!/(earned|credited|claim|coins|gems)/i.test(v)));
- }
- assert.equal(villageVoice(0,'ready'),'');assert.equal(villageVoice(0,'running'),'');
-});
 test('picker and result use selected opponent while an evolved army is elsewhere, without mutations',()=>{
  const p=defaultProfile();p.age=5;p.enemyAge=1;p.furthestBattle=5;p.wins=1;
  const g=new Game(p),before=JSON.stringify(g.profile);
@@ -39,8 +29,7 @@ test('picker and result use selected opponent while an evolved army is elsewhere
  assert.match(picker,/<details class="chapter-scouting">/);
  assert.match(battleGuidance(g.profile,g.state),/1 melee in 4s/);
  g.state.phase='lost';
- assert.match(resultsHtml(g.profile,g.state),/class="village-voice"/);
- assert.match(resultsHtml(g.profile,g.state),/press-house/);
+ assert.doesNotMatch(resultsHtml(g.profile,g.state),/blockquote/);
  assert.equal(JSON.stringify(g.profile),before);
  g.state.phase='running';assert.doesNotMatch(battleGuidance(g.profile,g.state),/First wave:/);
 });

@@ -17,7 +17,6 @@ import { entryCopy, entryScreenHtml, documentTitle } from '../src/ui/entry-scree
 import { createQuests } from '../src/app/quests.ts';
 // Other owners' helpers: their output is removed before checking, so this test checks only this group's words.
 import { chapterPresentation, unitPresentationName } from '../src/ui/chapter-presentation.ts';
-import { villageVoice } from '../src/ui/chapter-scouting.ts';
 import { masteryMarksHtml, masteryAttemptText, masteryAdvice } from '../src/ui/mastery-presentation.ts';
 import { regroupLearningHtml } from '../src/ui/regroup-learning.ts';
 import { chronicleResultHtml } from '../src/ui/chronicle-screen.ts';
@@ -34,7 +33,7 @@ const labels = (html: string) => [...html.matchAll(/\b(?:aria-label|title|alt)="
 function foreign(profile = defaultProfile(), state?: Game['state']): string[] {
   const out: string[] = [];
   for (let age = 0; age < 6; age++) {
-    const c = chapterPresentation(age); out.push(c.title, c.subtitle);
+    const c = chapterPresentation(age); out.push(c.title, c.period);
     for (const kind of [0, 1, 2] as const) out.push(unitPresentationName(age, kind));
   }
   const goal = nextGoalLabel(profile, DAY); out.push(goal.text, goal.label);
@@ -43,7 +42,6 @@ function foreign(profile = defaultProfile(), state?: Game['state']): string[] {
   if (state) {
     const stats = battleStats(state.stats);
     out.push(...[state.earned, stats.foodSpent, stats.damageDealt].map(compactNumber).filter(v => /[A-Za-z]/.test(v)));
-    for (const s of [stats, undefined]) out.push(text(villageVoice(profile.enemyAge, state.phase, s)));
     out.push(text(masteryMarksHtml(profile, profile.enemyAge)), ...labels(masteryMarksHtml(profile, profile.enemyAge)));
     out.push(text(masteryAttemptText(profile, state, false)), text(masteryAdvice(profile, state)));
     out.push(text(regroupLearningHtml(profile, state)), ...labels(regroupLearningHtml(profile, state)));

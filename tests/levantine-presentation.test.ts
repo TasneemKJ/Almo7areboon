@@ -22,7 +22,7 @@ test('six fictional chapter labels replace reference-game names without editing 
  for(let age=0;age<6;age++){
   const chapter=m.chapterPresentation(age);
   assert.equal(chapter.title,titles[age]);assert.ok(chapter.title.length<=22);
-  assert.ok(chapter.subtitle.length<=48);assert.equal(chapter.units.length,3);
+  assert.equal(chapter.units.length,3);
   for(const name of chapter.units)assert.ok(name.length<=12);
  }
  assert.equal(JSON.stringify(ERAS),before);

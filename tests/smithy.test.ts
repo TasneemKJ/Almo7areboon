@@ -6,7 +6,7 @@ import { ERAS } from '../src/game/data.ts';
 import { decodeSave, defaultProfile } from '../src/game/save.ts';
 import { startOverProfile } from '../src/game/reset.ts';
 import { blades, brokenBlades, dropBlades, fieldBlades, forgeWaits, hungBlades, normalizeSmithy, noteFall, reforgeCost, TEMPERS, temperOf, troopDef, wallBlades, SMITHY_CAP } from '../src/game/smithy.ts';
-import { campSmithyHtml, FORGE_WAITS_LINE, HAKAWATI_BLADE_LINE, NO_BLADE_LINE, WALL_LINE, brokenName, fieldBladeLabel, temperLine, weaponName } from '../src/ui/smithy-screen.ts';
+import { campSmithyHtml, FORGE_WAITS_LINE, NO_BLADE_LINE, WALL_LINE, brokenName, fieldBladeLabel, temperLine, weaponName } from '../src/ui/smithy-screen.ts';
 import { setLang } from '../src/game/locale.ts';
 
 /** A battle where troops fall: a lone company against a far stronger chapter. */
@@ -120,13 +120,12 @@ test('names come from the battle, in plain fusha; lines carry no exclamation and
   assert.equal(weaponName({ kind: 2, chapter: 5 }), 'رمح ساحاتِ وراء الأفق', 'the genitive after a noun');
   assert.equal(brokenName({ kind: 1, chapter: 2 }), 'حربة مكسورة من حراسة الميناء');
   assert.match(fieldBladeLabel({ age: 0 }, { kind: 0, chapter: 0 }), /انقر لتحمله إلى الديار\.$/);
-  assert.equal(HAKAWATI_BLADE_LINE.ar, 'السيف المكسور يعرف عن الحرب أكثر من السيف الجديد.');
   const ar = campSmithyHtml(atRest().profile);
   assert.doesNotMatch(ar, /aria-label="[^"]*<bdi/, 'no markup inside a label');
   setLang('en');
   assert.equal(weaponName({ kind: 0, chapter: 3 }), 'Sword of Lantern Quarter');
   assert.equal(temperLine({ age: 0 }, { kind: 2 }), 'Lizard Rider: arrives first, falls sooner');
-  for (const line of [HAKAWATI_BLADE_LINE, NO_BLADE_LINE, FORGE_WAITS_LINE, WALL_LINE]) { assert.doesNotMatch(line.en + line.ar, /!/); assert.doesNotMatch(line.ar, /لمس/); }
+  for (const line of [NO_BLADE_LINE, FORGE_WAITS_LINE, WALL_LINE]) { assert.doesNotMatch(line.en + line.ar, /!/); assert.doesNotMatch(line.ar, /لمس/); }
 });
 
 test('Camp shows the smith only once a blade is home, as world objects: a forge and three hooks, no new panel', () => {
@@ -139,7 +138,7 @@ test('Camp shows the smith only once a blade is home, as world objects: a forge 
   assert.doesNotMatch(html, /dialog|camp-focus/);
   Object.assign(g.profile, { lossStreak: 1, foodLevel: 0, coins: 10_000 });
   const cold = campSmithyHtml(g.profile);
-  assert.match(cold, /<span class="camp-smithy-plate">The fire waits<\/span>/); assert.match(cold, /aria-label="[^"]*The fire waits\. Bread first, then iron\./);
+  assert.match(cold, /<span class="camp-smithy-plate">Bread first<\/span>/); assert.match(cold, /aria-label="[^"]*Bread first, then iron\./); // 2026-12-24: "the fire waits" told a player nothing
   const camp = readFileSync(new URL('../src/ui/camp-screen.ts', import.meta.url), 'utf8');
   assert.match(camp, /\$\{campSmithyHtml\(p\)\}/);
 });
@@ -172,10 +171,9 @@ test('a dusk raid holds no result for blades, and the Arabic labels agree with e
   setLang('en');
 });
 
-test('from Camp, Battle opens the ready field while blades lie there, so the defeat path still offers them', () => {
+test('Battle never opens a still field to clear it first: what lies there goes home with the company (3 of 3 players, 2026-12-24)', () => {
   const nav = readFileSync(new URL('../src/app/navigation.ts', import.meta.url), 'utf8');
-  assert.match(nav, /command==='camp-battle'&&entryReady\(\)&&!navState\.modal&&fieldBlades\(ports\.sessionState\.game\.profile\)\.length&&ports\.sessionState\.game\.state\.phase==='ready'&&!ports\.sessionState\.game\.state\.dusk\)\{navState\.campOwner=null;root!\.dataset\.fieldMode='field';/);
-  assert.match(nav, /\$\('battle-view'\)\.inert=false;/);
+  assert.doesNotMatch(nav, /fieldBlades/); assert.match(nav, /command==='camp-battle'&&entryReady\(\)&&!navState\.modal\)\{beginBattle\(\);return true;\}/);
 });
 
 // 1.3 audit: on Camp the kept weapons hung in the sky above the hook beam, and the beam floated with nothing under it.

@@ -12,7 +12,7 @@ const CHAPTERS = 6;
 const INK = '#102c29', PAPER = '#f6ead2', GOLD = '#f0ce87', BRASS = '#c7a773', DUSK = '#e9dcc0';
 const ARABIC = '"Almo Arabic", "Geeza Pro", sans-serif', SERIF = 'Georgia, serif';
 
-export interface PostcardLines { game: string; titleAr: string; subtitleAr: string; titleEn: string; chapter: string; detail: string;
+export interface PostcardLines { game: string; titleAr: string; titleEn: string; chapter: string; detail: string;
   /** The Arabic detail line as runs in reading order (right to left), each of one direction, for drawing. */
   runs: string[] }
 
@@ -29,7 +29,6 @@ export function postcardLines(profile: Readonly<Profile>, state: Readonly<Battle
   return {
     game: 'المحاربون',
     titleAr: `نصرٌ في ${both.ar.title}`,
-    subtitleAr: both.ar.subtitle,
     titleEn: `Victory at ${both.en.title}`,
     chapter: number,
     detail: `${clock} · ${warriors.join(' ')}`,
@@ -56,12 +55,11 @@ export function drawPostcard(ctx: CanvasRenderingContext2D, art: { plate: Canvas
   const text = (value: string, font: string, color: string, y: number) => { ctx.font = font; ctx.fillStyle = color; ctx.fillText(value, W / 2, y, W - 160); };
   text(lines.game, `700 60px ${ARABIC}`, GOLD, 905);
   text(lines.titleAr, `700 76px ${ARABIC}`, PAPER, 1010);
-  text(lines.subtitleAr, `400 42px ${ARABIC}`, DUSK, 1080);
   // Mixed Arabic and numbers: placed run by run from the right, since canvas bidi support varies between WebKits.
   ctx.direction = 'ltr'; ctx.font = `400 34px ${ARABIC}`; ctx.fillStyle = BRASS; ctx.textAlign = 'right';
   const gap = 14, widths = lines.runs.map(run => ctx.measureText(run).width);
   let x = W / 2 + (widths.reduce((a, b) => a + b, 0) + gap * (lines.runs.length - 1)) / 2;
-  lines.runs.forEach((run, i) => { ctx.fillText(run, x, 1150); x -= widths[i] + gap; });
+  lines.runs.forEach((run, i) => { ctx.fillText(run, x, 1096); x -= widths[i] + gap; });
   ctx.textAlign = 'center';
   text(lines.titleEn, `italic 400 38px ${SERIF}`, DUSK, 1225);
   text('Almo7areboon', `700 26px ${SERIF}`, BRASS, 1272);

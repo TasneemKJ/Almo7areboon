@@ -53,7 +53,15 @@ export interface InputState {
 /** What the listeners module needs: its slice of state, DOM handles and sibling operations. */
 export interface ListenersDeps {
   dom: Pick<Runtime, '$' | 'blockModalTap' | 'clearTimer' | 'fieldControls' | 'lifetime' | 'money' | 'motionQuery' | 'root' | 'activeElement' | 'hidden' | 'now' | 'pageEvents' | 'reload' | 'setTimer' | 'viewEvents'>;
-  ports: Pick<ShellApi, 'acquireSession' | 'action' | 'gateBattle' | 'gateEvolution' | 'handleStoreCommand' | 'adoptRestoredGame' | 'claimQuestRecord' | 'clearPrestigeContext' | 'closeModal' | 'continueWithProvision' | 'dismissModal' | 'enterCamp' | 'enterWorld' | 'exportSave' | 'guardAction' | 'handleCampInput' | 'leaveBattle' | 'navState' | 'openPrestige' | 'persist' | 'playable' | 'playIntro' | 'watchIntro' | 'preferenceNotice' | 'questState' | 'rebuildArmy' | 'refreshPrestige' | 'refreshQuestRecord' | 'renderScreen' | 'returnToCamp' | 'returnToChapters' | 'syncCamp' | 'showCampFocus' | 'sessionState' | 'showFieldPause' | 'showHome' | 'showLeaveBattle' | 'showModal' | 'showQuests' | 'showResult' | 'showResultDetails' | 'showSaveRecovery' | 'showMoreGames' | 'showSettings' | 'showStoryFollowUp' | 'suspendSession' | 'switchTab' | 'syncMarks' | 'syncMotion' | 'syncPause' | 'syncWeek' | 'toast' | 'update'>;
+  ports: Pick<ShellApi, 'acquireSession' | 'action' | 'beginBattle' | 'gateBattle' | 'gateEvolution' | 'handleStoreCommand' | 'adoptRestoredGame' | 'claimQuestRecord' | 'clearPrestigeContext' | 'closeModal' | 'continueWithProvision' | 'dismissModal' | 'enterCamp' | 'enterWorld' | 'exportSave' | 'guardAction' | 'handleCampInput' | 'leaveBattle' | 'navState' | 'openPrestige' | 'persist' | 'playable' | 'playIntro' | 'watchIntro' | 'preferenceNotice' | 'questState' | 'rebuildArmy' | 'refreshPrestige' | 'refreshQuestRecord' | 'renderScreen' | 'returnToCamp' | 'returnToChapters' | 'syncCamp' | 'showCampFocus' | 'sessionState' | 'showFieldPause' | 'showHome' | 'showLeaveBattle' | 'showModal' | 'showQuests' | 'showResult' | 'showResultDetails' | 'showSaveRecovery' | 'showMoreGames' | 'showSettings' | 'showStoryFollowUp' | 'suspendSession' | 'switchTab' | 'syncMarks' | 'syncMotion' | 'syncPause' | 'syncWeek' | 'toast' | 'update'>;
+}
+
+/** After a loss the button says fight again, so it does; after a victory or a dusk raid it goes back to the ready camp. */
+function fightAgain(ports:Pick<ShellApi,'action'|'beginBattle'|'closeModal'|'navState'|'playable'|'sessionState'|'switchTab'>):void {
+  const again=ports.sessionState.game.state.phase==='lost'&&!ports.sessionState.game.state.dusk;
+  if(!ports.action({type:'retry'})||!ports.playable()||ports.navState.modal==='session')return;
+  ports.navState.evolutionFromResult=false;ports.closeModal(false);ports.sessionState.manualPaused=false;
+  if(again)ports.beginBattle();else ports.switchTab('battle');
 }
 
 /** Defeat counsel: back to ready Camp with the lit place already open. It retries like Retry and spends nothing. */
@@ -168,7 +176,7 @@ export function installListeners(deps: ListenersDeps): void {
     'result-counsel':(button)=>{openCounsel(ports,button.dataset.counsel??'',root);},
     // After the last free chapter: back to ready Camp (replay, records, daily). Only from a won result.
     'result-camp':()=>{if(ports.navState.modal==='result'&&ports.sessionState.game.state.phase==='won'&&ports.action({type:'retry'})&&ports.playable()&&(ports.navState.modal as string|null)!=='session'){ports.navState.evolutionFromResult=false;ports.closeModal(false);ports.sessionState.manualPaused=false;ports.switchTab('battle');}},
-    'retry':()=>{if(ports.action({type:'retry'})&&ports.playable()&&ports.navState.modal!=='session'){ports.navState.evolutionFromResult=false;ports.closeModal(false);ports.sessionState.manualPaused=false;ports.switchTab('battle');};},
+    'retry':()=>{fightAgain(ports);},
     'confirm-prestige':()=>{
       if(ports.navState.modal!=='prestige'||!ports.navState.prestigeOrigin||ports.navState.prestigeExpectedTimeline===null||!isLegacyChoice(ports.navState.prestigeDraft))return;
       const ok=ports.action({type:'prestige',expectedTimeline:ports.navState.prestigeExpectedTimeline,legacy:ports.navState.prestigeDraft});
@@ -217,7 +225,7 @@ export function installListeners(deps: ListenersDeps): void {
     if(button.dataset.claim){const fromJourney=ports.navState.modal==='journey';if(ports.action({type:'claim',id:button.dataset.claim})){if(fromJourney&&ports.playable()&&ports.navState.modal!=='session')ports.showModal('journey',journeyScreenHtml(ports.sessionState.game.profile,ports.sessionState.game.state));else ports.showQuests();}return true;}
     // A place on the road: a tap plants its sign (the same modal, re-rendered with that battle picked; focus stays on the place).
     if(button.dataset.roadPick!==undefined){const pick=Number(button.dataset.roadPick);if(ports.navState.modal==='battles'&&Number.isInteger(pick)&&pick>=0&&pick<=5)ports.showModal('battles',battleRoadHtml(ports.sessionState.game.profile,ports.sessionState.game.state,pick),`road-pick-${pick}`);return true;}
-    if(button.dataset.battle!==undefined){if(ports.gateBattle(Number(button.dataset.battle)))return true;if(ports.action({type:'select-battle',battle:Number(button.dataset.battle)}))ports.closeModal();return true;}
+    if(button.dataset.battle!==undefined){if(ports.gateBattle(Number(button.dataset.battle)))return true;if(ports.action({type:'select-battle',battle:Number(button.dataset.battle)})){ports.closeModal(false);if(ports.playable()&&(ports.navState.modal as string|null)!=='session')ports.beginBattle();}return true;}
     if(button.dataset.pack!==undefined){
       if(ports.navState.activeTab!=='cards'||ports.navState.modal||!button.closest('#secondary-screen')||button.dataset.pack!==String(ports.navState.cardQuantity))return true;
       const before=[...ports.sessionState.game.profile.cards],count=Number(button.dataset.pack) as 1|10|50;

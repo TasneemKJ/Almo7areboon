@@ -31,7 +31,7 @@ export const signThreat=(sign:Sign):string=>sign==='run'
  ?tr('A rider is about to charge through your line.','فارسٌ يتأهّب ليخترق صفّك.')
  :tr('A thrower stands on his gate, out of your guards\u2019 reach.','رامٍ فوق بوّابته، لا يصل إليه حرّاسك من مكانهم.');
 /** While the field waits: the threat, then that it waits and the two ways to answer. Which one is for the player. */
-export const signWaitingLine=(sign:Sign):string=>`${signThreat(sign)} ${tr('The field waits for you: tap your gate, or theirs.','الساحة تنتظر أمرك: انقر بوّابتك أو بوّابتهم.')}`;
+export const signWaitingLine=(sign:Sign):string=>`${signThreat(sign)} ${tr('The fight waits until you give an order below.','القتال متوقّف حتى تختار أمراً في الأسفل.')}`;
 export function quietGuidance(game:Game,idleSeconds:number):string {
  const s=game.state,threshold=s.stats.deployed>0?8:IDLE_LINE_SECONDS;
  const waiting=s.phase==='running'&&!s.paused?signWaiting(s):null;if(waiting)return signWaitingLine(waiting);
@@ -51,11 +51,8 @@ export function worldTeaching(game:Game,idleSeconds:number):WorldTeaching {
  return {foodReady,ripple,dust:stronger,horn:stronger?preview!.number:null};
 }
 
-/** The storyteller's line after the first victory, and the banner's lesson when no order was given. A loss says only
- * why (results-screen.ts). He names the troops and the village, never the player (no gendered address in Arabic). */
+/** After the first victory: the banner's lesson, and only when no order was given. A loss says only why (results-screen.ts). */
 export function firstBattleTale(p:Readonly<Profile>,s:Readonly<BattleState>):string[] {
  if(!isFirstBattle(p,s)||s.phase!=='won')return [];
- const line=s.stats.deployed>=6?tr('The village will sleep behind its gate tonight.','ستنام القرية الليلة خلف بوّابتها.')
-  :tr('Only a few Pathkeepers went out. The village still remembers it.','لم يخرج من حرّاس الدرب إلا قليل، وما زالت القرية تذكر ذلك.');
- return (s.stats.ordersCast??0)>0?[line]:[line,tr('When the banner fills, an order is ready: Advance or Hold.','حين يكتمل زخم الراية يجهز أمر: «تقدّم» أو «اثبُت».')];
+ return (s.stats.ordersCast??0)>0?[]:[tr('When the banner fills, an order is ready: Advance or Hold.','حين يكتمل زخم الراية يجهز أمر: «تقدّم» أو «اثبُت».')];
 }

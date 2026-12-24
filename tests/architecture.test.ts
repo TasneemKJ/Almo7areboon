@@ -52,11 +52,12 @@ const SIZE_CAP = 500;
 const SIZE_EXCEPTIONS: Record<string, number> = {
 };
 
-test('modules stay under the size cap unless listed', () => {
+// Owner, 2026-12-23 (studio RULES W18): a size limit warns and never blocks a build or a commit; raise it when the growth is earned.
+test('modules over the size cap are named, not refused', t => {
   for (const { rel, text } of sources) {
     const lines = text.split('\n').length;
     const limit = SIZE_EXCEPTIONS[rel] ?? SIZE_CAP;
-    assert.ok(lines <= limit, `${rel} has ${lines} lines (limit ${limit})`);
+    if (lines > limit) t.diagnostic(`size: ${rel} has ${lines} lines (limit ${limit})`);
   }
   for (const rel of Object.keys(SIZE_EXCEPTIONS)) {
     assert.ok(sources.some(s => s.rel === rel), `stale size exception ${rel}`);

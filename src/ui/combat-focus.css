@@ -38,7 +38,6 @@
 .world:is([data-phase="running"],[data-phase="paused"]) .stage { top:calc(75px + env(safe-area-inset-top,0px)); }
 .world:is([data-phase="running"],[data-phase="paused"]) .stage h1 { margin:0; font-size:18px; line-height:1.2; letter-spacing:.2px; }
 .world:is([data-phase="running"],[data-phase="paused"]) .stage .eyebrow,
-.world:is([data-phase="running"],[data-phase="paused"]) .scene-name,
 .world:is([data-phase="running"],[data-phase="paused"]) .battle-select { display:none; }
 
 @media(max-height:700px) {
@@ -69,10 +68,6 @@
 }
 #app[data-art-style="storybook"] .stage h1 {
  text-shadow:0 2px 0 #182b31,0 4px 14px #101f2bd9;
-}
-#app[data-art-style="storybook"] .scene-name {
- font-family:Georgia,'Palatino Linotype',serif;
- font-style:italic;
 }
 #app[data-art-style="storybook"] .deployment {
  background:linear-gradient(180deg,#334347,#1d3038);
