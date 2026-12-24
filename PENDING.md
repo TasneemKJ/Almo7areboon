@@ -2,6 +2,13 @@
   - Retro (slow): players' claims were taken as faults before the frames were read; "the card sent nobody" was one tap after a 12 s wait.
   - Retro (tokens): three rounds of blind players on builds whose first battle could not be won; a rule simulation had already said so.
   - Retro (lesson): a line that names a cause must read it from the battle, tests/true-defeat-steady-page-2026-12-23.
+- [ ] 2026-12-24 TURN 2, round 1 (branch turn-2/ground-won-and-lost), `studio/design/2026-12-24-every-battle-asks.md`. Before: 8 4 5 4 4 4 4 = 33, look 4.5 of 10 (`studio/play/evidence/2026-12-24-turn2-before-attack.md`).
+  - [x] Change 1, the rule: battle 2 asks in signs and pairs, seven stones on their gate. Built, tested, OFF (`SIGN_CHAPTERS.last` in `src/game/first-push.ts`).
+  - [ ] Change 1, the picture, in plain shapes first: the stones on their gate, the rider clear of the crowd, the thrower up on the roof, no banner naming the button from battle 2. Then three new players: "what did that sign ask of you?" 3 of 3, or it is out.
+  - [ ] Change 2: one pair of Hold and Advance on the screen, not two; the fight larger than a strip.
+  - [ ] Change 3: after a loss the one who broke the gate and the broken gate stay in sight.
+  - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.
+  - [ ] Then three buyers, the sheet, the card, the pull request.
 - [x] 2026-12-24 Words cut (owner: cringe free). Out: thirty village jokes, the saying about broken swords, the mood line under each chapter, the storyteller's line after the first win, "choose the moment to push".
   IDEAL: three of three players quoted lines that tell nothing about their fight; the gap closes by removing. /better: a pro cuts before rewriting; shown right by new players naming none of them. Against: "the village loses its voice": it spoke in jokes that fit any
   story; it may speak again when it knows something (who took your gate). Kept: «كان يا ما كان…», the one line that says what this village has. `tests/no-ornament-lines-2026-12-24.test.ts`.

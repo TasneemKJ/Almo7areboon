@@ -256,7 +256,7 @@ export class Game implements GamePort {
     return missing > 0 ? status('food', missing, missing / foodRate(this.profile)) : status('available');
   }
 
-  private chargerHost(): ChargerHost { return { spawnCharger: sign => this.spawn('enemy', sign === 'draw' ? 1 : 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => { this.events.push(e); if (e.outcome === 'stopped') this.takeStone(); if (e.outcome === 'stopped' && this.state.lateCharges) { this.state.stats.kills++; this.reward(Math.round(150 * (1 + this.profile.enemyAge * 0.25)), e.x); } } }; }   // a charger the held line stops pays as a kill (later chapters)
+  private chargerHost(): ChargerHost { return { spawnCharger: sign => this.spawn('enemy', sign === 'draw' ? 1 : 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => { this.events.push(e); if (e.outcome === 'stopped') this.takeStone(SPOILS.bread); if (e.outcome === 'stopped' && this.state.lateCharges) { this.state.stats.kills++; this.reward(Math.round(150 * (1 + this.profile.enemyAge * 0.25)), e.x); } } }; }   // a charger the held line stops pays as a kill (later chapters)
   private spawn(side: Side, kind: UnitKind): boolean {
     if (this.state.units.filter(unit => unit.side === side && unit.hp > 0).length >= 60) return false;
     const spot = spawnSpot(this.state.units, side, side === 'player' ? this.playerLane : this.enemyLane);
@@ -340,7 +340,7 @@ export class Game implements GamePort {
     if(this.state.phase==='running'){for(const _ of wavesJustBroken(this.state,this.schedule,this.nextSpawn))this.takeStone();this.checkEnd();}
   }
   /** One stone off the enemy gate; it pays like any blow on it. */
-  private takeStone(): void { if (!this.state.stones || this.state.phase !== 'running') return; this.hurtBase('player', this.state.enemyMaxHp / STONES); this.state.food = Math.min(99, this.state.food + SPOILS.bread); this.events.push({ type: 'stone', x: 910, amount: stonesLeft(this.state) }); }
+  private takeStone(bread = 0): void { if (!this.state.stones || this.state.phase !== 'running') return; this.hurtBase('player', this.state.enemyMaxHp / STONES); this.state.food = Math.min(99, this.state.food + bread); this.events.push({ type: 'stone', x: 910, amount: stonesLeft(this.state) }); }
 
   private releaseScheduledSpawns(): void {
     while (this.nextSpawn < this.schedule.length && this.state.time + 1e-9 >= this.schedule[this.nextSpawn].time) {

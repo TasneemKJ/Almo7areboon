@@ -38,6 +38,10 @@ test('coins buy forgiveness, never the fight itself: one gate level lifts the sl
   const before = share(60, s => fight(s, 'reads', { wrong: .25, late: 3.5 })), after = share(60, s => fight(s, 'reads', { wrong: .25, late: 3.5, base: 1 }));
   assert.ok(after > before, `${before} to ${after}`); assert.ok(share(30, s => fight(s, 'hold', { base: 1 })) < .1);
 }));
+test('who has spent nearly everything on bread and gate still does better by reading (today one order wins 94 to 100% there)', () => asking(() => {
+  const bought = { food: 4, base: 2 }, blind = Math.max(...(['none', 'hold', 'advance'] as const).map(hand => share(60, s => fight(s, hand, bought)))), careful = share(60, s => fight(s, 'reads', { wrong: .1, ...bought }));
+  assert.ok(careful > .9 && blind < .7 && careful - blind > .25, `blind ${blind}, careful ${careful}`);
+}));
 test('whatever is stopped takes one stone, and only one', () => asking(() => {
   const { stones, won, g } = fight(3, 'reads'); assert.ok(won); assert.equal(stonesLeft(g.state), 0);
   assert.ok(stones.length >= 4 && stones.length <= STONES, String(stones)); for (let i = 1; i < stones.length; i++) assert.ok(stones[i] < stones[i - 1], String(stones));

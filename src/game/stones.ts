@@ -4,8 +4,8 @@ import type { BattleState } from './types.ts';
  * wave, takes one off. Reading decides and coins help: scripts/qa-gate/wave-trial.ts. Blows that reach the gate still count as they always did.
  */
 export const STONES = 7;
-/** Bread a fallen stone brings: who reads keeps a line on the road without having found the free bread (one of three players ever did). */
-export const SPOILS = { bread: 3 };
+/** Bread for a sign answered right, never for a wave that broke by itself: with bread for both, sending fighters blindly won 82% for who had spent 463 coins. */
+export const SPOILS = { bread: 4 };
 export interface StoneState { /** waves already counted as broken */ broken: number[] }
 export interface PlannedSpawn { readonly waveIndex: number }
 /** How many stones still stand, from the gate's strength; 0 when it has fallen. */

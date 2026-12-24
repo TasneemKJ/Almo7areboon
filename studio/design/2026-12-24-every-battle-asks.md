@@ -46,16 +46,18 @@ never let act. The advisor found the second.)
 **(c), chosen: every battle asks, and one rule marks it.** *Whatever you stop, a rider, a thrower or a whole wave, takes one stone off their gate. Seven stones.* A sign answered wrong takes a third of ours.
 
 The outside judge on (c) (Gemini, before it was built): "your guards are wallpaper". Taken: Hold needs somebody at the line, as before; a thrower is driven off only when the line has come to the middle of the road. "Coins should buy margins that pay only on a correct read". Taken: a miss costs a fixed
-third of a gate without upgrades, so a stronger gate forgives more. And each stone that falls brings three loaves: without them everything hung on a free bread button one player of three ever pressed (slow hand 12% and not 68%).
+third of a gate without upgrades, so a stronger gate forgives more. And a sign answered right brings four loaves: without them everything hung on a free bread button one player of three ever pressed (slow hand 12% and not 66%). Loaves for broken waves too were tried and taken out: sending blindly then won 82% for who had spent 463 coins.
 
 | won, battle 2 as built (hands of `tests/every-battle-asks-2026-12-24.test.ts`, 100 fights each, guards only) | no upgrade | one gate level (40 coins) | bread 4, gate 2 (463 coins) |
 |---|---|---|---|
-| sends only | 0% | 0% | 82% |
-| Hold every time | 0% | 0% | 0% |
+| sends only | 0% | 0% | 15% |
+| Hold every time | 0% | 1% | 0% |
 | Advance every time | 0% | 0% | 58% |
-| slow, 3 in 4 | 68% | 78% | 97% |
-| slow, 3 in 4, takes the free bread | 76% | 91% | 90% |
-| 9 in 10 | 95% | 97% | 100% |
+| slow (first answer after 3.5 s), right 3 times in 4, never finds the free bread | 66% | 72% | 97% |
+| the same, takes the free bread | 73% | 86% | 89% |
+| right 9 times in 10 | 95% | 96% | 100% |
+
+Not solved: who puts all 463 coins into bread and gate and only ever presses Advance still wins 58% (today 94%). The numbers stop here; three players say the rest.
 
 - The banner names the button only in battle 1. From battle 2 the sign alone is shown, on the field.
 - Battle 2 brings one new question, so it is not battle 1 again: **a pair**. A rider before his gate and a thrower up on it, together. The rider strikes first, so Hold, and then at once Advance. It needs no card from Camp: a player who never found the shop is not walled (first column). (First idea, a wall only an archer
