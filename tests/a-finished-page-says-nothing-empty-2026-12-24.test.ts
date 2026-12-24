@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { Game } from '../src/game/simulation.ts';
 import { defaultProfile } from '../src/game/save.ts';
 import { createFieldController } from '../src/ui/field-controller.ts';
@@ -33,4 +34,9 @@ test('a battle that earned nothing does not say the coins were added', () => {
  const g=new Game(defaultProfile());g.state.phase='lost';g.state.earned=0;
  assert.doesNotMatch(resultsHtml(g.profile,g.state),/Already added to your coins/);
  g.state.earned=12;assert.match(resultsHtml(g.profile,g.state),/Already added to your coins/);
+});
+
+test('the second seal is named for what it asks, not for a translated idiom', () => {
+  const source = readFileSync(new URL('../src/game/mastery.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(source, /كلّ الأيدي/); assert.match(source, /tr\('Every Hand', 'الأنواع الثلاثة'\)/);
 });

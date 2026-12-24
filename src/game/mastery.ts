@@ -25,7 +25,7 @@ function plannedObjective(p: Profile): Objective {
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 const definitions = (firstSeal = FIRST_BATTLE_SEAL_SECONDS): readonly (readonly [string, string])[] => [
   [tr('Before the Embers Fade', 'قبل أن يخبو الجمر'), tr(`Win within ${clock(firstSeal)}.`, `انتصر قبل مرور ${clock(firstSeal)}.`)],
-  [tr('Every Hand', 'كلّ الأيدي'), tr('Win after deploying all three troop roles.', 'انتصر بعد أن ترسل الأنواع الثلاثة من الجنود.')],
+  [tr('Every Hand', 'الأنواع الثلاثة'), tr('Win after deploying all three troop roles.', 'انتصر بعد أن ترسل الأنواع الثلاثة من الجنود.')],
   [tr('A Steady Watch', 'حراسةٌ ثابتة'), tr('Win using at most one skill.', 'انتصر بمهارةٍ واحدة على الأكثر.')],
   [tr('A Moment of Stillness', 'لحظة سكون'), tr('Freeze at least three living enemies together, then win.', 'جمّد ثلاثة أعداء أحياء معاً على الأقلّ، ثم انتصر.')],
   [tr('Break the Gathering', 'فرِّق الجمع'), tr('Defeat at least three enemies with one meteor, then win.', 'اهزم ثلاثة أعداء على الأقلّ بنيزكٍ واحد، ثم انتصر.')],
