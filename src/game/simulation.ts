@@ -1,5 +1,6 @@
 import { createBattleOrders, earnMomentum, issueBattleOrder, activeBattleOrder, ORDER_EFFECTS } from './battle-orders.ts';
-import { chargerBattle, chargeTimes, releaseCharger, releaseSigns, signBattle, signHolds, actCharger, type ChargerHost } from './first-push.ts';
+import { SPOILS, STONES, stonesLeft, wavesJustBroken } from './stones.ts';
+import { chargerBattle, chargeTimes, releaseCharger, releaseSigns, SIGN_CHAPTERS, signBattle, signHolds, actCharger, type ChargerHost } from './first-push.ts';
 import { normalizeChronicle, chronicleEncounter, recordChronicleWin, type ChronicleAction } from './chronicle.ts';
 import { planChronicleAction } from './chronicle-actions.ts';
 import { createChronicleBattle, chronicleStartingFood, chronicleGateFactor, chronicleSpawn, toggleRally, chronicleDamage, chronicleBaseDamage, chronicleAfterHit, chronicleSkill, captainSkill, chronicleTick, chronicleOutcome, type ChronicleHost } from './chronicle-combat.ts';
@@ -255,7 +256,7 @@ export class Game implements GamePort {
     return missing > 0 ? status('food', missing, missing / foodRate(this.profile)) : status('available');
   }
 
-  private chargerHost(): ChargerHost { return { spawnCharger: sign => this.spawn('enemy', sign === 'draw' ? 1 : 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => { this.events.push(e); if (e.outcome === 'stopped' && this.state.lateCharges) { this.state.stats.kills++; this.reward(Math.round(150 * (1 + this.profile.enemyAge * 0.25)), e.x); } } }; }   // a charger the held line stops pays as a kill (later chapters)
+  private chargerHost(): ChargerHost { return { spawnCharger: sign => this.spawn('enemy', sign === 'draw' ? 1 : 2) ? this.state.units[this.state.units.length - 1] : undefined, emit: e => { this.events.push(e); if (e.outcome === 'stopped') this.takeStone(); if (e.outcome === 'stopped' && this.state.lateCharges) { this.state.stats.kills++; this.reward(Math.round(150 * (1 + this.profile.enemyAge * 0.25)), e.x); } } }; }   // a charger the held line stops pays as a kill (later chapters)
   private spawn(side: Side, kind: UnitKind): boolean {
     if (this.state.units.filter(unit => unit.side === side && unit.hp > 0).length >= 60) return false;
     const spot = spawnSpot(this.state.units, side, side === 'player' ? this.playerLane : this.enemyLane);
@@ -326,7 +327,8 @@ export class Game implements GamePort {
     const deferChronicleWin=this.state.chronicle?.enabled===true&&chronicleOutcome(this.profile,this.state)==='won';
     if (this.checkEnd(deferChronicleWin)) return;
     while (this.state.wave < this.encounter.waves.length && this.state.time + 1e-9 >= this.encounter.waves[this.state.wave].time) this.state.wave++;
-    this.releaseScheduledSpawns(); if (signBattle(this.profile, this.state)) releaseSigns(this.state, this.chargerHost(), this.profile.wins + (this.profile.lossStreak ?? 0)); else if (!this.state.dusk) { const times = chargeTimes(this.profile); if (times.length) { this.state.lateCharges = !chargerBattle(this.profile); releaseCharger(this.state, this.chargerHost(), times); } }
+    this.releaseScheduledSpawns(); if (signBattle(this.profile, this.state) && this.profile.enemyAge > 0) this.state.stones ??= { broken: [] };
+    if (signBattle(this.profile, this.state)) releaseSigns(this.state, this.chargerHost(), this.profile.wins + (this.profile.lossStreak ?? 0), this.profile.enemyAge > 0 ? SIGN_CHAPTERS.share * 180 * 1.65 ** this.profile.age : undefined); else if (!this.state.dusk) { const times = chargeTimes(this.profile); if (times.length) { this.state.lateCharges = !chargerBattle(this.profile); releaseCharger(this.state, this.chargerHost(), times); } }
 
     // Front bodies move first so the spacing check sees their new positions.
     const actors = [...this.state.units].sort((a, b) => a.side === b.side ? ((a.side === 'player' ? b.x - a.x : a.x - b.x) || a.id - b.id) : (a.side === 'player' ? -1 : 1));
@@ -335,12 +337,14 @@ export class Game implements GamePort {
       if (this.actUnit(unit, dt) && this.checkEnd(deferChronicleWin)) break;
     }
     this.state.units = this.state.units.filter(u => u.hp > 0);
-    if(this.state.phase==='running')this.checkEnd();
+    if(this.state.phase==='running'){for(const _ of wavesJustBroken(this.state,this.schedule,this.nextSpawn))this.takeStone();this.checkEnd();}
   }
+  /** One stone off the enemy gate; it pays like any blow on it. */
+  private takeStone(): void { if (!this.state.stones || this.state.phase !== 'running') return; this.hurtBase('player', this.state.enemyMaxHp / STONES); this.state.food = Math.min(99, this.state.food + SPOILS.bread); this.events.push({ type: 'stone', x: 910, amount: stonesLeft(this.state) }); }
 
   private releaseScheduledSpawns(): void {
     while (this.nextSpawn < this.schedule.length && this.state.time + 1e-9 >= this.schedule[this.nextSpawn].time) {
-      this.spawn('enemy', this.schedule[this.nextSpawn].kind);
+      if (this.spawn('enemy', this.schedule[this.nextSpawn].kind)) this.state.units[this.state.units.length - 1].wave = this.schedule[this.nextSpawn].waveIndex;
       // Rejected arrivals are finite attempts, never deferred until capacity frees.
       this.nextSpawn++;
     }  }

@@ -38,8 +38,11 @@ export interface ChargerHost { spawnCharger(sign?: Sign): Unit | undefined; emit
  */
 export type Sign = 'run' | 'draw';
 export const SIGNS = { times: [8, 15, 22, 29], rest: 2, reread: 7, wait: 40, ready: 3, draw: 6, speed: 160, share: 0.5 } as const;
+/** After battle 1 some signs come in pairs: a rider before his gate and a thrower up on it, together. The rider strikes first, so he is answered first. */
+const LATE_ORDER: readonly (readonly (Sign | 'pair')[])[] = [['run', 'draw', 'pair', 'run'], ['draw', 'run', 'pair', 'draw'], ['run', 'pair', 'draw', 'pair'], ['draw', 'pair', 'run', 'pair']];
+export const PAIR = { on: true, /** seconds the thrower of a pair gives from the moment both show */ draw: 9 };
 const SIGN_ORDER: readonly (readonly Sign[])[] = [['run', 'draw', 'draw', 'run'], ['draw', 'run', 'run', 'draw'], ['run', 'draw', 'run', 'draw'], ['draw', 'run', 'draw', 'run']];
-export interface SignState { sent: number; order: number; next: number; now?: Sign; answered?: boolean; held?: number; /** every second waited in this battle, so the field keeps breathing */ waited?: number; until: number; lastBlow?: { kind: Sign; at: number } }
+export interface SignState { sent: number; order: number; next: number; now?: Sign; answered?: boolean; held?: number; /** every second waited in this battle, so the field keeps breathing */ waited?: number; until: number; lastBlow?: { kind: Sign; at: number }; /** gate lost by a miss after battle 1, in points */ miss?: number; /** the thrower of a pair, up on his gate while the rider is answered */ behind?: { id: number; until: number } }
 /** The sign the player can see and answer now, or null. */
 export function signShown(state: Readonly<BattleState>): Sign | null { return state.phase === 'running' && state.signs?.now ? state.signs.now : null; }
 /**
@@ -59,7 +62,7 @@ export function signWaiting(state: Readonly<BattleState>): Sign | null {
   return s?.now && !s.answered && !!s.held && s.held <= SIGNS.wait ? s.now : null;
 }
 /** The last chapter that speaks in signs (0: battle 1 only). On trial for battle 2: scripts/qa-gate/wave-trial.ts, 2026-12-24. */
-export const SIGN_CHAPTERS = { last: 0 };
+export const SIGN_CHAPTERS = { last: 0, /** gate lost by a missed sign after battle 1, as a share of the gate before any upgrade: a stronger gate forgives more */ share: 0.34, /** how far the line must have come to drive a thrower off his gate */ reach: 500 };
 export const setSignChapters = (o: Partial<typeof SIGN_CHAPTERS>) => Object.assign(SIGN_CHAPTERS, o);
 /** A chapter of the first timeline as a siege that speaks in signs. */
 export function signBattle(p: { readonly enemyAge: number; readonly timeline: number }, state: Readonly<BattleState>): boolean {
@@ -68,18 +71,24 @@ export function signBattle(p: { readonly enemyAge: number; readonly timeline: nu
 function settleSign(state: BattleState, unit: Unit, host: ChargerHost, outcome: 'stopped' | 'struck'): void {
   const signs = state.signs!, kind = signs.now!;
   if (outcome === 'struck') {
-    const first = !state.stats.chargerStrikes, amount = Math.min(first ? state.playerHp - 1 : state.playerHp, Math.round(state.playerMaxHp * SIGNS.share));
+    const first = !state.stats.chargerStrikes, amount = Math.min(first ? state.playerHp - 1 : state.playerHp, Math.round(signs.miss ?? state.playerMaxHp * SIGNS.share));
     state.playerHp -= amount; state.stats.gateDamageTaken += amount; state.stats.damageTaken += amount;
     state.stats.chargerStrikes = (state.stats.chargerStrikes ?? 0) + 1; signs.lastBlow = { kind, at: state.time };
     host.emit({ type: 'charger', outcome, sign: kind, x: 90, lane: unit.lane, amount });
   } else host.emit({ type: 'charger', outcome, sign: kind, x: unit.x, lane: unit.lane });
   if (state.orders) state.orders.until = Math.min(state.orders.until, state.time); // the order was for this sign; the next asks again
-  unit.hp = 0; signs.now = undefined; signs.next = state.time + (outcome === 'struck' ? SIGNS.reread : SIGNS.rest);
+  unit.hp = 0;
+  if (signs.behind && signs.behind.id !== unit.id) { // the rider of a pair is settled, one way or the other: now his thrower
+    signs.now = 'draw'; signs.answered = false; signs.held = 0; signs.until = Math.max(signs.behind.until, state.time + SIGNS.ready); signs.behind = undefined;
+    if (state.orders) state.orders.charge = Math.max(state.orders.charge, ORDER_COST);
+    return;
+  }
+  signs.now = undefined; signs.next = state.time + (outcome === 'struck' ? SIGNS.reread : SIGNS.rest);
   if (outcome === 'struck') signs.sent--; // the same sign comes back, so what the blow taught is used at once
 }
 /** Shows the next sign when the last is settled and its time has come. `tries` turns the order. */
-export function releaseSigns(state: BattleState, host: ChargerHost, tries: number): void {
-  const signs = state.signs ??= { sent: 0, order: Math.abs(Math.floor(tries)) % SIGN_ORDER.length, next: 0, until: 0 };
+export function releaseSigns(state: BattleState, host: ChargerHost, tries: number, miss?: number): void {
+  const signs = state.signs ??= { sent: 0, order: Math.abs(Math.floor(tries)) % SIGN_ORDER.length, next: 0, until: 0, miss };
   if (signs.now) {
     // The answer lasts until its sign is settled, and a frozen sign's clock waits with it.
     if (signs.answered && state.orders?.active) state.orders.until = Math.max(state.orders.until, state.time + 0.5);
@@ -87,8 +96,10 @@ export function releaseSigns(state: BattleState, host: ChargerHost, tries: numbe
     return;
   }
   if (signs.sent >= SIGNS.times.length || state.time + 1e-9 < Math.max(signs.next, SIGNS.times[signs.sent])) return;
-  const kind = SIGN_ORDER[signs.order][signs.sent], unit = host.spawnCharger(kind);
-  if (!unit) return;
+  const asked = miss !== undefined && PAIR.on ? LATE_ORDER[signs.order][signs.sent] : SIGN_ORDER[signs.order][signs.sent], pair = asked === 'pair', kind: Sign = pair ? 'run' : asked;
+  if (pair) { const thrower = host.spawnCharger('draw'); if (!thrower) return; thrower.charger = true; thrower.sign = 'draw'; signs.behind = { id: thrower.id, until: state.time + PAIR.draw }; }
+  const unit = host.spawnCharger(kind);
+  if (!unit) { signs.behind = undefined; return; }
   signs.sent++; signs.now = kind; signs.answered = false; signs.held = 0; signs.until = state.time + (kind === 'run' ? SIGNS.ready : SIGNS.draw);
   if (kind === 'run') { unit.x = Math.min(unit.x, 735); unit.lane = 2; } // in front of his gate, on the near lane, in plain sight
   unit.charger = true; unit.sign = kind; state.chargerReleased = true;
@@ -97,9 +108,11 @@ export function releaseSigns(state: BattleState, host: ChargerHost, tries: numbe
 }
 function actSign(state: BattleState, unit: Unit, dt: number, host: ChargerHost): void {
   const order = activeBattleOrder(state, state.time), signs = state.signs!, line = state.units.filter(o => o.side === 'player' && o.hp > 0);
+  if (signs.behind?.id === unit.id) return; // he waits up there while the rider comes
   if (unit.sign === 'draw') {
     // A beat for the line to start moving; then the thrower climbs down.
-    if (order === 'advance' && line.length && state.time >= signs.until - SIGNS.draw + 1) settleSign(state, unit, host, 'stopped');
+    const near = signs.miss === undefined ? line.length > 0 : line.some(o => o.x >= SIGN_CHAPTERS.reach); // after battle 1 somebody has to get there
+    if (order === 'advance' && near && state.time >= signs.until - SIGNS.draw + 1) settleSign(state, unit, host, 'stopped');
     else if (state.time >= signs.until) settleSign(state, unit, host, 'struck');
     return;
   }

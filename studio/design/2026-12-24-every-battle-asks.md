@@ -1,5 +1,5 @@
 # Every battle asks (turn 2, 2026-12-24; began as "ground that is won and kept")
-State: three ways tried as rules over the real battle. (c) chosen, nothing in the game yet. Source: three blind players of 12:52 (`studio/play/2026-12-24-said.md`), `scripts/qa-gate/where-the-fight-is.ts`, `scripts/qa-gate/ground-trial.ts`.
+State: (c) chosen and built as a rule, switched off (`SIGN_CHAPTERS.last`). Next: how it looks, in plain shapes, and three new players. Source: three blind players of 12:52 (`studio/play/2026-12-24-said.md`), `scripts/qa-gate/where-the-fight-is.ts`, `scripts/qa-gate/ground-trial.ts`.
 Met at: `studio/play/2026-12-24-09-46.md`, 90 s, the second battle.
 Proof, one fact: 3 of 3 new players say, for one sign of battle 2, what they saw and why they answered as they did, with no banner naming the button.
 
@@ -35,32 +35,37 @@ The rule goes to plain shapes with three players for the mark. The order that is
 | won today | no coins | 490 coins spent on archer, bread, gate | 463 coins on bread and gate |
 |---|---|---|---|
 | sends only | 0% | 0% | 38% |
-| Hold at every chance | 0% | 59% | 100% |
-| Advance at every chance | 0% | 19% | 94% |
-| reads what comes | 0% | 0% | 38%, the same as sending only |
+| Hold every time it lights | 0% | 59% | 100% |
+| Advance every time it lights | 0% | 19% | 94% |
+| reads what comes, never wrong | 0% | 1% | 87% |
 
-**Root cause.** Battle 1 speaks in signs: a rider lifts his mace, a thrower climbs the gate, and reading decides (blind 0%, right 3 times in 4 64%, always right 100%). Battle 2 has no signs. What was bought decides it, and one order pressed again and again; reading adds nothing. The player who had upgraded called it
-hard to lose, the two who had not met a wall. The game teaches reading in its first minute and never asks for it again. (My first table said "nobody can win battle 2". That was the simulation without coins; a player arrives with about 490.)
+**Root cause.** Battle 1 speaks in signs: a rider lifts his mace, a thrower climbs the gate, and reading decides (one order always 0%, right 3 times in 4 64%, always right 100%). Battle 2 has one rider at 22 seconds and no signs. What was bought decides it, and after that one order pressed
+whenever it lights: that beats a perfect reader in every column. The game teaches reading in its first minute and rewards not reading ever after. (Two versions of this paragraph were wrong today: "nobody can win battle 2" came from a simulation without coins, "reading adds nothing" from reading hands that a slip in the script
+never let act. The advisor found the second.)
 
-**(c), chosen: every battle asks, and one rule marks it.** *Whatever you stop, a rider, a thrower or a whole wave, takes one stone off their gate. Seven stones.* A sign answered wrong takes half of ours, as in battle 1.
+**(c), chosen: every battle asks, and one rule marks it.** *Whatever you stop, a rider, a thrower or a whole wave, takes one stone off their gate. Seven stones.* A sign answered wrong takes a third of ours.
 
-| won, battle 2, seven stones, sixty fights a hand | no coins | 490 spent | 463 on bread and gate |
+The outside judge on (c) (Gemini, before it was built): "your guards are wallpaper". Taken: Hold needs somebody at the line, as before; a thrower is driven off only when the line has come to the middle of the road. "Coins should buy margins that pay only on a correct read". Taken: a miss costs a fixed
+third of a gate without upgrades, so a stronger gate forgives more. And each stone that falls brings three loaves: without them everything hung on a free bread button one player of three ever pressed (slow hand 12% and not 68%).
+
+| won, battle 2 as built (hands of `tests/every-battle-asks-2026-12-24.test.ts`, 100 fights each, guards only) | no upgrade | one gate level (40 coins) | bread 4, gate 2 (463 coins) |
 |---|---|---|---|
-| sends only, or one order always | 0% | 0% | 0% |
-| guesses | 15% | 20% | 22% |
-| right 3 times in 4 | 55% | 60% | 62% |
-| right 9 times in 10 | 83% | 93% | 95% |
-| always right | 85% | 92% | 100% |
-| longest without a mark (always right) | 15 s | 13 s | 11 s |
+| sends only | 0% | 0% | 82% |
+| Hold every time | 0% | 0% | 0% |
+| Advance every time | 0% | 0% | 58% |
+| slow, 3 in 4 | 68% | 78% | 97% |
+| slow, 3 in 4, takes the free bread | 76% | 91% | 90% |
+| 9 in 10 | 95% | 97% | 100% |
 
-Reading decides, coins help. With signs alone coins did nothing (64% and 60%), with waves alone reading did nothing: that is why the rule counts both. Five and six stones: the waves hardly play, the fight ends at 30 s.
 - The banner names the button only in battle 1. From battle 2 the sign alone is shown, on the field.
-- Battle 2 brings one new sign, so it is not battle 1 again. To settle in the rough: a shield wall walks out, no order moves it, an archer sent in time does (the card just earned).
+- Battle 2 brings one new question, so it is not battle 1 again: **a pair**. A rider before his gate and a thrower up on it, together. The rider strikes first, so Hold, and then at once Advance. It needs no card from Camp: a player who never found the shop is not walled (first column). (First idea, a wall only an archer
+  breaks, dropped: the archer costs 150 coins.)
+- Battle 1 keeps its rule as it is: its gate falls when the four signs are answered and the line gets through. The stones start in battle 2, where they are the new thing to see.
 
 **/better.** Pro: teaches with one sign, tests with it, then twists it; never drops the verb the player just learned. Rawest: the frames where players stopped (099, 112) and the share of fights each hand wins. Method: one switch over the real battle, hands that err like people. Shown right by: 3 of 3 new players say what a sign in battle 2 asked of them, with no banner on screen.
 
-**Devil's advocate.** 1. "Four riddles with two answers is a quiz, not a battle": the strongest attack. A guesser wins 15 to 22%, so it is not a coin toss, but the troops must still matter: Hold needs somebody standing at the line, and the third sign needs the right card. If players say "I only pressed the lit button", (c) failed.
-2. "Reading the answer off the screen is not a puzzle (G3)": so the banner goes from battle 2; the sign is a body doing something, not a sentence. 3. "It hides the economy": coins lift a careful player from 83 to 95%, not a blind one from 0: that is what a paid game should do. But the pull to go shopping gets weaker, and the 2,500 for moving camp was already called a wall.
+**Devil's advocate.** 1. "Four riddles with two answers is a quiz, not a battle": the strongest attack. A guesser wins about a third, one order always wins nothing. The troops still matter: Hold needs somebody standing at the line, and broken waves are two or three of the seven stones. If players say "I only pressed the lit button", (c) failed.
+2. "Reading the answer off the screen is not a puzzle (G3)": so the banner goes from battle 2; the sign is a body doing something, not a sentence. 3. "It hides the economy": true of the first version, answered by the forgiving gate: 40 coins lift a slow player from 64 to 77% (before the loaves), and one order still wins nothing. The pull to go shopping still gets weaker while 2,500 for moving camp was already called a wall. Open, and the first thing to ask the three players: what would you buy, and why.
 4. "Hands in code are not people": the 3-of-4 hand is a guess at a person; only three players settle it.
 
 **Look back.** Not built. Kill rule: 3 of 3 cannot say what a sign asked, or 2 of 3 still stop in battle 2: out, and the redesign note is written.
