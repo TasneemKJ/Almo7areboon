@@ -138,7 +138,7 @@ test('Camp shows the smith only once a blade is home, as world objects: a forge 
   assert.doesNotMatch(html, /dialog|camp-focus/);
   Object.assign(g.profile, { lossStreak: 1, foodLevel: 0, coins: 10_000 });
   const cold = campSmithyHtml(g.profile);
-  assert.match(cold, /<span class="camp-smithy-plate">The fire waits<\/span>/); assert.match(cold, /aria-label="[^"]*The fire waits\. Bread first, then iron\./);
+  assert.match(cold, /<span class="camp-smithy-plate">Bread first<\/span>/); assert.match(cold, /aria-label="[^"]*Bread first, then iron\./); // 2026-12-24: "the fire waits" told a player nothing
   const camp = readFileSync(new URL('../src/ui/camp-screen.ts', import.meta.url), 'utf8');
   assert.match(camp, /\$\{campSmithyHtml\(p\)\}/);
 });
