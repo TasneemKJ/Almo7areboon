@@ -10,6 +10,8 @@
   - [x] Change 2, 2026-12-24: the goal is near. After the first win the camp says "the storehouse, 0 of 5 improvements", then the gate, 0 of 2: the steps that win battle 2 by the rules' own simulation; the move for 2,500 comes after, or when it is in hand. (3 of 3 players: "2,500 coins is a wall, not a want".)
   - [x] Small, same day: one pair of orders (no second label on the gates); the waiting line says the fight stands still; a late tap on a card presses no result button (650 ms).
   - [-] The fight larger than a strip: waits; it changes the look of the field, so the owner sees it first.
+  - [x] One name for the storehouse (المخزن), in battle as in camp: three players, both rounds. `tests/one-name-for-the-storehouse-2026-12-24.test.ts`.
+  - [-] Kept: the warning of a weak gate with nobody near (deliberate, tests say so); the two-tap purchase (one player).
   - [ ] Change 3: after a loss the one who broke the gate and the broken gate stay in sight.
   - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.
   - [ ] Then three buyers, the sheet, the card, the pull request.

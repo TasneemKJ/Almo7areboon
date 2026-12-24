@@ -49,9 +49,9 @@ test('actual physical field retains canonical danger before piling food and firs
  }
 });
 
-test('actual field names Supplies and Food Drop when it is the canonical alternative to waiting',()=>{
+test('actual field names the storehouse and Food Drop when it is the canonical alternative to waiting',()=>{
  const h=harness();h.g.state.food=0;h.g.state.time=4;h.g.state.units=h.g.state.units.slice(0,2);h.update();
- assert.match(h.cue.textContent,/Supplies.*Food Drop.*10.*once per battle.*wait \d+s/);
+ assert.match(h.cue.textContent,/storehouse.*Food Drop.*10.*once per battle.*wait \d+s/);
  h.g.state.skillsUsed.push('food');h.update();assert.doesNotMatch(h.cue.textContent,/Food Drop/);
  h.g.state.skillsUsed=[];h.g.profile.chronicle={...h.g.profile.chronicle!,enabled:true,captain:'gatekeeper'};h.update();
  assert.doesNotMatch(h.cue.textContent,/Food Drop/);
