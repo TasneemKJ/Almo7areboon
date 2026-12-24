@@ -143,7 +143,7 @@ export function createFieldController(root:HTMLElement){
    // Gather lives on your own camp (the gate shelter on the left), where the gathered company waits.
    {const size=Math.max(64,Math.min(116,108*arena.scale)),height=Math.max(64,Math.min(116,100*arena.scale)),left=Math.max(0,70*arena.scale-size/2),top=Math.max(0,(arena.groundY+28)*arena.scale-height);place(standard,{x:left,y:top,width:size,height});}
    syncBanner(banner,plan.banner,s,running);
-   standard.hidden=!running||!s.chronicle?.enabled||s.stats.deployed===0||asked;
+   standard.hidden=!running||!s.chronicle?.enabled||s.stats.deployed===0||asked||!!s.stones;
    standard.setAttribute('aria-disabled',String(s.paused));standard.setAttribute('aria-pressed',String(s.chronicle?.rally??false));
    const rally=s.chronicle?.rally?tr(`Release ${s.chronicle.gathered.length} gathered troops`,`أطلق الجند المجتمعين (${s.chronicle.gathered.length})`):tr('Gather newly deployed troops at your camp','اجمع الجند الجدد عند مخيّمك');
    standard.setAttribute('aria-label',rally);textIfChanged(standard.querySelector<HTMLElement>('span')!,s.chronicle?.rally?tr(`Release ${s.chronicle.gathered.length}/6`,`أطلق ${s.chronicle.gathered.length}/6`):tr('Gather','اجمع'));
@@ -183,7 +183,7 @@ export function createFieldController(root:HTMLElement){
    if(food.getAttribute('aria-label')!==readout.label)food.setAttribute('aria-label',readout.label);food.classList.toggle('full',readout.full);
    goal.hidden=!running||context.hidden===false;
    if(running){
-    textIfChanged(goal,fieldGoalSummary(p.coins,s.playerHp,s.playerMaxHp,s.enemyHp,s.enemyMaxHp));
+    textIfChanged(goal,fieldGoalSummary(p.coins,s.playerHp,s.playerMaxHp,s.enemyHp,s.enemyMaxHp,!!s.stones));
     const gateState=fieldGateState(s.playerHp,s.playerMaxHp);if(goal.dataset.gate!==gateState)goal.dataset.gate = fieldGateState(s.playerHp,s.playerMaxHp);
    }
   },

@@ -81,6 +81,8 @@
 /* The gates hug the screen edges: each label grows inward from its own gate's outer edge, never off-screen. */
 .gate-hit[data-field-gate="hold"] .world-target-name{left:0;right:auto;transform:none}
 .gate-hit[data-field-gate="advance"] .world-target-name{left:auto;right:0;transform:none}
+/* One pair of orders on the screen: the lit planks below. An asked gate still takes a tap, without a second label. */
+.gate-hit.asked .world-target-name{display:none}
 @media(forced-colors:active){
  .gate-hit.order-ready .world-target-name,.gate-hit[aria-pressed="true"] .world-target-name{
   background:Canvas;color:CanvasText;border:1px solid Highlight}

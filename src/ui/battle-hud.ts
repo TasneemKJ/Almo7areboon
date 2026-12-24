@@ -1,5 +1,5 @@
 import { blowTold, chargerAhead, chargerHoldDue } from '../game/first-push.ts';
-import { signLesson } from './first-battle.ts';
+import { signBlow, signLesson } from './first-battle.ts';
 import { CAPTAINS, type MissionObjective } from '../game/chronicle.ts';
 import { ERAS, foodRate, foodUpgradeCost, unlockCost } from '../game/data.ts';
 import { compactNumber } from '../game/format.ts';
@@ -90,7 +90,7 @@ export function battleGuidance(profile: Profile, state: BattleState, preview?: W
   if (state.phase === 'lost') return `${tr('Your coins are safe.','نقودك في أمان.')} ${masteryAdvice(profile,state)}`;
   if (state.paused) return tr('Battle paused. Resume to deploy your army.', 'المعركة متوقّفة. تابع لترسل جيشك.');
   // Battle 1's signs (first-push.ts): the scene shows the threat; the order that answers it is named only after its blow.
-  const blow = blowTold(state); if (blow) return signLesson(blow);
+  const blow = blowTold(state); if (blow) return state.stones ? signBlow(blow, profile.enemyAge) : signLesson(blow);
   // A charger outranks the danger line: it names the cause and the fix (2026-12-09 critic: "a defeat I could not explain").
   if (!state.signs && chargerAhead(state)) return chargerHoldDue(state)
     ? tr('He nears your line. Tap Hold now to stop him.','يقترب من صفّك. انقر «اثبُت» الآن لتوقفه.')

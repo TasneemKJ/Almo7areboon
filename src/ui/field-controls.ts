@@ -9,10 +9,11 @@ export function fieldFoodReadout(food:number):{text:string;label:string;full:boo
 }
 
 /** The top pill: coins, then YOUR gate, then the enemy's, each named (2026-12-08: an unnamed "Gate" read as the player's own). */
-export function fieldGoalSummary(coins:number,playerHp:number,playerMaxHp:number,enemyHp:number,enemyMaxHp:number):string {
+export function fieldGoalSummary(coins:number,playerHp:number,playerMaxHp:number,enemyHp:number,enemyMaxHp:number,stones=false):string {
  const ratio=(hp:number,max:number)=>`${Math.max(0,Math.ceil(hp))}/${Math.max(1,Math.ceil(max))}`;
  const own=ratio(playerHp,playerMaxHp),foe=ratio(enemyHp,enemyMaxHp);
  const wholeCoins=Math.max(0,Math.floor(coins)), coinText=wholeCoins>=10000?compactNumber(wholeCoins):String(wholeCoins);
+ if(stones)return tr(`Coins ${coinText}`,`النقود \u2066${coinText}\u2069`); // both gates show their own strength on the field
  return tr(`Coins ${coinText} · Your gate ${own} · Enemy ${foe}`,`النقود \u2066${coinText}\u2069 · بوّابتك \u2066${own}\u2069 · العدوّ \u2066${foe}\u2069`);
 }
 

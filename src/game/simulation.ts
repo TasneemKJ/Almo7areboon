@@ -328,7 +328,7 @@ export class Game implements GamePort {
     if (this.checkEnd(deferChronicleWin)) return;
     while (this.state.wave < this.encounter.waves.length && this.state.time + 1e-9 >= this.encounter.waves[this.state.wave].time) this.state.wave++;
     this.releaseScheduledSpawns(); if (signBattle(this.profile, this.state) && this.profile.enemyAge > 0) this.state.stones ??= { broken: [] };
-    if (signBattle(this.profile, this.state)) releaseSigns(this.state, this.chargerHost(), this.profile.wins + (this.profile.lossStreak ?? 0), this.profile.enemyAge > 0 ? SIGN_CHAPTERS.share * 180 * 1.65 ** this.profile.age : undefined); else if (!this.state.dusk) { const times = chargeTimes(this.profile); if (times.length) { this.state.lateCharges = !chargerBattle(this.profile); releaseCharger(this.state, this.chargerHost(), times); } }
+    if (signBattle(this.profile, this.state)) releaseSigns(this.state, this.chargerHost(), this.profile.wins + (this.profile.lossStreak ?? 0), this.profile.enemyAge > 0 ? SIGN_CHAPTERS.share * 180 * 1.65 ** this.profile.age * (1 + this.profile.baseLevel * 0.2) : undefined); else if (!this.state.dusk) { const times = chargeTimes(this.profile); if (times.length) { this.state.lateCharges = !chargerBattle(this.profile); releaseCharger(this.state, this.chargerHost(), times); } }
 
     // Front bodies move first so the spacing check sees their new positions.
     const actors = [...this.state.units].sort((a, b) => a.side === b.side ? ((a.side === 'player' ? b.x - a.x : a.x - b.x) || a.id - b.id) : (a.side === 'player' ? -1 : 1));

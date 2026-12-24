@@ -8,7 +8,7 @@ import {characterGesture} from './character-gesture.ts';
 import {hitReaction} from './combat-choreography.ts';
 import {orderSurge} from './order-surge.ts';
 import {activeBattleOrder} from '../game/battle-orders.ts';
-import {SIGNS} from '../game/first-push.ts';
+import {PAIR,SIGNS} from '../game/first-push.ts';
 import {paintFrost} from './frost-release.ts';
 import {sideRing,sideTint} from './side-identity.ts';
 import {restTone,toneTroop} from './enemy-gate-texture.ts';
@@ -22,6 +22,8 @@ import {stillReaction,xAt,type ImageOrFallback,type TroopView} from './battlefie
 
 type G=Phaser.GameObjects.Graphics;
 /** Where a sign's thrower stands on the enemy gate, and the stone in his raised hand (art px). */
+/** From battle 2 on the rider of a sign stands this much nearer to us, on the empty edge of the road, clear of the crowd. */
+export const RIDER_FORWARD=24;
 export const SIGN_THROWER={x:372,lift:64,tip:-9,tipUp:34};
 
 /** Everything a troop sprite needs to be posed for one frame. */
@@ -99,7 +101,7 @@ export function updateTroopViews(c:TroopViewContext):void {
   ids.add(unit.id);let view=units.get(unit.id);
   const s0=host.game.state,alive=s0.time+(s0.signs?.waited??0),signs=unit.sign?s0.signs:undefined,up=unit.sign==='draw',readying=!!signs&&(up||s0.time<signs.until);
   // The thrower of a sign stands on his gate (first-push.ts); the rider waits before it.
-  const x=up?SIGN_THROWER.x:xAt(unit.x),y=up?host.layout().groundY-SIGN_THROWER.lift:host.yAt(unit.lane)+rankStagger(unit.id),frozen=unit.side==='enemy'&&host.game.state.freezeUntil>host.game.state.time;
+  const x=up?SIGN_THROWER.x:xAt(unit.x),y=up?host.layout().groundY-SIGN_THROWER.lift:host.yAt(unit.lane)+rankStagger(unit.id)+(unit.sign==='run'&&s0.stones?RIDER_FORWARD:0),frozen=unit.side==='enemy'&&host.game.state.freezeUntil>host.game.state.time;
   if(!view){const body=sprite(unit.age,unit.kind,unit.side);layers.armyLayer.add(body);view={body,x,renderX:x,moveUntil:0,y,lane:unit.lane,side:unit.side,dustAt:0};units.set(unit.id,view);}
   const stepped=Math.abs(view.x-x)>.001;
   if(stepped&&!unit.attacking)view.moveUntil=host.game.state.time+.09;
@@ -110,7 +112,7 @@ export function updateTroopViews(c:TroopViewContext):void {
   const perspective=lanePresentation(unit.lane,unit.kind),scale=troopScale(unit.kind,unit.lane)*(unit.storyBoss?1.35:1);
   const direction=unit.side==='player'?1:-1;
   const interval=ERAS[unit.age]?.units[unit.kind]?.interval??1;
-  const wind=signs?Math.max(0,Math.min(1,1-(signs.until-s0.time)/(up?SIGNS.draw:SIGNS.ready))):0;
+  const waits=!!signs&&signs.behind?.id===unit.id,wind=signs?Math.max(0,Math.min(1,1-((waits?signs.behind!.until:signs.until)-s0.time)/(waits?PAIR.draw:up?SIGNS.draw:SIGNS.ready))):0;
   const attackProgress=readying?(up?.62+.2*wind:.62+.38*wind):unit.attacking?1-Math.max(0,Math.min(1,unit.attackTimer/Math.max(.1,interval))):undefined;
   const pose=troopPose(alive+unit.id*.17,moving,unit.attacking||readying,host.reduce()||frozen,attackProgress,unit.kind);
   const gesture=characterGesture(unit.kind,alive+unit.id*.17,moving,unit.attacking,host.reduce()||frozen);

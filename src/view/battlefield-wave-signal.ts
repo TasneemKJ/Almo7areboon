@@ -12,7 +12,7 @@ export function paintWaveSignal(host:ArmyHost,arrivalSignal:Phaser.GameObjects.G
   const frame=host.waveArrival();if(!frame)return;
   const plan=waveArrivalRenderPlan(groundY),report=paintWaveArrival(graphics,frame,plan);
   graphics.setDepth(plan.depth);
-  if(effects&&frame.number>=2&&frame.nextIn<=2.5&&!host.game.state.paused&&announcedWave.get(host.game.state)!==frame.number){
+  if(effects&&!host.game.state.stones&&frame.number>=2&&frame.nextIn<=2.5&&!host.game.state.paused&&announcedWave.get(host.game.state)!==frame.number){
    announcedWave.set(host.game.state,frame.number);
    const label=frame.intent==='volley'?tr('VOLLEY','وابل رماية'):frame.intent==='bulwark'?tr('BULWARK','طليعة ثقيلة'):tr('RUSH','غارة سريعة');
    const color=frame.intent==='volley'?'#ffe09c':frame.intent==='bulwark'?'#b8e8f5':'#ffb094';

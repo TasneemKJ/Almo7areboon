@@ -61,8 +61,8 @@ export function signWaiting(state: Readonly<BattleState>): Sign | null {
   const s = state.signs;
   return s?.now && !s.answered && !!s.held && s.held <= SIGNS.wait ? s.now : null;
 }
-/** The last chapter that speaks in signs (0: battle 1 only). On trial for battle 2: scripts/qa-gate/wave-trial.ts, 2026-12-24. */
-export const SIGN_CHAPTERS = { last: 0, /** gate lost by a missed sign after battle 1, as a share of the gate before any upgrade: a stronger gate forgives more */ share: 0.34, /** how far the line must have come to drive a thrower off his gate */ reach: 500 };
+/** The last chapter that speaks in signs (0: battle 1 only), scripts/qa-gate/wave-trial.ts, 2026-12-24. */
+export const SIGN_CHAPTERS = { last: 1, /** gate lost by a missed sign after battle 1, as a share of the gate before any upgrade: a stronger gate forgives more */ share: 0.34, /** how far the line must have come to drive a thrower off his gate */ reach: 500, /** seconds he keeps his head down at most before he climbs down anyway */ patience: 12 };
 export const setSignChapters = (o: Partial<typeof SIGN_CHAPTERS>) => Object.assign(SIGN_CHAPTERS, o);
 /** A chapter of the first timeline as a siege that speaks in signs. */
 export function signBattle(p: { readonly enemyAge: number; readonly timeline: number }, state: Readonly<BattleState>): boolean {
@@ -112,8 +112,9 @@ function actSign(state: BattleState, unit: Unit, dt: number, host: ChargerHost):
   if (unit.sign === 'draw') {
     // A beat for the line to start moving; then the thrower climbs down.
     const near = signs.miss === undefined ? line.length > 0 : line.some(o => o.x >= SIGN_CHAPTERS.reach); // after battle 1 somebody has to get there
-    if (order === 'advance' && near && state.time >= signs.until - SIGNS.draw + 1) settleSign(state, unit, host, 'stopped');
-    else if (state.time >= signs.until) settleSign(state, unit, host, 'struck');
+    if (order === 'advance' && line.length && (near && state.time >= signs.until - SIGNS.draw + 1 || state.time >= signs.until + SIGN_CHAPTERS.patience)) settleSign(state, unit, host, 'stopped');
+    // Answered right, he keeps his head down while a line is marching at him: a right answer is never struck for being far away (2026-12-24).
+    else if (state.time >= signs.until && !(signs.miss !== undefined && order === 'advance' && line.length)) settleSign(state, unit, host, 'struck');
     return;
   }
   if (state.time < signs.until) return;

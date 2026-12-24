@@ -20,7 +20,7 @@ import {createBattlefieldEffects} from './battlefield-effects.ts';
 import {createBattlefieldArmy} from './battlefield-army.ts';
 import {tr} from '../game/locale.ts';
 import {createBattlefieldAtmosphere} from './battlefield-atmosphere.ts';
-import {paintBaseDamage,paintHealthBars,paintOrders} from './battlefield-overlays.ts';
+import {paintBaseDamage,paintFallen,paintHealthBars,paintOrders,PILE_X,STONE_BLOCKS,type FallenStone} from './battlefield-overlays.ts';
 import {tint,xAt} from './battlefield-types.ts';
 import {SIGN_THROWER} from './battlefield-troop-paint.ts';
 import type {BattleState,GameEvent,GamePort,Side,Phase} from '../game/types';
@@ -83,6 +83,7 @@ class Battlefield extends Phaser.Scene {
   private ages='';
   private lastState:BattleState|null=null;
   private aftermath:{phase:'won'|'lost';at:number}|null=null;
+  private readonly fallen:FallenStone[]=[];
   private clock=0;
   private reduce=false;
   private failed=false;
@@ -217,7 +218,8 @@ class Battlefield extends Phaser.Scene {
    if(e.type==='charger'){
     // Battle 1's charger (game/first-push.ts): its run, the Hold that stops it, the blow on the gate.
     // A sign names the threat, never its answer; the thrower's words sit over the enemy gate.
-    const thrower=e.sign==='draw';
+    const thrower=e.sign==='draw',stones=!!game.state.stones; // from battle 2 the body is the sign: no word over it
+    if(stones&&e.outcome!=='struck'){if(e.outcome==='stopped'&&!thrower){this.effects.ring(x,y-10,0xa9dfdc,26);this.effects.emit(x,y-12,12,0xa9dfdc,true,.5,e.lane??1);}return;}
     if(e.outcome==='charging'){this.effects.floatText(xAt(Math.min(e.x??500,690)),thrower?this.layout.groundY-174:y-66,thrower?tr('A THROWER ON THE GATE','رامٍ فوق البوّابة'):e.sign?tr('A RIDER GETS READY','فارسٌ يتأهّب'):tr('HE RUNS FOR YOUR GATE','يندفع نحو بوّابتك'),'#f0b98a',false);if(thrower)return;this.effects.ring(x,y-10,0xf0b98a,22);return;}
     if(e.outcome==='stopped'&&thrower){this.effects.floatText(330,this.layout.groundY-118,tr('HE CLIMBS DOWN','نزل الرامي'),'#f0ce87',false);return;}
     if(e.outcome==='stopped'){this.effects.floatText(x,y-50,tr('STOPPED AT THE LINE','توقّف عند الصفّ'),'#a9dfdc',false);this.effects.ring(x,y-10,0xa9dfdc,26);this.effects.emit(x,y-12,12,0xa9dfdc,true,.5,e.lane??1);return;}
@@ -225,6 +227,7 @@ class Battlefield extends Phaser.Scene {
     else this.effects.baseImpact(x,this.layout.groundY-22,e.amount??0,true,'player',game.profile.age);
     this.effects.floatText(x+62,this.layout.groundY-122,tr('THE GATE SHAKES','اهتزّت البوّابة'),'#f0b98a',false);if(!this.reduce)this.effects.cameraKick(90,.002,2);return;
    }
+   if(e.type==='stone'){const left=e.amount??0,block=STONE_BLOCKS[Math.max(0,Math.min(STONE_BLOCKS.length-1,left))];this.effects.baseImpact(PILE_X+block.x,this.layout.groundY-block.y,0,true,'enemy',game.profile.enemyAge);this.effects.addTrauma(.35);this.fallen.push({x:PILE_X+block.x,y:this.layout.groundY+8-block.y,v:-150,w:block.w,h:block.h,spin:0,life:1.1});return;}
    if(e.type==='win'||e.type==='lose')this.aftermath={phase:e.type==='win'?'won':'lost',at:this.clock};
    if(e.type==='win'||e.type==='lose')this.effects.addTrauma(.85);
    if(e.storyCue){
@@ -320,7 +323,7 @@ class Battlefield extends Phaser.Scene {
     }else paintGateLanterns(this.lanternBody,this.lanternGlow,plan);
     this.lanternsLit=true;
    }else if(this.lanternsLit){this.lanternBody.clear();this.lanternGlow.clear();for(const img of this.lanternSprites)img.setVisible(false);this.lanternsLit=false;}
-   this.atmosphere.draw();paintBaseDamage(this.baseDamage,game,this.layout,this.clock,this.reduce,side=>this.effects.baseHit(side));this.army.draw(game.state.paused?0:dt);paintOrders(this.shadows,this.orderFrame,()=>this.game.canvas,this.reduce);paintHealthBars(this.bars,this.baseText,game,this.layout,lane=>this.yAt(lane),game.state.paused?0:dt);this.effects.step(game.state.paused?0:dt);onFrame();
+   this.atmosphere.draw();paintBaseDamage(this.baseDamage,game,this.layout,this.clock,this.reduce,side=>this.effects.baseHit(side));this.army.draw(game.state.paused?0:dt);paintOrders(this.shadows,this.orderFrame,()=>this.game.canvas,this.reduce);paintHealthBars(this.bars,this.baseText,game,this.layout,lane=>this.yAt(lane),game.state.paused?0:dt);if(this.fallen?.length)paintFallen(this.bars,this.fallen,this.layout.groundY+20,game.state.paused?0:dt,game.profile.enemyAge,this.reduce);this.effects.step(game.state.paused?0:dt);onFrame();
   }
 }
 
