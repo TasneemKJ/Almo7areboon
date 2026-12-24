@@ -12,7 +12,9 @@
   - [-] The fight larger than a strip: waits; it changes the look of the field, so the owner sees it first.
   - [x] One name for the storehouse (المخزن), in battle as in camp: three players, both rounds. `tests/one-name-for-the-storehouse-2026-12-24.test.ts`.
   - [-] Kept: the warning of a weak gate with nobody near (deliberate, tests say so); the two-tap purchase (one player).
-  - [ ] Change 3: after a loss the one who broke the gate and the broken gate stay in sight.
+  - [x] Change 3, 2026-12-24: both gates are painted behind every fighter. A third of the blows on a gate in battles 1 and 3, and 95% in battle 2, came from a man behind the painting; now 0% (`scripts/qa-gate/behind-gate.ts`, `studio/play/evidence/2026-12-24-turn-2/gates-behind-the-fighters.jpg`). Against: a back-row man now stands a few points in front of the wall's foot.
+  - [ ] A broken gate of its own picture for chapter 1: the fallen gate is the same painting darkened and reads as a dark box (2 of 3 players). Needs a generated picture, so the owner's yes.
+  - [ ] After a loss the one who broke the gate stays in sight.
   - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.
   - [ ] Then three buyers, the sheet, the card, the pull request.
 - [x] 2026-12-24 Words cut (owner: cringe free). Out: thirty village jokes, the saying about broken swords, the mood line under each chapter, the storyteller's line after the first win, "choose the moment to push".

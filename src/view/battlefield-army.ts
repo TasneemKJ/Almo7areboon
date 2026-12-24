@@ -64,7 +64,7 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
    if(host.game.state.phase==='ready'||host.game.state.phase==='running')host.clearAftermath();const aftermath=host.aftermath();
    let aftermathElapsed=aftermath?Math.max(0,host.clock()-aftermath.at):0;aftermathElapsed=Math.min(1.3,aftermathElapsed);
    const aftermathCounts={triumph:0,withdraw:0,roles:[0,0,0],maxForward:0,maxLift:0,maxAngle:0};
-   // A shared ground-plane sort lets rear-lane troops pass behind buildings.
+   // The only buildings on the road are the two gates the fighters strike: they are painted behind every row, so that nobody strikes from behind a painting.
    const breathe=host.reduce()?1:.9+.1*Math.sin(host.clock()*2.2);
    g.fillStyle(0x120b06,.32);
    g.fillEllipse(70,groundY+15,134,21);
@@ -74,11 +74,11 @@ export function createBattlefieldArmy(host:ArmyHost,layers:ArmyLayers,effects:Re
    const {playerHp,enemyHp}=host.game.state;
    if(playerHp>0){h.fillStyle(0xffd18a,.07*breathe);h.fillCircle(70,groundY-2,28);}
    if(enemyHp>0){h.fillStyle(0xff8a5b,.07*breathe);h.fillCircle(380,groundY-2,28);}
-   playerBase.setPosition(70,groundY+15).setDepth(groundY+12);
-   enemyBase.setPosition(380,groundY+15).setDepth(groundY+12);
+   playerBase.setPosition(70,groundY+15).setDepth(groundY-3);
+   enemyBase.setPosition(380,groundY+15).setDepth(groundY-3);
    showDark(playerBase,0,gateDark(playerHp,aftermathElapsed,host.reduce()));showDark(enemyBase,1,gateDark(enemyHp,aftermathElapsed,host.reduce()));
    paintWaveSignal(host,layers.arrivalSignal,groundY,effects);
-   layers.baseDamage.setDepth(groundY+12.1);
+   layers.baseDamage.setDepth(groundY-2.9);
    for(let lane=0;lane<3;lane++)layers.groundFx[lane].clear().setDepth(groundEffectDepth(groundY,lane,host.layout().laneGap));
    updateTroopViews({host,layers,effects,units,sprite,g,h,aftermath,aftermathElapsed,aftermathCounts,dt});
    // The dusk raid: raiders show only inside lamplight (game/dusk-raid.ts); outside a raid every view is whole.
