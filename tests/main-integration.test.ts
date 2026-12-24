@@ -51,7 +51,7 @@ import { moreGamesHtml } from '../src/ui/more-games-screen.ts';
 // Execute the app's actual functions with a clock and minimal DOM boundary; no browser/debug hooks.
 const source = mainSource();
 const ast = ts.createSourceFile('main.ts', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-const names = new Set(['openCounsel','buyCounsel','switchTab','showModal','syncCamp','showCampFocus','openRoad','returnToCamp','handleCampInput','playable', 'guardAction', 'action', 'persist', 'update', 'renderScreen', 'sessionPresentation', 'showResult', 'acquireSession', 'dismissModal', 'returnToChapters', 'clearPrestigeContext', 'openPrestige', 'refreshPrestige', 'returnFromPrestige', 'questSaveNotice', 'refreshQuestRecord', 'claimQuestRecord', 'showQuests', 'showSettings', 'showSaveRecovery', 'showMoreGames', 'preferenceNotice', 'showFieldPause', 'showLeaveBattle', 'leaveBattle', 'enterCamp', 'entryReady', 'syncEntry', 'enterWorld', 'showResultDetails', 'showHome', 'continueWithProvision', 'adoptRestoredGame', 'syncWeek', 'showStoryFollowUp', 'claimQuestRecord', 'routeDataAction']);
+const names = new Set(['openCounsel','fightAgain','beginBattle','buyCounsel','switchTab','showModal','syncCamp','showCampFocus','openRoad','returnToCamp','handleCampInput','playable', 'guardAction', 'action', 'persist', 'update', 'renderScreen', 'sessionPresentation', 'showResult', 'acquireSession', 'dismissModal', 'returnToChapters', 'clearPrestigeContext', 'openPrestige', 'refreshPrestige', 'returnFromPrestige', 'questSaveNotice', 'refreshQuestRecord', 'claimQuestRecord', 'showQuests', 'showSettings', 'showSaveRecovery', 'showMoreGames', 'preferenceNotice', 'showFieldPause', 'showLeaveBattle', 'leaveBattle', 'enterCamp', 'entryReady', 'syncEntry', 'enterWorld', 'showResultDetails', 'showHome', 'continueWithProvision', 'adoptRestoredGame', 'syncWeek', 'showStoryFollowUp', 'claimQuestRecord', 'routeDataAction']);
 const functions = flatStatements(ast).filter(node => ts.isFunctionDeclaration(node) && node.name && names.has(node.name.text));
 assert.equal(functions.length, names.size);
 const click=flatStatements(ast).find(node=>ts.isExpressionStatement(node)&&ts.isCallExpression(node.expression)&&node.expression.expression.getText(ast)==='lifetime.listen'&&node.expression.arguments[0]?.getText(ast)==='root'&&node.expression.arguments[1]?.getText(ast)==="'click'") as ts.ExpressionStatement;
@@ -129,9 +129,19 @@ test('Cards selection and purchase yield to invalid quantity, closed surface and
  const before=JSON.stringify(c.game.profile);h.foreign();h.cardSelect('10');h.clickData({pack:'1'});
  assert.equal(c.cardQuantity,1);assert.equal(c.modal,'session');assert.equal(JSON.stringify(c.game.profile),before);
 });
+// Three blind players of three pressed «اذهب إلى المعركة» on the road and stood in the camp again; "fight again" did the same (2026-12-24).
+test('"Go to battle" on the road and "Fight again" after a loss start the battle, broken swords or not',()=>{
+ const veteran=()=>{const p=defaultProfile();Object.assign(p,{played:true,wins:2,furthestBattle:1,enemyAge:1,coins:900});return p;};
+ const road=harness(),r=road.context;r.game=new Game(veteran());r.modal='battles';road.clickData({battle:'0'});
+ assert.equal(r.game.profile.enemyAge,0);assert.equal(r.game.state.phase,'running');assert.equal(r.root.dataset.fieldMode,'field');assert.equal(r.modal,null);
+ const h=harness(),c=h.context;c.game=new Game(veteran());c.game.dispatch({type:'start'});c.game.dispatch({type:'retreat'});c.modal='result';
+ c.game.profile.smithy={next:3,blades:[],field:[{id:1,chapter:1,kind:0,x:300,lane:1,lost:true},{id:2,chapter:1,kind:1,x:340,lane:0,lost:true}]};
+ h.clickData({command:'retry'});
+ assert.equal(c.game.state.phase,'running');assert.equal(c.root.dataset.fieldMode,'field');assert.equal(c.game.profile.smithy.blades.length,2);
+});
 test('rapid touch continuation cannot activate the navigation exposed under the result',()=>{
  const h=harness(),c=h.context;
- c.game.dispatch({type:'start'});c.game.dispatch({type:'retreat'});c.modal='result';
+ c.game.dispatch({type:'start'});c.game.state.enemyHp=0;c.game.step(1/60);c.game.drainEvents();assert.equal(c.game.state.phase,'won');c.modal='result'; // a victory goes back to the ready camp
  const touch={pointerType:'touch',clientX:200,clientY:720};
  h.clickData({command:'retry'},1,touch);
  assert.equal(c.modal,null);assert.equal(c.game.state.phase,'ready');
@@ -158,14 +168,14 @@ test('legacy touch-generated MouseEvents also protect a dismissed modal',()=>{
  h.clickData({tab:'cards'},1,touch);
  assert.equal(c.activeTab,'battle');
 });
-test('loss recovery opens chapter choice without selecting, buying or starting and ignores duplicate invocation',()=>{
+test('loss recovery opens chapter choice without selecting, buying or starting, ignores duplicate invocation, and its button starts the battle',()=>{
  const h=harness(),c=h.context;Object.assign(c.game.profile,{age:4,enemyAge:5,furthestBattle:5,coins:0,gems:0,chronicle:createChronicle(1,5)});
  c.game.dispatch({type:'start'});c.game.dispatch({type:'retreat'});c.modal='result';c.manualPaused=true;
  const before=JSON.stringify(c.game.profile);h.click('regroup-chapters');
  assert.equal(c.game.state.phase,'ready');assert.equal(c.modal,'battles');assert.equal(c.manualPaused,false);
  assert.equal(c.focusCommand,'choose-battle-4');assert.match(c.dialogHtml,/SUGGESTED REPLAY/);
  assert.equal(JSON.stringify(c.game.profile),before);h.click('regroup-chapters');assert.equal(JSON.stringify(c.game.profile),before);
- h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.game.state.phase,'ready');assert.equal(c.game.profile.coins,0);
+ h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.game.state.phase,'running');assert.equal(c.game.profile.coins,0);
 });
 test('recovery route rejects wrong phase and yields to ownership loss before or during retry persistence',()=>{
  for(const phase of ['ready','running','won'] as const){const h=harness(),c=h.context;Object.assign(c.game.profile,{enemyAge:2,furthestBattle:2,chronicle:createChronicle(1,2)});c.game.state.phase=phase;c.modal='result';const before=JSON.stringify([c.game.profile,c.game.state]);h.click('regroup-chapters');assert.equal(JSON.stringify([c.game.profile,c.game.state]),before);assert.equal(c.modal,'result');}
@@ -726,7 +736,7 @@ test('Temporary Camp actions never write and held results cannot borrow Camp own
 test('real readiness handoff admits deliberate chapter choice after loss recovery',()=>{
  const h=harness(),c=h.context;Object.assign(c.game.profile,{age:4,enemyAge:5,furthestBattle:5,chronicle:createChronicle(1,5)});c.game.dispatch({type:'start'});c.game.dispatch({type:'retreat'});c.modal='result';
  h.click('regroup-chapters');assert.equal(c.game.state.phase,'ready');assert.equal(c.campOwner?.kind,'advanced');assert.equal(c.modal,'battles');
- h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.modal,null);assert.equal(c.game.state.phase,'ready');
+ h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.modal,null);assert.equal(c.game.state.phase,'running');
 });
 test('Escape from actual advanced Evolution returns to ready Camp without mutation',()=>{
  const h=readyCamp(),c=h.context;h.clickData({campStation:'company'});h.click('camp-evolution');const before=JSON.stringify([c.game.profile,c.game.state]);
@@ -743,8 +753,8 @@ test('Camp save failure keeps a persistent warning outside the focused transacti
 });
 test('final receipt chapter-return owner admits a chapter choice and Escape without another payout',()=>{
  const h=settledHarness(5,1000,false),c=h.context;h.click('return-chapters');assert.equal(c.campOwner.kind,'advanced');const wallet=[c.game.profile.coins,c.game.profile.gems,c.game.profile.wins];
- h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.game.state.phase,'ready');assert.deepEqual([c.game.profile.coins,c.game.profile.gems,c.game.profile.wins],wallet);
- c.api.update(true);h.clickData({campStation:'journal'});assert.equal(c.modal,'battles');c.handleKey({key:'Escape',preventDefault(){}});assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');
+ h.clickData({battle:'4'});assert.equal(c.game.profile.enemyAge,4);assert.equal(c.game.state.phase,'running');assert.deepEqual([c.game.profile.coins,c.game.profile.gems,c.game.profile.wins],wallet);
+ c.game.state.enemyHp=0;c.game.step(1/60);c.game.drainEvents();c.modal='result';h.click('retry');assert.equal(c.game.state.phase,'ready');c.api.update(true);h.clickData({campStation:'journal'});assert.equal(c.modal,'battles');c.handleKey({key:'Escape',preventDefault(){}});assert.equal(c.modal,null);assert.equal(c.campOwner.kind,'root');
 });
 test('Camp expedition abandon reopens the real Storybook owner without trapping its controls',()=>{
  const h=readyCamp(),c=h.context;c.game.profile.chronicle=createChronicle(1,0);c.game.profile.chronicle.restoration=7;

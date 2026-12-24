@@ -7,7 +7,7 @@ import { isLegacyChoice, legacyEffects, prestigePreview } from './prestige.ts';
 import { advanceStatus, canRetry, createMastery, masteryAward } from './mastery.ts';
 import { spawnSpot } from './unit-movement.ts';
 import { beginDusk, DUSK_ACTIONS, duskEncounter, placeDuskLamp, settleDusk } from './dusk-raid.ts';
-import { dropBlades, leaveField, noteFall, smithAction, troopDef } from './smithy.ts';
+import { carryHome, dropBlades, leaveField, noteFall, smithAction, troopDef } from './smithy.ts';
 import { companyEncounter, encounterForAge, rallyLevel, rallyPower, RALLY_FOOD, STALEMATE_SECONDS, scheduledSpawns, type Encounter, type ScheduledSpawn, type WaveStatus } from './encounters.ts';
 import { resolveRoleHit, sweepTarget } from './role-traits.ts';
 import { battleStats } from './statistics.ts';
@@ -147,7 +147,7 @@ export class Game implements GamePort {
     if (this.state.phase !== 'ready') return false;
     if (this.state.time === 0 && this.nextSpawn === 0) this.buildEncounter(); // the lone-company ease is read at the start (encounters.ts)
     this.state.phase = 'running';
-    this.profile.played = true; leaveField(this.profile); // blades nobody carried stay on the old field (smithy.ts)
+    this.profile.played = true; carryHome(this.profile); // what still lies on the field goes home with the company (smithy.ts)
     return true;
   }
 

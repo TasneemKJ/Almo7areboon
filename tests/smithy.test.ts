@@ -172,10 +172,9 @@ test('a dusk raid holds no result for blades, and the Arabic labels agree with e
   setLang('en');
 });
 
-test('from Camp, Battle opens the ready field while blades lie there, so the defeat path still offers them', () => {
+test('Battle never opens a still field to clear it first: what lies there goes home with the company (3 of 3 players, 2026-12-24)', () => {
   const nav = readFileSync(new URL('../src/app/navigation.ts', import.meta.url), 'utf8');
-  assert.match(nav, /command==='camp-battle'&&entryReady\(\)&&!navState\.modal&&fieldBlades\(ports\.sessionState\.game\.profile\)\.length&&ports\.sessionState\.game\.state\.phase==='ready'&&!ports\.sessionState\.game\.state\.dusk\)\{navState\.campOwner=null;root!\.dataset\.fieldMode='field';/);
-  assert.match(nav, /\$\('battle-view'\)\.inert=false;/);
+  assert.doesNotMatch(nav, /fieldBlades/); assert.match(nav, /command==='camp-battle'&&entryReady\(\)&&!navState\.modal\)\{beginBattle\(\);return true;\}/);
 });
 
 // 1.3 audit: on Camp the kept weapons hung in the sky above the hook beam, and the beam floated with nothing under it.
