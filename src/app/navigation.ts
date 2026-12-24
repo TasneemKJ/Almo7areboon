@@ -39,6 +39,8 @@ import type { Runtime } from './runtime.ts';
 import type { ShellApi } from './shell.ts';
 
 /** State owned by the navigation module. Siblings see only the slice it exposes through its ports. */
+/** Milliseconds the result board takes no taps after it rises. */
+export const RESULT_SETTLES=650;
 export interface NavState {
   activeTab: string;
   cardQuantity: CardQuantity;
@@ -196,6 +198,8 @@ export function createNavigation(deps: NavigationDeps) {
     // A failed ownership check/save may synchronously replace this modal with recovery.
     const fresh=navState.modal!=='result';
     if(ports.playable()&&navState.modal!=='session'){navState.resultDetailsOpen=false;showModal('result',compactResultsHtml(ports.sessionState.game.profile,ports.sessionState.game.state),focusCommand);}
+    // The board rises where the fighters' cards were: a tap meant for a card must not press a button nobody has read yet (2026-12-24, a player was sent to Camp and Home).
+    if(fresh&&navState.modal==='result'&&typeof setTimeout==='function'){const layer=$('modal-layer');layer.dataset.settling='true';setTimeout(()=>{delete layer.dataset.settling;},RESULT_SETTLES);}
     if(fresh&&navState.modal==='result')startCountUp($('modal-layer'),compactNumber,dom.rootElement().dataset.motion==='reduced');
   }
   /** The full receipt; a return from its own next-timeline preview lands back here on Next. */

@@ -42,6 +42,12 @@ export function freshCamp(p: Readonly<Pick<Profile, 'age' | 'foodLevel'>>): bool
   return p.age > 0 && p.foodLevel < FIRST_BREAD;
 }
 
+/** The step that wins the next battle and how far it has come, whatever the purse holds; null when it is done. In the free chapters, after a loss and in a camp just moved, like the lamp. */
+export function nearStep(p: Readonly<Profile>): { station: 'storehouse' | 'gate'; now: number; need: number } | null {
+  if (!(p.furthestBattle < 2 || (p.lossStreak ?? 0) > 0 || freshCamp(p))) return null;
+  return p.foodLevel < FIRST_BREAD ? { station: 'storehouse', now: p.foodLevel, need: FIRST_BREAD } : p.baseLevel < FIRST_BRACE ? { station: 'gate', now: p.baseLevel, need: FIRST_BRACE } : null;
+}
+
 /** The one action that buys what the lit place offers (Camp's in-world act and the bot both spend through this). */
 export function counselAction(counsel: CampCounsel): { type: 'upgrade'; stat: 'food' | 'base' } | { type: 'unlock'; kind: 1 | 2 } {
   return counsel.station === 'storehouse' ? { type: 'upgrade', stat: 'food' } : counsel.station === 'gate' ? { type: 'upgrade', stat: 'base' } : { type: 'unlock', kind: counsel.kind };

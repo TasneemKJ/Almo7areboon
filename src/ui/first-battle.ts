@@ -31,7 +31,7 @@ export const signThreat=(sign:Sign):string=>sign==='run'
  ?tr('A rider is about to charge through your line.','فارسٌ يتأهّب ليخترق صفّك.')
  :tr('A thrower stands on his gate, out of your guards\u2019 reach.','رامٍ فوق بوّابته، لا يصل إليه حرّاسك من مكانهم.');
 /** While the field waits: the threat, then that it waits and the two ways to answer. Which one is for the player. */
-export const signWaitingLine=(sign:Sign):string=>`${signThreat(sign)} ${tr('The field waits for you: tap your gate, or theirs.','الساحة تنتظر أمرك: انقر بوّابتك أو بوّابتهم.')}`;
+export const signWaitingLine=(sign:Sign):string=>`${signThreat(sign)} ${tr('The fight waits until you give an order below.','القتال متوقّف حتى تختار أمراً في الأسفل.')}`;
 export function quietGuidance(game:Game,idleSeconds:number):string {
  const s=game.state,threshold=s.stats.deployed>0?8:IDLE_LINE_SECONDS;
  const waiting=s.phase==='running'&&!s.paused?signWaiting(s):null;if(waiting)return signWaitingLine(waiting);

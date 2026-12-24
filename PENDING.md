@@ -6,7 +6,9 @@
   - [x] Change 1, the rule: battle 2 asks in signs and pairs, seven stones on their gate. Built, tested, OFF (`SIGN_CHAPTERS.last` in `src/game/first-push.ts`).
   - [x] Change 1 instead, 2026-12-24: one body in one place (43% to 0% in battle 1, 0 to 5% in all six; view only). The asking battle is out: 0 of 3 players could read it.
   - [-] Dropped: change 1, the picture, in plain shapes first: the stones on their gate, the rider clear of the crowd, the thrower up on the roof, no banner naming the button from battle 2. Then three new players: "what did that sign ask of you?" 3 of 3, or it is out.
-  - [ ] Change 2: one pair of Hold and Advance on the screen, not two; the fight larger than a strip.
+  - [x] Change 2, 2026-12-24: the goal is near. After the first win the camp says "the storehouse, 0 of 5 improvements", then the gate, 0 of 2: the steps that win battle 2 by the rules' own simulation; the move for 2,500 comes after, or when it is in hand. (3 of 3 players: "2,500 coins is a wall, not a want".)
+  - [x] Small, same day: one pair of orders (no second label on the gates); the waiting line says the fight stands still; a late tap on a card presses no result button (650 ms).
+  - [-] The fight larger than a strip: waits; it changes the look of the field, so the owner sees it first.
   - [ ] Change 3: after a loss the one who broke the gate and the broken gate stay in sight.
   - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.
   - [ ] Then three buyers, the sheet, the card, the pull request.

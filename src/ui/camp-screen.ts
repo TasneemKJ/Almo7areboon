@@ -5,7 +5,7 @@ import {CAPTAINS,preparationAvailable,routeDefinition} from '../game/chronicle.t
 import {legacyEffects} from '../game/prestige.ts';
 import {duskAvailable} from '../game/dusk-raid.ts';
 import {campGateImage,campLampIllustration,journalIllustration,storehouseIllustration} from '../view/camp-illustrations.ts';
-import {litCounsel,type CampCounsel} from '../game/counsel.ts';
+import {litCounsel,nearStep,type CampCounsel} from '../game/counsel.ts';
 import {unitPortrait} from '../view/unit-illustrations.ts';
 import {chapterLandscape,chapterPresentation,unitPresentationName} from './chapter-presentation.ts';
 import {troopSpecialty} from './army-screen.ts';
@@ -52,6 +52,10 @@ export function campGoalText(p:Readonly<Profile>,day:number):string {
  // The one scarce choice comes first once a battle is won: moving camp, its price and the purse (economy measured
  // 2026-12-09: coins pile up because the move was two taps deep and never named). Never a chapter behind the purchase.
  if(campMoveLive(p)){
+  // Before the next battle is within reach the goal is the step that wins it, counted (2026-12-24: "2,500 coins is a wall, not a want"); the move comes after, or when it is in hand.
+  const near=nearStep(p);if(near&&p.coins<ERAS[p.age].evolveCost)return near.station==='storehouse'
+   ?tr(`Next goal: the storehouse, ${near.now} of ${near.need} improvements`,`الهدف التالي: تحسين المخزن، ${number(near.now)} من ${number(near.need)}`)
+   :tr(`Next goal: your gate, ${near.now} of ${near.need} improvements`,`الهدف التالي: تحسين بوّابة الديار، ${number(near.now)} من ${number(near.need)}`);
   const cost=ERAS[p.age].evolveCost,title=chapterPresentation(p.age+1).title,price=number(cost),purse=number(p.coins);
   return p.coins>=cost
    ?tr(`Next goal: move camp to ${title} for ${price} coins, in hand · see your Company`,`الهدف التالي: انقل المخيّم إلى «${title}» بـ${price} من النقود، وهي معك · انظر سريّتك`)

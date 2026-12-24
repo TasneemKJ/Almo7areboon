@@ -134,10 +134,10 @@ test('while the field waits it tells the threat, never the order, and the figure
 });
 
 // Three blind players, 2026-12-23: the field stood still for an order and nothing said it was waiting or how to answer.
-test('while the field waits, the line says so and names both ways to answer, without choosing', () => {
+test('while the field waits, the line says so and where the orders are, without choosing', () => {
  for (const sign of ['run', 'draw'] as const) {
   const line = signWaitingLine(sign);
-  assert.match(line, /waits/); assert.match(line, /your gate, or theirs/);
+  assert.match(line, /waits/); assert.match(line, /order below/);
     assert.doesNotMatch(line, /Hold|Advance|اثبُت|تقدّم/);
   assert.ok(line.startsWith(signThreat(sign)), 'the threat comes first');
  }

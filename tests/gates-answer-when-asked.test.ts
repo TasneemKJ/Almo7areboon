@@ -12,7 +12,7 @@ test('the gates are asked for exactly while the field waits for an order',()=>{
  assert.equal(gateAsked(state({now:'draw',held:1,answered:true})),false);
  assert.equal(gateAsked(state({now:'draw'})),false);
  assert.equal(gateAsked(state(undefined)),false);
- assert.match(signWaitingLine('draw'),/your gate, or theirs/);
+ assert.match(signWaitingLine('draw'),/waits until you give an order below/); // two of three players waited and did not know time stood still (2026-12-24)
 });
 test('the tray hides the gate buttons only when they are not asked for',()=>{
  assert.match(read('field-tray.css'),/\.gate-hit:not\(\.asked\)\{display:none!important\}/);

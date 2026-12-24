@@ -7,8 +7,9 @@ import {ERAS} from '../src/game/data.ts';
 import {campGoalText} from '../src/ui/camp-screen.ts';
 import {chapterPresentation} from '../src/ui/chapter-presentation.ts';
 import {evolutionNeedsFullJourney} from '../src/ui/app-bridge.ts';
-const at=(coins:number,furthest=1,age=0)=>{const p=defaultProfile();Object.assign(p,{age,enemyAge:Math.max(age,1),furthestBattle:furthest,coins,dailyDay:0});return p;};
+const at=(coins:number,furthest=1,age=0)=>{const p=defaultProfile();Object.assign(p,{age,enemyAge:Math.max(age,1),furthestBattle:furthest,coins,dailyDay:0,foodLevel:5,baseLevel:2});return p;};
 const DAY=20000;
+// Since 2026-12-24 the steps that win the next battle come before the move (tests/the-goal-is-near-2026-12-24.test.ts): here they are done.
 test('after the first win the camp goal is the move, its price and the purse, ahead of the daily reward',()=>{
  const short=campGoalText(at(400),DAY),title=chapterPresentation(1).title,cost=ERAS[0].evolveCost.toLocaleString('en-US');
  assert.match(short,new RegExp(`move camp to ${title}`,'i'));assert.ok(short.includes(cost),'names the price');assert.ok(short.includes('400'),'names the purse');
