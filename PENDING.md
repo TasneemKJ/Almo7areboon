@@ -17,6 +17,13 @@
   - [x] 2026-12-24, from three buyers and three players: the loss page names what fell (gate, cart, or the company withdrew) and a lost cart is advised about the cart; a raid lost at the gate says so; the card in a raid says where to unlock; «4 آلاف»; six named lines cut or made plain (the first line, the camp footer, the lamp line, the raid's end, «لُمَّ الشمل», the bell saying).
   - [ ] Seen by buyers, not fixed: the move-camp panel stays open after confirming; the close button covers mission text when the list scrolls; «حطّم الملجأ» is written over the flour cart; the harbor takes a gate from 180 to 1 in about fifteen seconds; the camp names the harbor as next while the goal line names the move; a ⚔ sign on the battle button.
   - [ ] After a loss the one who broke the gate stays in sight.
+  - [x] TURN 2 CLOSED 2026-12-24: REDESIGN (33, 35, 40 of a needed 48; `studio/play/game-pass-2026-12-24.md`). Next: `studio/design/2026-12-24-each-one-counts.md`, simulation first.
+  - [x] Details page and fight (attack `gates-and-loss`): no "100%" for one kind, no "0 added to your coins", no pause button on a finished battle; test `a-finished-page-says-nothing-empty-2026-12-24`. IDEAL: a line or button that says nothing is cut; /better: check the empty case of each line; devil's advocate: a player who wants the zero still sees "0".
+  - [ ] Camp: the price bubble covers two heads; no coin count where a price is asked; two lanterns and a small table stand on nothing; the company is taller than the gate.
+  - [ ] Attackers stop past the gate's door (rules' line at 90 of 1000 is inside the drawn gate): move the line or the gate, measured by where the swing lands.
+  - [ ] Where your guard falls, the cyan mark reads as a glitch; the loss page and the details page give two different reasons.
+  - [ ] From the buyers: the road map shows what chapters 4 to 6 hold (3 of 3 will not buy them unseen).
+  - [x] Retro (W12): slow and wrong: a measure written around my own change was claimed as fixed, and a first-look depth rule hid a third of the gate blows for weeks. Cost most: players and buyers. Now lives in: memory `measure-can-be-fooled`, `scripts/qa-gate/{hidden,behind-gate}.ts`, `tests/no-fighter-hides-behind-a-gate-2026-12-24.test.ts`.
   - [ ] Small: a loaf for the bread icon (it is a drumstick, the word is خبز); planks that turn to cloth; the pause button after the end; 12 lines in docs still on the retired address rule, and `tests/first-battle.test.ts`.
   - [ ] Then three buyers, the sheet, the card, the pull request.
 - [x] 2026-12-24 Words cut (owner: cringe free). Out: thirty village jokes, the saying about broken swords, the mood line under each chapter, the storyteller's line after the first win, "choose the moment to push".
