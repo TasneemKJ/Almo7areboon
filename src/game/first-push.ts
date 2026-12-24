@@ -58,9 +58,12 @@ export function signWaiting(state: Readonly<BattleState>): Sign | null {
   const s = state.signs;
   return s?.now && !s.answered && !!s.held && s.held <= SIGNS.wait ? s.now : null;
 }
-/** Battle 1 of the first timeline as a siege: the only battle that speaks in signs. */
+/** The last chapter that speaks in signs (0: battle 1 only). On trial for battle 2: scripts/qa-gate/wave-trial.ts, 2026-12-24. */
+export const SIGN_CHAPTERS = { last: 0 };
+export const setSignChapters = (o: Partial<typeof SIGN_CHAPTERS>) => Object.assign(SIGN_CHAPTERS, o);
+/** A chapter of the first timeline as a siege that speaks in signs. */
 export function signBattle(p: { readonly enemyAge: number; readonly timeline: number }, state: Readonly<BattleState>): boolean {
-  return chargerBattle(p) && !state.dusk && (!state.chronicle?.enabled || state.chronicle.objective === 'siege');
+  return p.timeline === 1 && p.enemyAge >= 0 && p.enemyAge <= SIGN_CHAPTERS.last && !state.dusk && (!state.chronicle?.enabled || state.chronicle.objective === 'siege');
 }
 function settleSign(state: BattleState, unit: Unit, host: ChargerHost, outcome: 'stopped' | 'struck'): void {
   const signs = state.signs!, kind = signs.now!;

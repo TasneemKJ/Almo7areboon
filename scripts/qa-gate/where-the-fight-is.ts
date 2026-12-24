@@ -1,4 +1,4 @@
-// Where on the road is the fight, and what does a player see change? Rules only. (2026-12-24, studio/design/2026-12-24-ground-won-and-lost.md)
+// Where on the road is the fight, and what does a player see change? Rules only. (2026-12-24, studio/design/2026-12-24-every-battle-asks.md)
 // Hands: 'spam' sends the cheapest affordable; 'mix' answers signs (hold at a rider, advance otherwise) and sends what it can; both tap every 1 to 2.4 s.
 // Run: node --experimental-strip-types scripts/qa-gate/where-the-fight-is.ts [battle=1] [seeds=60]
 import { Game } from '../../src/game/simulation.ts';
